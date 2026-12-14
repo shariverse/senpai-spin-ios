@@ -1,9 +1,19 @@
-# SenpaiSpin
+# 先輩スピン（SenpaiSpin）
 
-iOS Application Template (SwiftUI)
+先輩・後輩、上司・部下、学年、年代のような**立場で当たりやすさが変わる**、役決めのルーレットの iOS アプリです。
+幹事・会計・片付け・発表の 1 番などを、みんなが見ているルーレットで決めます。
 
-iOS アプリのリポジトリを新規作成するときの GitHub テンプレートリポジトリです。
-SwiftUI のプロジェクト一式と、ビルド・テスト・Archive・TestFlight 配信までの GitHub Actions ワークフローを含みます。
+- **盤面の広さ＝当たりやすさ**: 重みは盤面の広さと % でいつも全員に見えます。結果を前もって決める機能や、重みを隠す機能はありません
+- 数値を入れずに、立場のテンプレート・向き（上の立場ほど当たりやすい など）・差のつけ方（ひかえめ / ふつう / がっつり）を選ぶだけで重みが決まります
+- 結果は画像と縦長の動画で共有できます
+
+| 文書 | 内容 |
+|---|---|
+| [docs/SPEC.md](docs/SPEC.md) | 機能仕様（v1.0 の範囲・重みの決め方・審査のための約束・リリースの条件） |
+| [docs/RESEARCH.md](docs/RESEARCH.md) | 市場調査（2026-12-15） |
+| [Issue #3](https://github.com/shariverse/senpai-spin-ios/issues/3) | v1.0.0 までの作業の一覧 |
+
+このリポジトリは [template-app-ios](https://github.com/shilokuma-inc/template-app-ios) から作りました。以下の Environment 以降は、テンプレートから引き継いだ開発・配信の手順です。
 
 ## Environment
 
@@ -315,7 +325,7 @@ API が無い・アカウントで一度だけ行うなど、ワークフロー�
 ├── SenpaiSpin.xcodeproj # 共有スキーム SenpaiSpin を含む
 ├── AppStore/                # App Store の掲載情報（言語・撮る画面・説明文・クリエイティブアセット）
 ├── Tools/                   # スクリーンショットの撮影と App Store Connect への反映
-├── docs/                    # ExportOptions.plist のサンプル
+├── docs/                    # 機能仕様（SPEC.md）・市場調査（RESEARCH.md）・ExportOptions.plist のサンプル
 ├── scripts/                 # rename.sh
 ├── .swiftlint.yml           # SwiftLint 設定
 └── .github/
