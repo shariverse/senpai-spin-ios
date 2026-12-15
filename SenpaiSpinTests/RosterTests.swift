@@ -50,6 +50,13 @@ struct RosterTests {
         #expect(roster.entries.count == 4)
     }
 
+    @Test("人のいない段も1段と数えるので外してもほかの人の重みは変わらない") func excludingKeepsOtherWeights() {
+        let sample = sampleRoster()
+        var roster = sample.roster
+        roster.excluded = [sample.members[0].id]
+        #expect(roster.entries.map(\.weight) == [2, 2, 1, 1, 1])
+    }
+
     @Test("前回の人を当たりにくくするのはONのときだけ") func lastPickedIsLightenedOnlyWhenOn() {
         let sample = sampleRoster()
         var roster = sample.roster
