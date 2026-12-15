@@ -1,4 +1,5 @@
 import Foundation
+import SwiftUI
 
 /// アプリ全体の定数。数値を変えたら `docs/SPEC.md` も直す。
 enum Config {
@@ -23,6 +24,19 @@ enum Config {
     /// 「視差効果を減らす」で、回さずに結果を出すまでの秒。
     static let reducedMotionSpinDuration: TimeInterval = 0.32
 
+    // MARK: 音と触覚（SPEC §5.3）
+
+    /// 回転音を鳴らす間隔の下限（秒）。これより詰まった境目は間引く（序盤の速いところ）。
+    static let clickMinInterval: TimeInterval = 0.032
+    /// 回転音の音量。
+    static let clickGain: Float = 0.7
+    /// 決まり音の音量。
+    static let chimeGain: Float = 0.5
+    /// 境目ごとの触覚の間隔の下限（秒）。
+    static let hapticMinInterval: TimeInterval = 0.06
+    /// 回し始めの触覚の強さ。
+    static let hapticSpinStartWeight: SensoryFeedback.Weight = .medium
+
     // MARK: 前回の人（SPEC §7.4）
 
     /// 結果が出てから、前回の人のスライスを縮め始めるまでの秒（止まったスライスを見せてから縮める）。
@@ -38,4 +52,8 @@ enum Config {
     static let appearanceModeKey = "appearanceMode"
     /// 今の参加者・立場・決め方・お題（`Roster` の JSON。`RosterStore`）。
     static let currentRosterKey = "currentRoster"
+    /// 効果音の ON / OFF（既定は ON）。
+    static let soundEnabledKey = "soundEnabled"
+    /// 触覚の ON / OFF（既定は ON）。
+    static let hapticsEnabledKey = "hapticsEnabled"
 }
