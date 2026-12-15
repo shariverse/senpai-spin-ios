@@ -43,6 +43,10 @@ struct ShareCardView: View {
                 .padding(.horizontal, 56)
                 .padding(.vertical, 12)
                 .background(Capsule().fill(Theme.tierColor(rank: outcome.tierRank, theme: wheelTheme)))
+                .overlay(alignment: .topTrailing) {
+                    ResultStamp(size: 110, animated: false)
+                        .offset(x: 62, y: -36)
+                }
                 .padding(.top, 8)
 
             Spacer(minLength: 20)
