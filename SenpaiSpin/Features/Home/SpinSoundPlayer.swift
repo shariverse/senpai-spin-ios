@@ -45,8 +45,18 @@ final class SpinSoundPlayer {
         }
     }
 
+    /// 指で盤面を動かしていて境目を越えたとき、回転音を 1 回だけ鳴らす（準備を待った分遅れても鳴らす）。
+    func playClick() {
+        play(at: [0], keepsLate: true)
+    }
+
     /// 開始からの秒 `times` に回転音を鳴らす。前の回転音は止めて差し替える。
     func play(at times: [TimeInterval]) {
+        play(at: times, keepsLate: false)
+    }
+
+    /// `keepsLate` なら、準備を待って過ぎた時刻も捨てずにすぐ鳴らす。
+    private func play(at times: [TimeInterval], keepsLate: Bool) {
         prepare()
         guard !times.isEmpty, let click, let sessionSetup else { return }
         generation += 1
@@ -60,7 +70,8 @@ final class SpinSoundPlayer {
             guard ready, self.generation == current else { return }
             // 待った分だけ遅れて鳴り始めるので、時刻をずらして過ぎたものは捨てる（盤面と時刻をそろえる）
             let waited = requested.duration(to: .now) / .seconds(1)
-            let remaining = times.map { $0 - waited }.filter { $0 >= 0 }
+            let shifted = times.map { $0 - waited }
+            let remaining = keepsLate ? shifted.map { max($0, 0) } : shifted.filter { $0 >= 0 }
             self.startClicks(remaining, click: click)
         }
     }

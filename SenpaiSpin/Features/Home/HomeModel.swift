@@ -27,6 +27,12 @@ final class HomeModel {
     private(set) var boundaryTick = 0
     /// 直前のスピンで回った角度（度）。共有動画で同じだけ回して見せる。
     private(set) var lastSpinDistance: Double = 0
+    /// 結果が出たときの累積回転角。結果のあとに指で盤面を動かしても、共有画像・動画はこの角度で描く。
+    private(set) var resultRotation: Double = 0
+    /// 結果のあとに指で盤面を動かして、止まったスライスの強調を外したか。次のスピンで戻す。
+    private(set) var highlightDismissed = false
+    /// 指で盤面を動かしている間に境目を越えた回数（間引いたあと）。スピン中より強い触覚のトリガで、戻さない。
+    private(set) var dragBoundaryTick = 0
 
     /// スピンの乱数の取得元（止まる位置 → 周回数の順に引く）。テストで決まった列に差し替える。
     @ObservationIgnored var randomSource = AnyRandomNumberGenerator(SystemRandomNumberGenerator())
@@ -37,6 +43,12 @@ final class HomeModel {
     private var pendingLastPicked: Member.ID?
     private var fallbackTask: Task<Void, Never>?
     private var tickTask: Task<Void, Never>?
+    private var dragFeedback = WheelDrag.FeedbackThrottle()
+    /// 惰性で回っている間の、始めた時刻（`now()` の秒）。途中で盤面に触れたら、ここから今の角度を逆算して止める。
+    private var coastStart: TimeInterval?
+
+    /// 今の時刻（秒）。惰性の途中の角度の逆算に使う。テストで差し替える。
+    @ObservationIgnored var now: () -> TimeInterval = { ProcessInfo.processInfo.systemUptime }
     /// 参加者の保存先。nil なら保存しない（プレビュー・テスト・撮影モード）。
     private let store: RosterStore?
 
@@ -65,8 +77,15 @@ final class HomeModel {
     /// スピンを始めて、行き先の累積回転角を返す。回せないときは nil。
     /// 結果は開始時に決まり、`finishSpin()` で表に出す。`reducedMotion` のときは回さずに結果を出すので、
     /// View は返した角度をアニメーションなしで書き、保険のタイマー（`Config.reducedMotionSpinDuration`）が完了させる。
-    func beginSpin(reducedMotion: Bool, fullSpins: Int? = nil, direction: SpinDirection = .clockwise) -> Double? {
+    /// `releaseVelocity` はフリックで始めたときの指の角速度（度/秒）。盤面の回り始めの速さを指につなげる（止まる位置・長さは変えない）。
+    func beginSpin(
+        reducedMotion: Bool,
+        fullSpins: Int? = nil,
+        direction: SpinDirection = .clockwise,
+        releaseVelocity: Double? = nil
+    ) -> Double? {
         guard canSpin else { return nil }
+        coastStart = nil
         // 前回の人をまだ盤面に反映していなければ、回す前に反映する（抽選は新しい広さで行う）
         applyPendingLastPicked()
         let entries = roster.entries
@@ -80,8 +99,12 @@ final class HomeModel {
         outcome = nil
         spinning = true
         spinCount += 1
-        motion = SpinMotion(from: rotation, to: draw.rotation, duration: Config.spinDuration, easing: Config.spinEasing)
+        let easing = releaseVelocity.map {
+            FlickSpin.easing(angularVelocity: $0, distance: abs(draw.rotation - rotation), duration: Config.spinDuration)
+        } ?? Config.spinEasing
+        motion = SpinMotion(from: rotation, to: draw.rotation, duration: Config.spinDuration, easing: easing)
         lastSpinDistance = draw.rotation - rotation
+        highlightDismissed = false
 
         // 補間中の角度は observable でないので、境目を越える時刻を先に求めておく（境目は重みで不等間隔）。
         // 「視差効果を減らす」では盤面が回らないので鳴らさず、刻まない
@@ -188,6 +211,7 @@ final class HomeModel {
         guard let pendingOutcome else { return }
         outcome = pendingOutcome
         self.pendingOutcome = nil
+        resultRotation = rotation
         decisions.append(Decision(task: roster.task, outcome: pendingOutcome))
         if roster.rule.lightenLastPicked && roster.lastPicked != pendingOutcome.memberID {
             pendingLastPicked = pendingOutcome.memberID
@@ -213,9 +237,63 @@ final class HomeModel {
             let target = layout.rotationKeeping(index: outcome.index, at: rotation, in: SliceLayout(entries: next.entries))
             motion = SpinMotion(from: rotation, to: target, duration: Config.lastPickedSettleDuration, easing: Config.settleEasing)
             rotation = target
+            resultRotation = target
         }
         roster = next
         store?.save(next)
+    }
+
+    // MARK: 指で回す（SPEC §5.2）
+
+    /// 指で回した角度 `delta` を盤面に取り込む（補間しない）。回っている間は何もしない。
+    /// 結果が出ていれば止まったスライスの強調を外し、前回の人の反映が残っていれば先に反映する（回転角は合わせない）。
+    func rotate(by delta: Double) {
+        guard !spinning, delta != 0 else { return }
+        if outcome != nil { highlightDismissed = true }
+        if let pending = pendingLastPicked {
+            pendingLastPicked = nil
+            roster.lastPicked = pending
+            store?.save(roster)
+        }
+        rotation += delta
+    }
+
+    /// 指で動かしている間に、時刻 `time` に境目を越えた。触覚を刻み、回転音を鳴らすかを返す（詰まったものは間引く）。
+    func crossDragBoundary(at time: TimeInterval) -> Bool {
+        let result = dragFeedback.cross(at: time)
+        if result.haptic { dragBoundaryTick += 1 }
+        return result.click
+    }
+
+    /// 勢いの足りないフリックで離したとき、少しだけ惰性で回す。行き先の累積回転角を返す（惰性を付けないときは nil）。
+    /// 抽選はせず、結果も変えない。回転音の時刻と触覚の刻みは、スピンと同じく先に求める。「視差効果を減らす」では付けない。
+    func beginCoast(angularVelocity: Double, reducedMotion: Bool) -> Double? {
+        guard !spinning, !reducedMotion, let coast = FlickCoast.coast(from: rotation, angularVelocity: angularVelocity) else {
+            return nil
+        }
+        motion = coast
+        coastStart = now()
+        clickTimes = coast.boundaryCrossings(layout: layout, minInterval: Config.clickMinInterval)
+        tickTask?.cancel()
+        let crossings = coast.boundaryCrossings(layout: layout, minInterval: Config.hapticMinInterval)
+        tickTask = TickScheduler.run(at: crossings) { [weak self] in self?.boundaryTick += 1 }
+        return coast.to
+    }
+
+    /// 惰性で回っている途中で盤面に触れたら止める。今の角度（`motion` から逆算）を返し、View が補間なしで書く。惰性でなければ nil。
+    func stopCoast() -> Double? {
+        guard let start = coastStart else { return nil }
+        coastStart = nil
+        tickTask?.cancel()
+        tickTask = nil
+        let angle = motion.angle(at: now() - start)
+        rotation = angle
+        return angle
+    }
+
+    /// 惰性が止まり切った。
+    func finishCoast() {
+        coastStart = nil
     }
 
     // MARK: 結果のあと（SPEC §6）
