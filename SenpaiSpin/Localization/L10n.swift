@@ -35,6 +35,50 @@ enum L10n {
     static var tierNamePlaceholder: String { tr("tierNamePlaceholder") }
     static func chanceAccessibility(_ percent: String) -> String { fmt("chanceAccessibility", percent) }
 
+    // MARK: 当たりやすさ・お題
+
+    /// ルールの 1 文（例:「先輩ほど当たりやすい・ふつう」「みんな同じ」）。
+    static func ruleSentence(_ kind: RuleKind) -> String {
+        switch kind {
+        case .even: tr("ruleEven")
+        case let .favors(tierName, strength): fmt("ruleJoin", fmt("ruleFavors", tierName), strengthName(strength))
+        }
+    }
+
+    static func strengthName(_ strength: WeightStrength) -> String {
+        switch strength {
+        case .gentle: tr("strengthGentle")
+        case .normal: tr("strengthNormal")
+        case .strong: tr("strengthStrong")
+        }
+    }
+
+    static func directionName(_ direction: WeightDirection) -> String {
+        switch direction {
+        case .seniorsMore: tr("directionSeniorsMore")
+        case .juniorsMore: tr("directionJuniorsMore")
+        case .even: tr("directionEven")
+        }
+    }
+
+    static var directionLabel: String { tr("directionLabel") }
+    static var strengthLabel: String { tr("strengthLabel") }
+    static var chancesSectionTitle: String { tr("chancesSectionTitle") }
+    static var taskSectionTitle: String { tr("taskSectionTitle") }
+    static var taskPlaceholder: String { tr("taskPlaceholder") }
+    /// お題の候補（SPEC §7.3）。
+    static var taskSuggestions: [String] { taskSuggestionKeys.map(tr) }
+    static func resultTaskHeading(_ task: String) -> String { fmt("resultTaskHeading", task) }
+    static var breakdownTitle: String { tr("breakdownTitle") }
+    static func breakdownPerPerson(_ percent: String) -> String { fmt("breakdownPerPerson", percent) }
+    static func breakdownTotal(_ percent: String) -> String { fmt("breakdownTotal", percent) }
+    static var breakdownFooter: String { tr("breakdownFooter") }
+    static var breakdownHint: String { tr("breakdownHint") }
+
+    private static let taskSuggestionKeys = [
+        "taskOrganizer", "taskTreasurer", "taskCleanup", "taskShopping", "taskToast", "taskFirstPresenter"
+    ]
+
     // MARK: テンプレート
 
     static func templateTitle(_ template: RosterTemplate) -> String {
@@ -51,8 +95,12 @@ enum L10n {
         "appName", "tagline", "spin", "spinning", "resultDecided", "resultAnnouncement", "needMoreMembers",
         "wheelAccessibilityLabel", "memberCount", "addMember", "membersLimit", "editTiers", "chooseTemplate",
         "templateConfirmTitle", "templateConfirmMessage", "replace", "cancel", "done", "delete", "addTier", "newTierName",
-        "tiersLimit", "tierEditorFooter", "deleteTierTitle", "deleteTierMessage", "tierNamePlaceholder", "chanceAccessibility"
-    ] + RosterTemplate.allCases.flatMap(\.tierKeys)
+        "tiersLimit", "tierEditorFooter", "deleteTierTitle", "deleteTierMessage", "tierNamePlaceholder", "chanceAccessibility",
+        "ruleFavors", "ruleEven", "ruleJoin", "strengthGentle", "strengthNormal", "strengthStrong", "directionSeniorsMore",
+        "directionJuniorsMore", "directionEven", "directionLabel", "strengthLabel", "chancesSectionTitle", "taskSectionTitle",
+        "taskPlaceholder", "resultTaskHeading", "breakdownTitle", "breakdownPerPerson", "breakdownTotal", "breakdownFooter",
+        "breakdownHint"
+    ] + taskSuggestionKeys + RosterTemplate.allCases.flatMap(\.tierKeys)
         + RosterTemplate.allCases.map { "template" + $0.rawValue.prefix(1).uppercased() + $0.rawValue.dropFirst() }
 
     private static func tr(_ key: String) -> String {

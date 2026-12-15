@@ -72,6 +72,96 @@
         }
       }
     },
+    "breakdownFooter" : {
+      "comment" : "内訳の注記",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slice size is the chance. Each person's chance is their rank's weight divided by the total weight of everyone on the wheel."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "盤面の広さが、そのまま当たりやすさです。1人あたりの確率は、立場の重みを、盤面にいるみんなの重みの合計で割ったものです。"
+          }
+        }
+      }
+    },
+    "breakdownHint" : {
+      "comment" : "ルールの 1 文のボタンの読み上げの説明",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shows the breakdown"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "内訳を見る"
+          }
+        }
+      }
+    },
+    "breakdownPerPerson" : {
+      "comment" : "内訳の 1 人あたりの確率。%@ は百分率",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Each %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1人あたり %@"
+          }
+        }
+      }
+    },
+    "breakdownTitle" : {
+      "comment" : "内訳のシートの題名",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chance breakdown"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "当たりやすさの内訳"
+          }
+        }
+      }
+    },
+    "breakdownTotal" : {
+      "comment" : "内訳の立場全体の確率。%@ は百分率",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Total %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "合計 %@"
+          }
+        }
+      }
+    },
     "cancel" : {
       "comment" : "確認のボタン",
       "extractionState" : "manual",
@@ -104,6 +194,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "当たる確率 %@"
+          }
+        }
+      }
+    },
+    "chancesSectionTitle" : {
+      "comment" : "向き・差のつけ方の欄の見出し",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chances"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "当たりやすさ"
           }
         }
       }
@@ -176,6 +284,78 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "「%@」を消しますか？"
+          }
+        }
+      }
+    },
+    "directionEven" : {
+      "comment" : "向きの選択肢",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Equal"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "みんな同じ"
+          }
+        }
+      }
+    },
+    "directionJuniorsMore" : {
+      "comment" : "向きの選択肢（下の立場ほど当たりやすい）",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bottom ranks"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下ほど"
+          }
+        }
+      }
+    },
+    "directionLabel" : {
+      "comment" : "向きの選択肢の見出し",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Who's more likely"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "当たりやすい側"
+          }
+        }
+      }
+    },
+    "directionSeniorsMore" : {
+      "comment" : "向きの選択肢（上の立場ほど当たりやすい）",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Top ranks"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "上ほど"
           }
         }
       }
@@ -354,6 +534,78 @@
         }
       }
     },
+    "resultTaskHeading" : {
+      "comment" : "お題があるときの結果の見出し。%@ はお題",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@:"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@は"
+          }
+        }
+      }
+    },
+    "ruleEven" : {
+      "comment" : "ルールの 1 文（向きがみんな同じ・立場が 1 段）",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Everyone equal"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "みんな同じ"
+          }
+        }
+      }
+    },
+    "ruleFavors" : {
+      "comment" : "ルールの 1 文。%@ は当たりやすい側の端の立場の名前",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ more likely"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ほど当たりやすい"
+          }
+        }
+      }
+    },
+    "ruleJoin" : {
+      "comment" : "ルールの 1 文と差のつけ方をつなぐ",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · %2$@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@・%2$@"
+          }
+        }
+      }
+    },
     "spin" : {
       "comment" : "盤面を回すボタン",
       "extractionState" : "manual",
@@ -390,6 +642,78 @@
         }
       }
     },
+    "strengthGentle" : {
+      "comment" : "差のつけ方",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gentle"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ひかえめ"
+          }
+        }
+      }
+    },
+    "strengthLabel" : {
+      "comment" : "差のつけ方の選択肢の見出し",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How big the gap is"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "差のつけ方"
+          }
+        }
+      }
+    },
+    "strengthNormal" : {
+      "comment" : "差のつけ方",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Normal"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ふつう"
+          }
+        }
+      }
+    },
+    "strengthStrong" : {
+      "comment" : "差のつけ方",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Strong"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "がっつり"
+          }
+        }
+      }
+    },
     "tagline" : {
       "comment" : "題名の下の説明",
       "extractionState" : "manual",
@@ -404,6 +728,150 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "立場で当たりやすさが変わるルーレット"
+          }
+        }
+      }
+    },
+    "taskCleanup" : {
+      "comment" : "お題の候補",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cleanup"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "片付け"
+          }
+        }
+      }
+    },
+    "taskFirstPresenter" : {
+      "comment" : "お題の候補",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "First to present"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "発表の1番"
+          }
+        }
+      }
+    },
+    "taskOrganizer" : {
+      "comment" : "お題の候補",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Organizer"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "幹事"
+          }
+        }
+      }
+    },
+    "taskPlaceholder" : {
+      "comment" : "お題の入力欄の案内",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What are you deciding? (e.g. Organizer)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "何を決める？（例: 幹事）"
+          }
+        }
+      }
+    },
+    "taskSectionTitle" : {
+      "comment" : "お題の欄の見出し",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Task"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "お題"
+          }
+        }
+      }
+    },
+    "taskShopping" : {
+      "comment" : "お題の候補",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shopping run"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "買い出し"
+          }
+        }
+      }
+    },
+    "taskToast" : {
+      "comment" : "お題の候補",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opening toast"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "乾杯の挨拶"
+          }
+        }
+      }
+    },
+    "taskTreasurer" : {
+      "comment" : "お題の候補",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Treasurer"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "会計"
           }
         }
       }
