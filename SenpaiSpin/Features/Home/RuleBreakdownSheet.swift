@@ -19,7 +19,7 @@ struct RuleBreakdownSheet: View {
                         .foregroundStyle(Theme.ink)
                         .textCase(nil)
                 } footer: {
-                    Text(L10n.breakdownFooter)
+                    Text(footer)
                         .font(Theme.Typography.listSectionFooter)
                         .foregroundStyle(Theme.subInk)
                 }
@@ -69,6 +69,14 @@ struct RuleBreakdownSheet: View {
             }
         }
         .accessibilityElement(children: .combine)
+    }
+
+    /// 注記。前回の人を当たりにくくしていて、その人が盤面にいれば、そのことも書き足す。
+    private var footer: String {
+        guard roster.rule.lightenLastPicked,
+              let last = roster.entries.first(where: \.isLastPicked)
+        else { return L10n.breakdownFooter }
+        return [L10n.breakdownFooter, L10n.breakdownLastPickedNote(last.label)].joined(separator: "\n")
     }
 
     /// 百分率（小数 1 桁まで。10% 以上は整数）。

@@ -11,15 +11,32 @@ struct MemberRow: View {
     let color: Color
     /// 当たる確率（0...1）。外した人は nil。
     let chance: Double?
+    /// 外した人か（薄く出し、「戻す」を出す）。
+    var isExcluded = false
+    /// 前回当たった人か（「前回」の印を出す）。
+    var isLastPicked = false
+    var onRestore: () -> Void = {}
     let onRename: (String) -> Void
 
     @State private var text: String
 
-    init(name: String, placeholder: String, color: Color, chance: Double?, onRename: @escaping (String) -> Void) {
+    init(
+        name: String,
+        placeholder: String,
+        color: Color,
+        chance: Double?,
+        isExcluded: Bool = false,
+        isLastPicked: Bool = false,
+        onRestore: @escaping () -> Void = {},
+        onRename: @escaping (String) -> Void
+    ) {
         self.name = name
         self.placeholder = placeholder
         self.color = color
         self.chance = chance
+        self.isExcluded = isExcluded
+        self.isLastPicked = isLastPicked
+        self.onRestore = onRestore
         self.onRename = onRename
         _text = State(initialValue: name)
     }
@@ -46,12 +63,36 @@ struct MemberRow: View {
             .onChange(of: name) { _, newValue in
                 if newValue != text { text = newValue }
             }
-            if let chance {
+            .opacity(isExcluded ? 0.45 : 1)
+            if isLastPicked {
+                Badge(text: L10n.lastPickedBadge)
+            }
+            if isExcluded {
+                Badge(text: L10n.excludedBadge)
+                Button(L10n.restore, action: onRestore)
+                    .font(Theme.Typography.font(.subheadline, weight: .bold))
+                    .foregroundStyle(Theme.shuText)
+                    .buttonStyle(.borderless)
+            } else if let chance {
                 Text(chance.formatted(.percent.precision(.fractionLength(0))))
                     .font(Theme.Typography.font(.subheadline))
                     .foregroundStyle(Theme.subInk)
                     .accessibilityLabel(L10n.chanceAccessibility(chance.formatted(.percent.precision(.fractionLength(0)))))
             }
         }
+    }
+}
+
+/// 行の小さな印（「前回」「外した」）。
+private struct Badge: View {
+    let text: String
+
+    var body: some View {
+        Text(text)
+            .font(Theme.Typography.font(.caption2, weight: .bold))
+            .foregroundStyle(Theme.subInk)
+            .padding(.horizontal, 6)
+            .padding(.vertical, 2)
+            .overlay(Capsule().strokeBorder(Theme.line, lineWidth: 1))
     }
 }

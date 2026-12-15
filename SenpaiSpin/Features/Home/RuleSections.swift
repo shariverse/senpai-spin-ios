@@ -88,11 +88,23 @@ struct ChancesSection: View {
             .padding(.vertical, 4)
             .disabled(!model.roster.usesStrength)
             .opacity(model.roster.usesStrength ? 1 : 0.45)
+
+            Toggle(isOn: Binding(get: { model.roster.rule.lightenLastPicked }, set: { model.setLightenLastPicked($0) })) {
+                Text(L10n.lightenLastPicked)
+                    .font(Theme.Typography.font(.body))
+                    .foregroundStyle(Theme.ink)
+            }
+            .tint(Theme.shu)
+            .accessibilityIdentifier("lighten_last_picked")
         } header: {
             Text(L10n.chancesSectionTitle)
                 .font(Theme.Typography.listSectionHeader)
                 .foregroundStyle(Theme.ink)
                 .textCase(nil)
+        } footer: {
+            Text(L10n.lightenLastPickedFooter)
+                .font(Theme.Typography.listSectionFooter)
+                .foregroundStyle(Theme.subInk)
         }
         .listRowBackground(Theme.card)
         .disabled(!model.canEdit)

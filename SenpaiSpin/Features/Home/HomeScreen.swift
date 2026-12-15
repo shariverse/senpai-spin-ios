@@ -9,6 +9,7 @@ struct HomeScreen: View {
     @State private var showingTierEditor = false
     @State private var pendingTemplate: RosterTemplate?
     @State private var showingBreakdown = false
+    @State private var showingNextTask = false
 
     var body: some View {
         // バーには題名を出さない（先頭の見出しに出す）。スクロールした内容がステータスバーの下に透けないよう、バーの縁の効果を使う。
@@ -43,6 +44,17 @@ struct HomeScreen: View {
                     reduceMotion: reduceMotion
                 )
                 spinButton
+                if showsAfterResult {
+                    ResultActions(
+                        canExclude: model.outcome != nil && model.entries.count > Config.minMembers,
+                        canRestore: !model.roster.excluded.isEmpty || !model.decisions.isEmpty,
+                        onExclude: { showingNextTask = true },
+                        onRestoreAll: { model.restoreAll() }
+                    )
+                }
+                if model.decisions.count >= 2 && !model.spinning {
+                    DecisionsCard(decisions: model.decisions)
+                }
             }
             .listRowBackground(Color.clear)
             .listRowSeparator(.hidden)
@@ -87,6 +99,16 @@ struct HomeScreen: View {
         .sheet(isPresented: $showingTierEditor) {
             TierEditorSheet(model: model)
         }
+        .sheet(isPresented: $showingNextTask) {
+            NextTaskSheet(
+                winner: model.outcome?.label ?? "",
+                usedTasks: model.decisions.map(\.task)
+            ) { task in
+                model.excludeWinner(nextTask: task)
+                spin()
+            }
+            .presentationDetents([.medium])
+        }
         .sheet(isPresented: $showingBreakdown) {
             RuleBreakdownSheet(roster: model.roster)
                 .presentationDetents([.medium, .large])
@@ -105,6 +127,29 @@ struct HomeScreen: View {
         .onChange(of: model.outcome) { _, outcome in
             guard let outcome else { return }
             AccessibilityNotification.Announcement(L10n.resultAnnouncement(outcome.label)).post()
+            settleLastPicked()
+        }
+    }
+
+    /// 結果のあとの操作を出すか（結果が出ている・外した人か決まったことがある。回っている間は出さない）。
+    private var showsAfterResult: Bool {
+        !model.spinning && (model.outcome != nil || !model.roster.excluded.isEmpty || !model.decisions.isEmpty)
+    }
+
+    /// 前回の人を当たりにくくする分を、止まったスライスを少し見せてから、スライスを縮める動きで反映する。
+    /// 盤面の回転も同じ長さ・曲線で動くので、針は当たった人のスライスの中に残る。「視差効果を減らす」では待たずに反映する。
+    private func settleLastPicked() {
+        guard model.hasPendingLastPicked else { return }
+        guard !reduceMotion else {
+            model.applyPendingLastPicked()
+            return
+        }
+        Task {
+            try? await Task.sleep(for: .seconds(Config.lastPickedSettleDelay))
+            let easing = Config.settleEasing
+            withAnimation(.timingCurve(easing.x1, easing.y1, easing.x2, easing.y2, duration: Config.lastPickedSettleDuration)) {
+                model.applyPendingLastPicked()
+            }
         }
     }
 
@@ -130,7 +175,7 @@ struct HomeScreen: View {
     private var spinButton: some View {
         VStack(spacing: 8) {
             Button(action: spin) {
-                Text(model.spinning ? L10n.spinning : L10n.spin)
+                Text(spinTitle)
                     .font(Theme.Typography.font(.title3, weight: .black))
                     .foregroundStyle(Theme.onShu)
                     .frame(maxWidth: 280, minHeight: Theme.Layout.spinButtonHeight)
@@ -143,12 +188,18 @@ struct HomeScreen: View {
             .accessibilityIdentifier("spin_button")
 
             if !model.roster.canSpin {
-                Text(L10n.needMoreMembers)
+                Text(model.roster.excluded.isEmpty ? L10n.needMoreMembers : L10n.remainingOne)
                     .font(Theme.Typography.font(.footnote))
                     .foregroundStyle(Theme.subInk)
             }
         }
         .frame(maxWidth: .infinity)
+    }
+
+    /// スピンのボタンの文字。回っている間は「回転中…」、結果が出ていれば「もう1回」。
+    private var spinTitle: String {
+        if model.spinning { return L10n.spinning }
+        return model.outcome == nil ? L10n.spin : L10n.spinAgain
     }
 
     private func spin() {
@@ -185,10 +236,12 @@ private struct TierSection: View {
                     name: member.name,
                     placeholder: model.roster.displayName(of: Member(id: member.id, name: "", tierID: member.tierID)),
                     color: Theme.tierColor(rank: rank),
-                    chance: entry.flatMap { total > 0 ? $0.weight / total : nil }
-                ) { name in
-                    model.renameMember(member.id, to: name)
-                }
+                    chance: entry.flatMap { total > 0 ? $0.weight / total : nil },
+                    isExcluded: model.roster.excluded.contains(member.id),
+                    isLastPicked: model.roster.lastPicked == member.id,
+                    onRestore: { model.restore(member.id) },
+                    onRename: { name in model.renameMember(member.id, to: name) }
+                )
                 .id(member.id)
             }
             .onDelete { offsets in
