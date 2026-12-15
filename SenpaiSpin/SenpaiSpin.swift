@@ -16,6 +16,8 @@ struct SenpaiSpin: App {
     @State private var homeModel = ScreenshotDemo.isEnabled
         ? HomeModel(roster: Roster(template: .starter, tierNames: L10n.tierNames(for: .starter)))
         : HomeModel(store: RosterStore())
+    /// 名前を付けたグループ。撮影モードでは保存しない
+    @State private var groupsModel = ScreenshotDemo.isEnabled ? GroupsModel() : GroupsModel(store: GroupStore())
 
     init() {
         // 分割の選択肢（向き・差のつけ方）の文字も同梱の書体にする（SwiftUI の `.font` は効かない）
@@ -36,7 +38,7 @@ struct SenpaiSpin: App {
     @ViewBuilder private var rootView: some View {
         switch ScreenshotDemo.scene {
         case .home, nil:
-            HomeScreen(model: homeModel)
+            HomeScreen(model: homeModel, groups: groupsModel)
         }
     }
 }
