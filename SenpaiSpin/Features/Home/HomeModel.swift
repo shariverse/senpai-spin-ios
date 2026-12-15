@@ -118,6 +118,26 @@ final class HomeModel {
         edit { $0 = Roster(template: template, tierNames: L10n.tierNames(for: template), task: $0.task) }
     }
 
+    /// 当たりやすい側（上ほど / 下ほど / みんな同じ）を変える。
+    func setDirection(_ direction: WeightDirection) {
+        edit { $0.rule.direction = direction }
+    }
+
+    /// 差のつけ方を変える。
+    func setStrength(_ strength: WeightStrength) {
+        edit { $0.rule.strength = strength }
+    }
+
+    /// お題を変える。盤面は変わらないので、表示中の結果は消さない（見出しだけ新しいお題になる）。
+    func setTask(_ text: String) {
+        guard canEdit else { return }
+        var next = roster
+        next.setTask(text)
+        guard next != roster else { return }
+        roster = next
+        store?.save(next)
+    }
+
     /// 参加者を変えて保存する。盤面が変わるので、表示中の結果は消す。回っている間は何もしない。
     private func edit(_ change: (inout Roster) -> Void) {
         guard canEdit else { return }
