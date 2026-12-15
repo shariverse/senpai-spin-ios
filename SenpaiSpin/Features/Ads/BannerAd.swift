@@ -8,33 +8,24 @@ extension View {
     }
 }
 
-/// バナー広告の置き場所。幅に合わせたアンカー型のアダプティブ バナー（large）の高さを取り、その中に広告を読み込む。
+/// バナー広告の置き場所。標準の 320 × 50 のバナーを中央に置く（アダプティブの大きいバナーはシートの下をふさぐので使わない）。
 struct BannerAdSlot: View {
     @Environment(ProStore.self) private var pro
-    @State private var width: CGFloat = 0
 
     var body: some View {
         if let unitID = AdPolicy.bannerUnitID,
            AdPolicy.showsBanner(isPro: pro.isPro, screenshotMode: ScreenshotDemo.isEnabled, unitID: unitID) {
-            let adSize = largeAnchoredAdaptiveBanner(width: max(width, 320))
-            Color.clear
+            BannerAdView(adSize: AdSizeBanner, unitID: unitID)
+                .frame(width: AdSizeBanner.size.width, height: AdSizeBanner.size.height)
                 .frame(maxWidth: .infinity)
-                .frame(height: adSize.size.height)
-                .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
-                .overlay {
-                    if width > 0 {
-                        BannerAdView(adSize: adSize, unitID: unitID)
-                            .frame(width: adSize.size.width, height: adSize.size.height)
-                            .id(Int(width))
-                    }
-                }
+                .padding(.vertical, 6)
                 .background(Theme.paper)
                 .accessibilityIdentifier("banner_ad")
         }
     }
 }
 
-/// Google Mobile Ads SDK のバナー。作ったときに 1 回だけ読み込む（幅が変わったら作り直す）。
+/// Google Mobile Ads SDK のバナー。作ったときに 1 回だけ読み込む。
 private struct BannerAdView: UIViewRepresentable {
     let adSize: AdSize
     let unitID: String
