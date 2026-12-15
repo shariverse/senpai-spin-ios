@@ -13,6 +13,8 @@ struct HomeScreen: View {
     @State private var showingNextTask = false
     @State private var showingSettings = false
     @State private var showingGroups = false
+    /// 結果の共有画像。結果が出て止まったら焼き、次のスピン・編集で捨てる。
+    @State private var shareImage: UIImage?
     @State private var sound = SpinSoundPlayer()
     @AppStorage(Config.soundEnabledKey) private var soundEnabled = true
     @AppStorage(Config.hapticsEnabledKey) private var hapticsEnabled = true
@@ -71,6 +73,10 @@ struct HomeScreen: View {
                 spinButton
                 if showsAfterResult {
                     ResultActions(
+                        shareText: model.outcome.map {
+                            L10n.shareText(task: model.roster.task, label: $0.label, rule: model.roster.ruleKind)
+                        },
+                        shareImage: shareImage,
                         canExclude: model.outcome != nil && model.entries.count > Config.minMembers,
                         canRestore: !model.roster.excluded.isEmpty || !model.decisions.isEmpty,
                         onExclude: { showingNextTask = true },
@@ -160,6 +166,15 @@ struct HomeScreen: View {
         }
         .sensoryFeedback(trigger: model.outcome) { _, outcome in
             hapticsEnabled && outcome != nil ? .success : nil
+        }
+        // 共有画像は結果が出て止まってから焼く（重い描画をスピンの回転・音・触覚に重ねない）。
+        // 前回の人を縮めて盤面が変わったら焼き直す
+        .task(id: ShareImageKey(outcome: model.spinning ? nil : model.outcome, roster: model.roster, rotation: model.rotation)) {
+            shareImage = nil
+            guard !model.spinning, let outcome = model.outcome else { return }
+            try? await Task.sleep(for: .milliseconds(200))
+            guard !Task.isCancelled else { return }
+            shareImage = ShareImageRenderer.render(roster: model.roster, outcome: outcome, rotation: model.rotation)
         }
         .onAppear { if soundEnabled { sound.prepare() } }
         .onDisappear { sound.stop() }
@@ -364,4 +379,11 @@ private struct ResultLine: View {
 
 #Preview {
     HomeScreen(model: HomeModel(roster: Roster(template: .senpaiKohai, tierNames: ["先輩", "同期", "後輩"])), groups: GroupsModel())
+}
+
+/// 共有画像を焼き直す鍵（結果・参加者・回転角）。
+private struct ShareImageKey: Equatable {
+    let outcome: SpinOutcome?
+    let roster: Roster
+    let rotation: Double
 }
