@@ -10,6 +10,8 @@
 	<string>$(GAD_BANNER_UNIT_ID)</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Used to save result images and videos to your photos.</string>
 	<key>UIAppFonts</key>
 	<array>
 		<string>ZenMaruGothic-Regular.ttf</string>
