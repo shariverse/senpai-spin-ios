@@ -203,6 +203,7 @@ final class SenpaiSpinUITests: XCTestCase {
 
         app.buttons["settings_button"].tap()
         let licenses = app.buttons["licenses_link"]
+        scrollTo(licenses, in: app)
         XCTAssertTrue(licenses.waitForExistence(timeout: 5))
         licenses.tap()
         let font = app.buttons["license_font"]

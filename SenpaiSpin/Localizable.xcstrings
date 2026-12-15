@@ -2172,6 +2172,96 @@
         }
       }
     },
+    "themeProNote" : {
+      "comment" : "盤面のテーマの注記",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Themes other than Standard come with Pro."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "標準以外のテーマは、Pro で使えます"
+          }
+        }
+      }
+    },
+    "themeSakura" : {
+      "comment" : "盤面のテーマ",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sakura"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "さくら"
+          }
+        }
+      }
+    },
+    "themeStandard" : {
+      "comment" : "盤面のテーマ",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Standard"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "標準"
+          }
+        }
+      }
+    },
+    "themeVivid" : {
+      "comment" : "盤面のテーマ",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vivid"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ビビッド"
+          }
+        }
+      }
+    },
+    "themeWashi" : {
+      "comment" : "盤面のテーマ（日本の伝統色）",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Japanese"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "和"
+          }
+        }
+      }
+    },
     "tierAge20" : {
       "comment" : "テンプレート「年代」の立場",
       "extractionState" : "manual",
@@ -2600,6 +2690,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld人のルーレット"
+          }
+        }
+      }
+    },
+    "wheelThemeSection" : {
+      "comment" : "設定の見出し",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wheel theme"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "盤面のテーマ"
           }
         }
       }

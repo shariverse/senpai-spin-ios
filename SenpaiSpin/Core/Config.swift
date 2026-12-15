@@ -74,6 +74,8 @@ enum Config {
     static let currentRosterKey = "currentRoster"
     /// 名前を付けて保存したグループ（`[SavedGroup]` の JSON。`GroupStore`）。
     static let savedGroupsKey = "savedGroups"
+    /// 盤面のテーマ（`WheelTheme` の `rawValue`。標準以外は Pro のときだけ効く）。
+    static let wheelThemeKey = "wheelTheme"
     /// 効果音の ON / OFF（既定は ON）。
     static let soundEnabledKey = "soundEnabled"
     /// 触覚の ON / OFF（既定は ON）。
