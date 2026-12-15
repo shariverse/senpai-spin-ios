@@ -6,14 +6,27 @@
     "subtitle はアプリ名の下に出るひとこと（30 字以内）。省略できる（省略すると App Store Connect 側の値を残す）。サブタイトルも検索の対象なので、keywords と同じ語を重ねなくてよい。",
     "promotionalText は省略できる（省略すると App Store Connect 側の値をそのまま残す）。",
     "whatsNew は「このバージョンの最新情報」。{\"version\": \"1.1.0\", \"text\": \"…\"} の形で書き、version が反映先のバージョンと一致するときだけ書き込む。",
-    "最初のバージョン（1.0.0）には最新情報の欄が無いので、2 つ目のバージョンから足す。",
-    "TODO: テンプレートの仮の文言。アプリを作ったら書き換える（Metadata/App Store は既定で dry-run）。"
+    "最初のバージョン（1.0.0）には最新情報の欄が無いので、2 つ目のバージョンから足す。"
   ],
-  "name": "TODO: App name",
-  "subtitle": "TODO: Short phrase under name",
-  "promotionalText": "TODO: One line about why people will love this app (up to 170 characters).",
-  "description": "TODO: App description. What the app does, its key features, and how to get started.\n\n■ Key features\n• Feature 1\n• Feature 2\n• Feature 3",
+  "name": "Senpai Spin: Role Picker",
+  "subtitle": "Picker wheel weighted by rank",
+  "promotionalText": "Decide who takes the job with a wheel where rank sets the chances. Pick who's more likely and how big the gap is. Slice size always equals the chance, so it's fair.",
+  "description": "Senpai Spin is a picker wheel where each person's chance depends on their rank: senior or junior, manager or new hire, older or younger.\nUse it to decide who organizes, who keeps the money, who cleans up, who goes shopping, or who presents first.\n\nJust choose the ranks, who's more likely (top ranks, bottom ranks, or equal), and how big the gap is (gentle, normal, or strong). No numbers to type.\n\n■ Slice size = chance\nEveryone can always see each chance as the size of a slice and as a percentage. The wheel stops at a point chosen evenly from the whole wheel, so the result follows exactly the chances you see. There is no way to fix a result in advance or to hide the chances.\n\n■ Features\n• Rank templates: Senpai & Kohai / Workplace (Manager, Lead, Staff, New hire) / School years / Age groups / Family / Everyone equal\n• Edit ranks and people: add, rename, and reorder ranks (names are optional)\n• Chance breakdown: see each rank's chance per person\n• Set aside & decide next: set aside whoever was picked and keep going, from organizer to treasurer to cleanup\n• Last pick less likely: halve the chance of whoever was picked last time\n• Groups: save the people you often spin with and load them in a tap\n• Share: share the result as an image, or as a vertical video with sound from the spin to the result\n• Flick to spin: spin the wheel with your finger\n• Click sounds, haptics, confetti, and a \"PICKED\" stamp (each can be turned off in Settings)\n• Dark Mode and Dynamic Type support\n\n■ Senpai Spin Pro (one-time purchase)\nBuy once, keep it forever.\n• No ads\n• Unlimited groups (the free version saves up to 3)\n• Wheel themes (Vivid, Sakura, Washi)\n\nThe free version shows a banner ad at the bottom of some screens (never on the spin screen).\nNo account required.",
   "keywords": [
-    "TODO: keyword"
+    "chooser",
+    "decide",
+    "random",
+    "names",
+    "senior",
+    "junior",
+    "seniority",
+    "boss",
+    "team",
+    "office",
+    "duty",
+    "chores",
+    "turn",
+    "fair",
+    "club"
   ]
 }
