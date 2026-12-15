@@ -107,6 +107,25 @@ struct SliceLayout: Hashable, Sendable {
     /// 見た目の停止位置を境目から離す角度（度）。
     static let stopMargin = 1.5
 
+    /// 盤面の広さが `self` から `next` に変わるとき（前回の人を当たりにくくした・人を外したなど）、針の下に
+    /// 同じスライス（添字 `index`）の同じ割合の位置が来る累積回転角。止まった人と針が食い違って見えないようにする。
+    /// 新しい位置は `next` のスライスの境目から `visualStopAngle` と同じだけ内側に寄せ、回転角は今の `rotation` から
+    /// 近い向き（±180 度以内）に動かす。スライスの並び（添字）は変わらない前提。
+    func rotationKeeping(index: Int, at rotation: Double, in next: SliceLayout) -> Double {
+        guard (0..<count).contains(index), (0..<next.count).contains(index) else { return rotation }
+        let angle = SliceLayout.wheelAngleUnderPointer(rotation: rotation)
+        let offset = SliceLayout.positiveMod(angle - startAngle(at: index))
+        let width = sweep(at: index)
+        let fraction = width > 0 ? min(max(offset / width, 0), 1) : 0.5
+        let target = next.visualStopAngle(
+            for: next.startAngle(at: index) + fraction * next.sweep(at: index), index: index
+        )
+        // 針の下の角度は (360 − R) mod 360 なので、角度を Δ 動かすには回転角を −Δ 動かす
+        var delta = SliceLayout.positiveMod(angle - target)
+        if delta > 180 { delta -= 360 }
+        return rotation + delta
+    }
+
     static func positiveMod(_ value: Double) -> Double {
         let remainder = value.truncatingRemainder(dividingBy: 360)
         return remainder < 0 ? remainder + 360 : remainder
