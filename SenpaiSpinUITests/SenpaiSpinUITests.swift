@@ -80,6 +80,38 @@ final class SenpaiSpinUITests: XCTestCase {
         XCTAssertTrue(addFourth.waitForExistence(timeout: 5))
     }
 
+    /// 当たりやすい側を変えるとルールの 1 文が変わり、押すと内訳が出る。お題を入れて回すと結果が出る。
+    @MainActor
+    func testRuleAndTask() throws {
+        let app = launchApp()
+
+        let capsule = app.buttons["rule_capsule"]
+        XCTAssertTrue(capsule.waitForExistence(timeout: 5))
+        let before = capsule.label
+
+        let direction = app.segmentedControls["direction_picker"]
+        scrollTo(direction, in: app)
+        XCTAssertTrue(direction.waitForExistence(timeout: 5))
+        direction.buttons.element(boundBy: 1).tap()
+
+        let task = app.textFields["task_field"]
+        XCTAssertTrue(task.exists)
+        task.tap()
+        task.typeText("Organizer\n")
+
+        app.swipeDown()
+        app.swipeDown()
+        XCTAssertTrue(capsule.waitForExistence(timeout: 5))
+        XCTAssertNotEqual(capsule.label, before)
+        capsule.tap()
+        let done = app.buttons["breakdown_done"]
+        XCTAssertTrue(done.waitForExistence(timeout: 5))
+        done.tap()
+
+        app.buttons["spin_button"].tap()
+        XCTAssertTrue(app.descendants(matching: .any)["result"].waitForExistence(timeout: 10))
+    }
+
     /// アプリ内の著作権表示が出ていることを確かめる。
     /// 設定やライセンスの画面へ移したら、その画面を開いてから確かめるように直す（年と名義の中身は Unit テストの AppCopyrightTests で確かめる）
     @MainActor
