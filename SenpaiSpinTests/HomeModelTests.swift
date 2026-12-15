@@ -218,4 +218,29 @@ struct HomeModelTests {
         #expect(model.roster.lastPicked == winner)
         #expect(!model.hasPendingLastPicked)
     }
+
+    @Test("回転音の時刻はスピンの動きで境目を越える時刻") func clickTimesFollowBoundaries() throws {
+        let model = makeModel()
+        let layout = model.layout
+        _ = try #require(model.beginSpin(reducedMotion: false))
+        #expect(!model.clickTimes.isEmpty)
+        #expect(model.clickTimes == model.motion.boundaryCrossings(layout: layout, minInterval: Config.clickMinInterval))
+    }
+
+    @Test("視差効果を減らす設定では回転音を鳴らさない") func reducedMotionHasNoClicks() throws {
+        let model = makeModel()
+        _ = try #require(model.beginSpin(reducedMotion: true))
+        #expect(model.clickTimes.isEmpty)
+    }
+
+    @Test("回っている間は境目ごとに触覚を刻み止まったら刻まない") func ticksWhileSpinning() async throws {
+        let model = makeModel()
+        model.rotation = try #require(model.beginSpin(reducedMotion: false))
+        try await Task.sleep(for: .seconds(0.5))
+        let ticked = model.boundaryTick
+        #expect(ticked > 0)
+        model.finishSpin()
+        try await Task.sleep(for: .seconds(0.3))
+        #expect(model.boundaryTick == ticked)
+    }
 }
