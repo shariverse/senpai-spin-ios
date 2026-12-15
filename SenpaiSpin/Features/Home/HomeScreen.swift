@@ -15,6 +15,9 @@ struct HomeScreen: View {
     @State private var showingGroups = false
     /// 結果の共有画像。結果が出て止まったら焼き、次のスピン・編集で捨てる。
     @State private var shareImage: UIImage?
+    /// 共有動画を作っている間の進み具合（0...1）。作っていなければ nil。
+    @State private var videoProgress: Double?
+    @State private var videoFailed = false
     @State private var sound = SpinSoundPlayer()
     @AppStorage(Config.soundEnabledKey) private var soundEnabled = true
     @AppStorage(Config.hapticsEnabledKey) private var hapticsEnabled = true
@@ -77,6 +80,8 @@ struct HomeScreen: View {
                             L10n.shareText(task: model.roster.task, label: $0.label, rule: model.roster.ruleKind)
                         },
                         shareImage: shareImage,
+                        videoProgress: videoProgress,
+                        onShareVideo: model.outcome == nil ? nil : { shareVideo() },
                         canExclude: model.outcome != nil && model.entries.count > Config.minMembers,
                         canRestore: !model.roster.excluded.isEmpty || !model.decisions.isEmpty,
                         onExclude: { showingNextTask = true },
@@ -176,6 +181,9 @@ struct HomeScreen: View {
             guard !Task.isCancelled else { return }
             shareImage = ShareImageRenderer.render(roster: model.roster, outcome: outcome, rotation: model.rotation)
         }
+        .alert(L10n.shareVideoFailed, isPresented: $videoFailed) {
+            Button(L10n.done, role: .cancel) {}
+        }
         .onAppear { if soundEnabled { sound.prepare() } }
         .onDisappear { sound.stop() }
     }
@@ -243,6 +251,29 @@ struct HomeScreen: View {
             }
         }
         .frame(maxWidth: .infinity)
+    }
+
+    /// 共有動画を作って、できたら共有シートを開く（SPEC §9.2）。作っている間は進み具合をボタンに出す。
+    private func shareVideo() {
+        guard videoProgress == nil, !model.spinning, let outcome = model.outcome else { return }
+        let roster = model.roster
+        let rotation = model.rotation
+        let distance = model.lastSpinDistance
+        let text = L10n.shareText(task: roster.task, label: outcome.label, rule: roster.ruleKind)
+        videoProgress = 0
+        Task {
+            defer { videoProgress = nil }
+            do {
+                let url = try await ShareVideoRenderer.render(
+                    roster: roster, outcome: outcome, endRotation: rotation, spinDistance: distance
+                ) { value in
+                    if videoProgress != nil { videoProgress = value }
+                }
+                ActivityPresenter.present(items: [url, text])
+            } catch {
+                videoFailed = true
+            }
+        }
     }
 
     /// スピンのボタンの文字。回っている間は「回転中…」、結果が出ていれば「もう1回」。
