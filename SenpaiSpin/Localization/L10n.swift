@@ -178,6 +178,20 @@ enum L10n {
     static var proUnavailable: String { tr("proUnavailable") }
     static var proSeeMore: String { tr("proSeeMore") }
 
+    // MARK: 盤面のテーマ
+
+    static var wheelThemeSection: String { tr("wheelThemeSection") }
+    static var themeProNote: String { tr("themeProNote") }
+
+    static func themeName(_ theme: WheelTheme) -> String {
+        switch theme {
+        case .standard: tr("themeStandard")
+        case .vivid: tr("themeVivid")
+        case .sakura: tr("themeSakura")
+        case .washi: tr("themeWashi")
+        }
+    }
+
     // MARK: テンプレート
 
     static func templateTitle(_ template: RosterTemplate) -> String {
@@ -207,7 +221,8 @@ enum L10n {
         "shareDecidedWithTask", "shareDecided", "shareHashtag", "sharePerPerson", "shareVideo", "shareVideoMaking",
         "shareVideoFailed", "videoHeading", "videoHeadingTask", "proTitle", "proSubtitle", "proBenefitNoAds",
         "proBenefitNoAdsDetail", "proBenefitGroups", "proBenefitGroupsDetail", "proBenefitThemes", "proBenefitThemesDetail",
-        "proFreeNote", "proBuy", "proRestore", "proOwned", "proFailed", "proPending", "proUnavailable", "proSeeMore"
+        "proFreeNote", "proBuy", "proRestore", "proOwned", "proFailed", "proPending", "proUnavailable", "proSeeMore",
+        "wheelThemeSection", "themeStandard", "themeVivid", "themeSakura", "themeWashi", "themeProNote"
     ] + taskSuggestionKeys + RosterTemplate.allCases.flatMap(\.tierKeys)
         + RosterTemplate.allCases.map { "template" + $0.rawValue.prefix(1).uppercased() + $0.rawValue.dropFirst() }
 

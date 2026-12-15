@@ -8,6 +8,7 @@ struct SettingsSheet: View {
     @AppStorage(Config.soundEnabledKey) private var soundEnabled = true
     @AppStorage(Config.hapticsEnabledKey) private var hapticsEnabled = true
     @AppStorage(Config.appearanceModeKey) private var appearanceMode = AppearanceMode.default
+    @AppStorage(Config.wheelThemeKey) private var wheelTheme = WheelTheme.default.rawValue
     @Environment(ProStore.self) private var pro
     @State private var showingPro = false
 
@@ -40,6 +41,18 @@ struct SettingsSheet: View {
                     sectionHeader(L10n.soundSection)
                 } footer: {
                     sectionFooter(L10n.soundFooter)
+                }
+
+                Section {
+                    ForEach(WheelTheme.allCases) { theme in
+                        themeRow(theme)
+                    }
+                } header: {
+                    sectionHeader(L10n.wheelThemeSection)
+                } footer: {
+                    if !pro.isPro {
+                        sectionFooter(L10n.themeProNote)
+                    }
                 }
 
                 Section {
@@ -95,6 +108,45 @@ struct SettingsSheet: View {
                 }
             }
         }
+    }
+
+    /// テーマの行（色見本・名前・選んでいる印。Pro のテーマで Pro でなければ錠前）。押すと選ぶ（Pro でなければ Pro の画面を開く）。
+    private func themeRow(_ theme: WheelTheme) -> some View {
+        let locked = theme.isPro && !pro.isPro
+        let selected = (pro.isPro ? WheelTheme(storedValue: wheelTheme) : .standard) == theme
+        return Button {
+            if locked {
+                showingPro = true
+            } else {
+                wheelTheme = theme.rawValue
+            }
+        } label: {
+            HStack(spacing: 12) {
+                HStack(spacing: -6) {
+                    ForEach(0..<theme.paints.count, id: \.self) { index in
+                        Circle()
+                            .fill(Color(hex: theme.paints[index]))
+                            .overlay(Circle().strokeBorder(Theme.card, lineWidth: 2))
+                            .frame(width: 22, height: 22)
+                    }
+                }
+                .accessibilityHidden(true)
+                Text(L10n.themeName(theme))
+                    .foregroundStyle(Theme.ink)
+                Spacer()
+                if locked {
+                    Image(systemName: "lock.fill")
+                        .foregroundStyle(Theme.subInk)
+                } else if selected {
+                    Image(systemName: "checkmark")
+                        .foregroundStyle(Theme.shuText)
+                }
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(selected ? .isSelected : [])
+        .accessibilityIdentifier("theme_\(theme.rawValue)")
     }
 
     private func sectionHeader(_ text: String) -> some View {
