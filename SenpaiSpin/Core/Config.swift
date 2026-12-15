@@ -26,6 +26,22 @@ enum Config {
     /// 「視差効果を減らす」で、回さずに結果を出すまでの秒。
     static let reducedMotionSpinDuration: TimeInterval = 0.32
 
+    // MARK: フリック（SPEC §5.2。前身のアプリと同じ値）
+
+    /// フリックをスピンとみなす角速度（度/秒）の下限。これ未満では惰性で少し回すだけ（`FlickCoast`）。
+    static let flickMinAngularVelocity: Double = 240
+    /// これ以上の角速度で周回数が最大になる（度/秒）。
+    static let flickMaxAngularVelocity: Double = 1_800
+    /// 惰性で回る角度の係数（秒）。回る角度 = 離した角速度 × これ。
+    static let flickCoastFactor: TimeInterval = 0.25
+    /// 惰性で回る角度の上限と下限（度）。
+    static let flickCoastMaxAngle: Double = 60
+    static let flickCoastMinAngle: Double = 3
+    /// 盤面の中心からこれより近いところは角度が定まらないので、指の動きを数えない（pt）。
+    static let flickDeadZoneRadius: Double = 24
+    /// フリックの角速度を測る、指を離す直前の窓（秒）。
+    static let flickSampleWindow: TimeInterval = 0.15
+
     // MARK: 音と触覚（SPEC §5.3）
 
     /// 回転音を鳴らす間隔の下限（秒）。これより詰まった境目は間引く（序盤の速いところ）。
@@ -38,6 +54,8 @@ enum Config {
     static let hapticMinInterval: TimeInterval = 0.06
     /// 回し始めの触覚の強さ。
     static let hapticSpinStartWeight: SensoryFeedback.Weight = .medium
+    /// 指で動かしている間の境目の触覚の強さ（スピン中の刻みより強め）。
+    static let hapticDragBoundaryWeight: SensoryFeedback.Weight = .medium
 
     // MARK: 前回の人（SPEC §7.4）
 
