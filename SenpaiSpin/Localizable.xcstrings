@@ -1002,6 +1002,294 @@
         }
       }
     },
+    "proBenefitGroups" : {
+      "comment" : "Pro の画面のできること",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unlimited groups"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "グループを好きなだけ保存"
+          }
+        }
+      }
+    },
+    "proBenefitGroupsDetail" : {
+      "comment" : "Pro の画面のできることの説明。%lld は無料の上限",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The free version saves up to %lld."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無料版は%lld個までです"
+          }
+        }
+      }
+    },
+    "proBenefitNoAds" : {
+      "comment" : "Pro の画面のできること",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No ads"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "広告なし"
+          }
+        }
+      }
+    },
+    "proBenefitNoAdsDetail" : {
+      "comment" : "Pro の画面のできることの説明",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Removes the ads from editing, groups and settings."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "編集・グループ・設定の画面の広告を消します"
+          }
+        }
+      }
+    },
+    "proBenefitThemes" : {
+      "comment" : "Pro の画面のできること",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wheel themes"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "盤面のテーマ"
+          }
+        }
+      }
+    },
+    "proBenefitThemesDetail" : {
+      "comment" : "Pro の画面のできることの説明",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pick a color style for the wheel."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "盤面の色合いを選べます"
+          }
+        }
+      }
+    },
+    "proBuy" : {
+      "comment" : "Pro の画面の購入のボタン。%@ は価格",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buy for %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ で購入"
+          }
+        }
+      }
+    },
+    "proFailed" : {
+      "comment" : "購入に失敗したときの知らせ",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The purchase didn't go through. Please try again."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "購入できませんでした。もう一度お試しください。"
+          }
+        }
+      }
+    },
+    "proFreeNote" : {
+      "comment" : "Pro の画面の注記",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weights, templates and sharing stay free."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重み・テンプレート・共有は、無料のまま使えます"
+          }
+        }
+      }
+    },
+    "proOwned" : {
+      "comment" : "Pro を買ったあとの表示",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You have Pro. Thank you!"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro を使っています。ありがとうございます！"
+          }
+        }
+      }
+    },
+    "proPending" : {
+      "comment" : "購入が承認待ちのときの知らせ",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waiting for approval."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "購入の承認を待っています"
+          }
+        }
+      }
+    },
+    "proRestore" : {
+      "comment" : "購入の復元のボタン",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restore purchase"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "購入を復元"
+          }
+        }
+      }
+    },
+    "proSeeMore" : {
+      "comment" : "Pro の画面を開くボタン",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "See Pro"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro を見る"
+          }
+        }
+      }
+    },
+    "proSubtitle" : {
+      "comment" : "Pro の画面の説明",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One-time purchase. Yours to keep."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1回の購入で、ずっと使えます"
+          }
+        }
+      }
+    },
+    "proTitle" : {
+      "comment" : "Pro の画面の題名",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Senpai Spin Pro"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "先輩スピン Pro"
+          }
+        }
+      }
+    },
+    "proUnavailable" : {
+      "comment" : "商品を読み込めないときの表示",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro isn't available right now. Check your connection and try again."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今は購入できません。通信を確かめて、もう一度お試しください。"
+          }
+        }
+      }
+    },
     "remainingOne" : {
       "comment" : "外して残りが1人になったときの注記",
       "extractionState" : "manual",

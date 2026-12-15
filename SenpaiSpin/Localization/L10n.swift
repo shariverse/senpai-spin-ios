@@ -159,6 +159,25 @@ enum L10n {
         return [headline, ruleSentence(rule), "", shareHashtag].joined(separator: "\n")
     }
 
+    // MARK: Pro（SPEC §10.1）
+
+    static var proTitle: String { tr("proTitle") }
+    static var proSubtitle: String { tr("proSubtitle") }
+    static var proBenefitNoAds: String { tr("proBenefitNoAds") }
+    static var proBenefitNoAdsDetail: String { tr("proBenefitNoAdsDetail") }
+    static var proBenefitGroups: String { tr("proBenefitGroups") }
+    static var proBenefitGroupsDetail: String { fmt("proBenefitGroupsDetail", Config.freeGroupLimit) }
+    static var proBenefitThemes: String { tr("proBenefitThemes") }
+    static var proBenefitThemesDetail: String { tr("proBenefitThemesDetail") }
+    static var proFreeNote: String { tr("proFreeNote") }
+    static func proBuy(_ price: String) -> String { fmt("proBuy", price) }
+    static var proRestore: String { tr("proRestore") }
+    static var proOwned: String { tr("proOwned") }
+    static var proFailed: String { tr("proFailed") }
+    static var proPending: String { tr("proPending") }
+    static var proUnavailable: String { tr("proUnavailable") }
+    static var proSeeMore: String { tr("proSeeMore") }
+
     // MARK: テンプレート
 
     static func templateTitle(_ template: RosterTemplate) -> String {
@@ -186,7 +205,9 @@ enum L10n {
         "copyright", "groups", "saveCurrentGroup", "groupNameTitle", "groupNamePlaceholder", "save", "loadGroupTitle",
         "loadGroupMessage", "load", "overwriteGroup", "renameGroup", "groupsLimitFree", "groupsEmpty", "groupSummary", "share",
         "shareDecidedWithTask", "shareDecided", "shareHashtag", "sharePerPerson", "shareVideo", "shareVideoMaking",
-        "shareVideoFailed", "videoHeading", "videoHeadingTask"
+        "shareVideoFailed", "videoHeading", "videoHeadingTask", "proTitle", "proSubtitle", "proBenefitNoAds",
+        "proBenefitNoAdsDetail", "proBenefitGroups", "proBenefitGroupsDetail", "proBenefitThemes", "proBenefitThemesDetail",
+        "proFreeNote", "proBuy", "proRestore", "proOwned", "proFailed", "proPending", "proUnavailable", "proSeeMore"
     ] + taskSuggestionKeys + RosterTemplate.allCases.flatMap(\.tierKeys)
         + RosterTemplate.allCases.map { "template" + $0.rawValue.prefix(1).uppercased() + $0.rawValue.dropFirst() }
 

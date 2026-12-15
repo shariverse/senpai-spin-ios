@@ -183,6 +183,19 @@ final class SenpaiSpinUITests: XCTestCase {
         XCTAssertTrue(app.buttons["spin_button"].waitForExistence(timeout: 5))
     }
 
+    /// 設定画面から Pro の画面を開ける（買っていなければ、購入の復元がある）。
+    @MainActor
+    func testSettingsOpensPro() throws {
+        let app = launchApp()
+
+        app.buttons["settings_button"].tap()
+        let pro = app.buttons["settings_pro"]
+        XCTAssertTrue(pro.waitForExistence(timeout: 5))
+        pro.tap()
+        XCTAssertTrue(app.buttons["pro_restore"].waitForExistence(timeout: 10))
+        app.buttons["pro_done"].tap()
+    }
+
     /// 設定画面から同梱の書体のライセンスの全文を開ける。
     @MainActor
     func testSettingsShowsLicense() throws {

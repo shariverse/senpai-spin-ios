@@ -470,6 +470,7 @@ private struct ResultLine: View {
 
 #Preview {
     HomeScreen(model: HomeModel(roster: Roster(template: .senpaiKohai, tierNames: ["先輩", "同期", "後輩"])), groups: GroupsModel())
+        .environment(ProStore(listensForUpdates: false))
 }
 
 /// 共有画像を焼き直す鍵（結果・参加者・回転角）。

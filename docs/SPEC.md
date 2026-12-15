@@ -195,6 +195,9 @@
 - 中身: 広告なし・グループの保存の上限なし・盤面のテーマ（配色）の追加。
 - 重み・テンプレート・共有は無料のまま（課金の壁に入れない。[RESEARCH.md](RESEARCH.md) の §2）。
 - 購入の復元を設定に置く。
+- 製品 ID は `jp.shilokuma.SenpaiSpin.pro`（App Store Connect で作成済み）。StoreKit 2 で、購入状態は `Transaction.currentEntitlements` から決め、ほかの端末での購入・返金などは `Transaction.updates` で反映する。
+- Pro の画面は、設定の「Pro を見る」と、グループの上限に達したときの「Pro を見る」から開く。できること・価格・購入・購入の復元を出し、買ったあとはお礼を出す。
+- 手元で確かめるための StoreKit の設定ファイル（リポジトリ直下の `SenpaiSpin.storekit`）を、スキームの起動とテストで読む。
 
 ### 10.2 広告
 
