@@ -1776,6 +1776,42 @@
         }
       }
     },
+    "spinEffects" : {
+      "comment" : "設定の切り替え（紙吹雪とはんこ）",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Result effects"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "結果の演出"
+          }
+        }
+      }
+    },
+    "spinEffectsFooter" : {
+      "comment" : "結果の演出の注記",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confetti and a stamp when the result appears."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "結果が出たときの紙吹雪とはんこです。"
+          }
+        }
+      }
+    },
     "spinning" : {
       "comment" : "回っている間のボタンの文字",
       "extractionState" : "manual",
@@ -1790,6 +1826,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "回転中…"
+          }
+        }
+      }
+    },
+    "stamp" : {
+      "comment" : "結果の帯に押すはんこの文字（短く）",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PICKED"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "決定"
           }
         }
       }

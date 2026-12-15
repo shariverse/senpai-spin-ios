@@ -78,6 +78,8 @@ enum Config {
     static let wheelThemeKey = "wheelTheme"
     /// 効果音の ON / OFF（既定は ON）。
     static let soundEnabledKey = "soundEnabled"
+    /// 結果の演出（紙吹雪とはんこ）の ON / OFF（既定は ON）。
+    static let effectsEnabledKey = "effectsEnabled"
     /// 触覚の ON / OFF（既定は ON）。
     static let hapticsEnabledKey = "hapticsEnabled"
 }
