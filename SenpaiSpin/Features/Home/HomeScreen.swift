@@ -10,16 +10,26 @@ struct HomeScreen: View {
     @State private var pendingTemplate: RosterTemplate?
     @State private var showingBreakdown = false
     @State private var showingNextTask = false
+    @State private var showingSettings = false
     @State private var sound = SpinSoundPlayer()
     @AppStorage(Config.soundEnabledKey) private var soundEnabled = true
     @AppStorage(Config.hapticsEnabledKey) private var hapticsEnabled = true
 
     var body: some View {
-        // バーには題名を出さない（先頭の見出しに出す）。スクロールした内容がステータスバーの下に透けないよう、バーの縁の効果を使う。
-        // 設定のボタンは、設定画面の PR でこのバーに置く
+        // バーには題名を出さない（先頭の見出しに出す）。スクロールした内容がステータスバーの下に透けないよう、バーの縁の効果を使う
         NavigationStack {
             list
                 .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button(L10n.settings, systemImage: "gearshape") { showingSettings = true }
+                            .disabled(model.spinning)
+                            .accessibilityIdentifier("settings_button")
+                    }
+                }
+        }
+        .sheet(isPresented: $showingSettings) {
+            SettingsSheet()
         }
     }
 
@@ -86,11 +96,6 @@ struct HomeScreen: View {
             .foregroundStyle(Theme.shuText)
             .listRowBackground(Theme.card)
             .disabled(!model.canEdit)
-
-            Section {
-                CopyrightNoticeView()
-            }
-            .listRowBackground(Color.clear)
         }
         .listStyle(.insetGrouped)
         .scrollContentBackground(.hidden)
