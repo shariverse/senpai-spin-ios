@@ -12,4 +12,9 @@ enum Config {
 
     /// 1 回のスピンで回る周回数（SPEC §5.2）。
     static let fullSpinRange: ClosedRange<Int> = 4...8
+
+    // MARK: 保存の鍵（UserDefaults）。リリースしたら変えない
+
+    /// 外観のモード（`AppearanceMode` の `rawValue`）。
+    static let appearanceModeKey = "appearanceMode"
 }

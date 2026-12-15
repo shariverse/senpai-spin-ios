@@ -9,9 +9,14 @@ import SwiftUI
 
 @main
 struct SenpaiSpin: App {
+    /// 外観のモード（設定の「外観」）。未設定・読めない値は自動（端末の外観に従う）。
+    @AppStorage(Config.appearanceModeKey) private var appearanceMode = AppearanceMode.default
+
     var body: some Scene {
         WindowGroup {
             rootView
+                .appTypography()
+                .appAppearance(appearanceMode)
         }
     }
 

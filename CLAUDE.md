@@ -25,6 +25,19 @@
 - プロジェクトはフォルダ同期グループなので、ファイルの追加・削除で pbxproj は変わらない。
 - スピン・演出・音・共有画像などは、前身のアプリ（`shariverse/deki-roulette-ios`。審査に落ちて開発を止めた）のコードを移して使う。
   移すときは、等分の盤面を前提にした計算（`360 / count`）を、重みに応じた境目の角度（`SliceLayout`）で計算するように直す。指定・印・ステルスに関わるコード（`targetId` / `firstId` / `lastId`、`MarkVisibility`、`ScreenCaptureMonitor`、`SpinTease`）は持ち込まない。
+- 既定のアクター隔離は MainActor（アプリとテストのターゲット）。テストの引数に渡すファイル直下の定数は `nonisolated` を付ける。
+
+### 配色と書体
+
+- 配色・書体は `Design/Theme.swift` のトークンから引き、View に色や書体を直接書かない。見た目は「明るく軽い、職場や部活の集まりのノリ」で、金・紫の暗い地・電飾のようなカジノ風の配色は使わない。
+- 色は `Color(light:dark:)` の 2 値で、外観のモード（`AppearanceMode`。自動 / ライト / ダーク、既定は自動。`@AppStorage(Config.appearanceModeKey)`）がアプリの根の `appAppearance(_:)` で決める。
+  地は `paper`、カード・入力欄は `card`、線は `line`、本文は `ink`、補助の文字は `subInk`。
+- 朱色（`shu`）はスピンのボタンと「決まり」の印の塗りだけに使う（文字は `onShu`。地の上の朱色の文字は `shuText`）。
+- 立場の色（`tierColors`。上の段から 6 色、`Theme.tierColor(rank:)`）は、同じ立場の人を同じ色で塗り、スライスの間を `wheelSeparator` の線で分ける。色は立場の見分けにだけ使い、重みの大小を表さない。上に置く文字は `onTier`。
+- 盤面・立場の色・朱色の塗りは外観で変えない（共有画像・共有動画と同じ見た目にするため）。追加した配色は `ThemeContrastTests` でコントラスト比を確かめる（文字は 4.5:1 以上）。
+- 書体は同梱の Zen Maru Gothic（SIL OFL 1.1。`Resources/Fonts` の Regular / Bold / Black とライセンス文。改変せずに置き、`Info.plist` の `UIAppFonts` で登録）。
+  テキストスタイルは `Theme.Typography.font(_:weight:)`（Dynamic Type に追従）、盤面・共有画像は `fixed(size:weight:)`、UIKit で描く文字は `uiFont(size:weight:)`。
+  太さはフェイスで出すので `.weight(_:)` / `.bold()` を掛けない。アプリの根の `appTypography()` で `.font` を持たない文字も同梱の書体にする。`.fontDesign(.rounded)` を同梱の書体の上の環境に置かない。
 
 ### ビルドとテスト
 

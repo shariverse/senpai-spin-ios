@@ -14,13 +14,14 @@ struct CopyrightNoticeView: View {
     var body: some View {
         VStack(spacing: 4) {
             Text(verbatim: AppCopyright.allRightsReserved)
-                .font(.footnote)
+                .font(Theme.Typography.font(.footnote))
+                .foregroundStyle(Theme.ink)
                 .accessibilityIdentifier("app_copyright")
 
             // swiftlint:disable:next line_length
             Text("The program, artwork, and text of this app are protected by copyright. They may not be copied, modified, or redistributed without permission.")
-                .font(.caption2)
-                .foregroundStyle(.secondary)
+                .font(Theme.Typography.font(.caption2))
+                .foregroundStyle(Theme.subInk)
                 .accessibilityIdentifier("app_copyright_description")
         }
         .multilineTextAlignment(.center)
