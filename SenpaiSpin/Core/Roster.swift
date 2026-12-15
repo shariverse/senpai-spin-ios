@@ -123,18 +123,6 @@ struct WheelEntry: Identifiable, Hashable, Sendable {
     var id: Member.ID { memberID }
 }
 
-extension Roster {
-    /// 最初の起動で始める「先輩・後輩」（先輩 1・同期 2・後輩 2、名前は空。SPEC §7.1）。
-    /// 立場の名前は表示の言語に合わせて呼ぶ側が渡す（`L10n.starterTierNames`）。`counts` は上の段からの人数。
-    static func starter(tierNames: [String], counts: [Int] = Config.starterMemberCounts) -> Roster {
-        let tiers = tierNames.map { Tier(name: $0) }
-        let members = zip(tiers, counts).flatMap { tier, count in
-            (0..<max(count, 0)).map { _ in Member(tierID: tier.id) }
-        }
-        return Roster(tiers: tiers, members: members)
-    }
-}
-
 extension [WheelEntry] {
     /// 各項目が、同じ立場の中で何番目か（0 始まり）。盤面の塗りを同じ立場の中で交互に変えるのに使う（SPEC §4）。
     var indicesInTier: [Int] {
