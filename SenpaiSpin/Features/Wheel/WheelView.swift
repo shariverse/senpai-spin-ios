@@ -1,7 +1,19 @@
 import SwiftUI
 
+/// 指で盤面を回すときの受け口（SPEC §5.2）。`interactive` が false の間（回っている間）は指の動きを使わない。
+struct WheelDragHandlers {
+    var interactive: Bool
+    /// 盤面の円の内側で触れ始めた（惰性で回っていれば止める）。
+    var onGrab: () -> Void
+    /// 指が中心のまわりを `delta` 度回った（画面上の時計回りが正）。
+    var onChanged: (Double) -> Void
+    /// 指を離した。指を離す直前の角速度（度/秒）。
+    var onEnded: (Double) -> Void
+}
+
 /// 盤面と 12 時の針。盤面は `rotation`（累積の回転角、時計回りが正）だけ回し、針は回さない。
 /// 枠は正方形で、幅いっぱい（`Theme.Layout.wheelMaxDiameter` まで）に描く。
+/// `drag` を渡すと、盤面の円の内側で触れ始めたドラッグを受ける（縁の外・針の先はスクロールに渡す）。
 struct WheelView: View {
     let entries: [WheelEntry]
     let layout: SliceLayout
@@ -13,6 +25,11 @@ struct WheelView: View {
     var highlight: Int?
     /// 回転と強調の変化を補間するか（「視差効果を減らす」では false）。
     var animated = true
+    var drag: WheelDragHandlers?
+
+    @State private var samples: [FlickSpin.Sample] = []
+    @State private var lastLocation: CGPoint?
+    @State private var dragging = false
 
     var body: some View {
         GeometryReader { proxy in
@@ -26,11 +43,51 @@ struct WheelView: View {
                     .offset(y: -Theme.Layout.pointerHeight * 0.18)
             }
             .frame(width: side, height: side)
+            .contentShape(Circle().scale(WheelDrag.hitRadius(side: Double(side)) * 2 / Double(max(side, 1))))
+            .gesture(dragGesture(side: side), including: drag == nil ? .none : .all)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
         .aspectRatio(1, contentMode: .fit)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(L10n.wheelAccessibilityLabel(entries.count))
+    }
+}
+
+extension WheelView {
+    /// 盤面のドラッグ。円の内側で触れ始めたときだけ追従し、離したら直前の角速度を渡す。
+    private func dragGesture(side: CGFloat) -> some Gesture {
+        let center = CGPoint(x: side / 2, y: side / 2)
+        return DragGesture(minimumDistance: 2, coordinateSpace: .local)
+            .onChanged { value in
+                guard let drag, drag.interactive else { return }
+                if !dragging {
+                    guard WheelDrag.contains(value.startLocation, center: center, side: Double(side)) else { return }
+                    dragging = true
+                    samples = []
+                    lastLocation = value.startLocation
+                    drag.onGrab()
+                }
+                let delta = WheelDrag.rotationDelta(from: lastLocation ?? value.startLocation, to: value.location, center: center)
+                lastLocation = value.location
+                record(value)
+                if delta != 0 { drag.onChanged(delta) }
+            }
+            .onEnded { value in
+                guard dragging else { return }
+                dragging = false
+                record(value)
+                let velocity = FlickSpin.angularVelocity(samples: samples, center: center)
+                samples = []
+                lastLocation = nil
+                drag?.onEnded(velocity)
+            }
+    }
+
+    /// 指の位置を記録する（フリックの角速度に使うのは直近の `Config.flickSampleWindow` 秒だけ）。
+    private func record(_ value: DragGesture.Value) {
+        let time = value.time.timeIntervalSinceReferenceDate
+        samples.append(FlickSpin.Sample(time: time, location: value.location))
+        samples.removeAll { $0.time < time - Config.flickSampleWindow * 2 }
     }
 }
 
