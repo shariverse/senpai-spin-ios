@@ -20,11 +20,26 @@ enum ShareVideoRenderer {
         let timeline = ShareVideoTimeline(endRotation: endRotation, distance: spinDistance)
         let layers = try ShareVideoLayers.make(roster: roster, outcome: outcome)
         let audio = ShareVideoSound.make(timeline: timeline, layout: SliceLayout(entries: roster.entries))
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("senpai-spin-\(UUID().uuidString).mp4")
+        removeOldVideos()
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("\(filePrefix)\(UUID().uuidString).mp4")
         try await ShareVideoWriter.write(layers: layers, frames: timeline.frames, audio: audio, to: url) { value in
             Task { @MainActor in progress(value) }
         }
         return url
+    }
+}
+
+extension ShareVideoRenderer {
+    /// 書き出す動画のファイル名の頭。
+    static let filePrefix = "senpai-spin-"
+
+    /// 前に作った動画を一時フォルダから消す（作るたびに数 MB ずつ残らないように）。
+    static func removeOldVideos() {
+        let directory = FileManager.default.temporaryDirectory
+        let names = (try? FileManager.default.contentsOfDirectory(atPath: directory.path)) ?? []
+        for name in names where name.hasPrefix(filePrefix) && name.hasSuffix(".mp4") {
+            try? FileManager.default.removeItem(at: directory.appendingPathComponent(name))
+        }
     }
 }
 

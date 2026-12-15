@@ -75,5 +75,9 @@ struct ShareVideoTests {
         #expect(size == CGSize(width: 1_080, height: 1_920))
         #expect(try await !asset.loadTracks(withMediaType: .audio).isEmpty)
         print("SHARE_VIDEO_PATH=\(url.path)")
+
+        // 次の動画を作る前に、前の動画は消す
+        ShareVideoRenderer.removeOldVideos()
+        #expect(!FileManager.default.fileExists(atPath: url.path))
     }
 }
