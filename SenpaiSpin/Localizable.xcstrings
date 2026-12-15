@@ -1344,6 +1344,60 @@
         }
       }
     },
+    "shareVideo" : {
+      "comment" : "結果のあとの動画で共有のボタン",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Video"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "動画"
+          }
+        }
+      }
+    },
+    "shareVideoFailed" : {
+      "comment" : "動画を作れなかったときの知らせ",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't make the video. Please try again."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "動画を作れませんでした。もう一度お試しください。"
+          }
+        }
+      }
+    },
+    "shareVideoMaking" : {
+      "comment" : "動画を作っている間のボタン。%@ は進み具合の百分率",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Making %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "作成中 %@"
+          }
+        }
+      }
+    },
     "soundEffects" : {
       "comment" : "設定の切り替え",
       "extractionState" : "manual",
@@ -2204,6 +2258,42 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "バージョン"
+          }
+        }
+      }
+    },
+    "videoHeading" : {
+      "comment" : "共有動画の見出し（お題が空のとき）",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Who will it be?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "誰に決まる？"
+          }
+        }
+      }
+    },
+    "videoHeadingTask" : {
+      "comment" : "共有動画の見出し。%@ はお題",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ is…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@は…"
           }
         }
       }

@@ -145,6 +145,14 @@ enum L10n {
     static var shareHashtag: String { tr("shareHashtag") }
     static func sharePerPerson(_ tierName: String, _ percent: String) -> String { fmt("sharePerPerson", tierName, percent) }
 
+    static var shareVideo: String { tr("shareVideo") }
+    static func shareVideoMaking(_ percent: String) -> String { fmt("shareVideoMaking", percent) }
+    static var shareVideoFailed: String { tr("shareVideoFailed") }
+    static var videoHeading: String { tr("videoHeading") }
+    static func videoHeadingTask(_ task: String) -> String { fmt("videoHeadingTask", task) }
+    /// 「田中 に決定！」（共有動画の結果の帯）。
+    static func shareDecidedLine(_ label: String) -> String { fmt("shareDecided", label) }
+
     /// 共有の本文（SPEC §9.3）。「{お題}は {名前} に決定！」・ルールの 1 文・ハッシュタグ。App Store の URL は ID が決まったら足す。
     static func shareText(task: String, label: String, rule: RuleKind) -> String {
         let headline = task.isEmpty ? fmt("shareDecided", label) : fmt("shareDecidedWithTask", task, label)
@@ -177,7 +185,8 @@ enum L10n {
         "soundFooter", "appearance", "appearanceSystem", "appearanceLight", "appearanceDark", "about", "version", "licenses",
         "copyright", "groups", "saveCurrentGroup", "groupNameTitle", "groupNamePlaceholder", "save", "loadGroupTitle",
         "loadGroupMessage", "load", "overwriteGroup", "renameGroup", "groupsLimitFree", "groupsEmpty", "groupSummary", "share",
-        "shareDecidedWithTask", "shareDecided", "shareHashtag", "sharePerPerson"
+        "shareDecidedWithTask", "shareDecided", "shareHashtag", "sharePerPerson", "shareVideo", "shareVideoMaking",
+        "shareVideoFailed", "videoHeading", "videoHeadingTask"
     ] + taskSuggestionKeys + RosterTemplate.allCases.flatMap(\.tierKeys)
         + RosterTemplate.allCases.map { "template" + $0.rawValue.prefix(1).uppercased() + $0.rawValue.dropFirst() }
 
