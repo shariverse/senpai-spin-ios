@@ -108,6 +108,24 @@
         }
       }
     },
+    "breakdownLastPickedNote" : {
+      "comment" : "内訳の注記。%@ は前回当たった人",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ was picked last time, so their chance is halved."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "前回の人（%@）は、1人あたりの確率が半分です。"
+          }
+        }
+      }
+    },
     "breakdownPerPerson" : {
       "comment" : "内訳の 1 人あたりの確率。%@ は百分率",
       "extractionState" : "manual",
@@ -230,6 +248,42 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "テンプレートから選ぶ"
+          }
+        }
+      }
+    },
+    "decisionNoTask" : {
+      "comment" : "お題が空のときの決まったことの行の見出し",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Decided"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "決定"
+          }
+        }
+      }
+    },
+    "decisionsTitle" : {
+      "comment" : "決まったことの一覧の見出し",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Decided so far"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "決まったこと"
           }
         }
       }
@@ -396,6 +450,114 @@
         }
       }
     },
+    "excludeAndNext" : {
+      "comment" : "当たった人を外して次のお題で回すボタン",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set aside & decide next"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "外して次を決める"
+          }
+        }
+      }
+    },
+    "excludeAndSpin" : {
+      "comment" : "外して次を決めるシートの回すボタン",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spin"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "回す"
+          }
+        }
+      }
+    },
+    "excludedBadge" : {
+      "comment" : "外した人の行の印",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set aside"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "外した"
+          }
+        }
+      }
+    },
+    "lastPickedBadge" : {
+      "comment" : "前回当たった人の行の印",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Last pick"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "前回"
+          }
+        }
+      }
+    },
+    "lightenLastPicked" : {
+      "comment" : "前回の人の重みを半分にする切り替え",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Last pick less likely"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "前回の人は当たりにくく"
+          }
+        }
+      }
+    },
+    "lightenLastPickedFooter" : {
+      "comment" : "前回の人の切り替えの注記",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Halves the chance of whoever was picked last time."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "前回当たった人の重みを、次から半分にします。"
+          }
+        }
+      }
+    },
     "memberCount" : {
       "comment" : "立場の見出しの人数。%lld は人数",
       "extractionState" : "manual",
@@ -480,6 +642,60 @@
         }
       }
     },
+    "nextTaskMessage" : {
+      "comment" : "外して次を決めるシートの説明。%@ は当たった人",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ is set aside. Pick the next task and spin."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@を外して、次のお題で回します。"
+          }
+        }
+      }
+    },
+    "nextTaskTitle" : {
+      "comment" : "外して次を決めるシートの題名",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What's next?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "次は何を決める？"
+          }
+        }
+      }
+    },
+    "remainingOne" : {
+      "comment" : "外して残りが1人になったときの注記",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only one person is left. Bring everyone back to spin again."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "残りが1人です。みんなを戻すと、また回せます。"
+          }
+        }
+      }
+    },
     "replace" : {
       "comment" : "確認のボタン",
       "extractionState" : "manual",
@@ -494,6 +710,42 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "置き換える"
+          }
+        }
+      }
+    },
+    "restore" : {
+      "comment" : "外した人を戻すボタン",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bring back"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "戻す"
+          }
+        }
+      }
+    },
+    "restoreAll" : {
+      "comment" : "外した人を全員戻し、決まったことを消すボタン",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bring everyone back"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "みんなを戻す"
           }
         }
       }
@@ -620,6 +872,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "スピン"
+          }
+        }
+      }
+    },
+    "spinAgain" : {
+      "comment" : "結果が出たあとのスピンのボタン",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spin again"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "もう1回"
           }
         }
       }

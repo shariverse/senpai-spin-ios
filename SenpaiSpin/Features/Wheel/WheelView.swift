@@ -136,10 +136,19 @@ struct WheelFaceView: View {
 }
 
 /// `startAngle` 度から `endAngle` 度までの扇（12 時が 0 度・時計回り）。中心は枠の中央。
+/// 角度は補間できるので、前回の人を当たりにくくしたときなどに、広さの変化をなめらかに見せられる。
 struct SliceShape: Shape {
-    let startAngle: Double
-    let endAngle: Double
+    var startAngle: Double
+    var endAngle: Double
     let radius: CGFloat
+
+    var animatableData: AnimatablePair<Double, Double> {
+        get { AnimatablePair(startAngle, endAngle) }
+        set {
+            startAngle = newValue.first
+            endAngle = newValue.second
+        }
+    }
 
     func path(in rect: CGRect) -> Path {
         let center = CGPoint(x: rect.midX, y: rect.midY)

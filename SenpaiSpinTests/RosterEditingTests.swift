@@ -113,6 +113,25 @@ struct RosterEditingTests {
         #expect(roster.entries.map(\.weight) == [3, 3, 2, 1, 1])
         #expect(roster.entries.first?.label == "後輩 1")
     }
+
+    @Test("外した人は盤面に出ず戻すとまた出る") func excludesAndRestores() {
+        var roster = makeRoster()
+        let id = roster.members[0].id
+        roster.exclude(id)
+        #expect(!roster.entries.contains { $0.memberID == id })
+        roster.restore(id)
+        #expect(roster.entries.contains { $0.memberID == id })
+        roster.exclude(roster.members[1].id)
+        roster.exclude(roster.members[2].id)
+        roster.restoreAll()
+        #expect(roster.excluded.isEmpty)
+    }
+
+    @Test("いない人は外さない") func ignoresUnknownExclusion() {
+        var roster = makeRoster()
+        roster.exclude(UUID())
+        #expect(roster.excluded.isEmpty)
+    }
 }
 
 private extension Array {

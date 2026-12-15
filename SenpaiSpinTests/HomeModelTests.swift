@@ -150,4 +150,72 @@ struct HomeModelTests {
         model.setStrength(.strong)
         #expect(model.entries.map(\.weight) == [1, 3, 3, 5, 5])
     }
+
+    /// 止めて結果を出したモデル（`lighten` で前回の人を当たりにくくする）。
+    private func stoppedModel(lighten: Bool, seed: UInt64 = 3) throws -> HomeModel {
+        let model = makeModel(seed: seed)
+        model.setLightenLastPicked(lighten)
+        model.rotation = try #require(model.beginSpin(reducedMotion: false))
+        model.finishSpin()
+        return model
+    }
+
+    @Test("止まったら決まったことに足し前回の人として覚える") func finishRecordsDecisionAndLastPicked() throws {
+        let model = try stoppedModel(lighten: false)
+        let outcome = try #require(model.outcome)
+        #expect(model.decisions.map(\.memberID) == [outcome.memberID])
+        #expect(model.roster.lastPicked == outcome.memberID)
+        #expect(!model.hasPendingLastPicked)
+    }
+
+    @Test("前回の人を当たりにくくするときは少し待ってから反映し針は当たった人に残る") func lightenIsAppliedLater() throws {
+        let model = try stoppedModel(lighten: true)
+        let outcome = try #require(model.outcome)
+        #expect(model.hasPendingLastPicked)
+        #expect(model.roster.lastPicked == nil)
+        let before = model.layout.sweep(at: outcome.index)
+
+        model.applyPendingLastPicked()
+        #expect(!model.hasPendingLastPicked)
+        #expect(model.roster.lastPicked == outcome.memberID)
+        #expect(model.layout.sweep(at: outcome.index) < before)
+        #expect(model.layout.indexUnderPointer(rotation: model.rotation) == outcome.index)
+        #expect(model.outcome == outcome)
+        #expect(model.motion.duration == Config.lastPickedSettleDuration)
+    }
+
+    @Test("反映前に次を回しても先に反映してから抽選する") func spinAppliesPendingFirst() throws {
+        let model = try stoppedModel(lighten: true)
+        let winner = try #require(model.outcome?.memberID)
+        _ = model.beginSpin(reducedMotion: false)
+        #expect(model.roster.lastPicked == winner)
+        #expect(!model.hasPendingLastPicked)
+    }
+
+    @Test("外して次を決めると当たった人を外しお題を変えて結果を消す") func excludeWinnerMovesOn() throws {
+        let model = try stoppedModel(lighten: false)
+        let winner = try #require(model.outcome?.memberID)
+        model.excludeWinner(nextTask: "会計")
+        #expect(model.roster.excluded == [winner])
+        #expect(model.roster.task == "会計")
+        #expect(model.outcome == nil)
+        #expect(!model.entries.contains { $0.memberID == winner })
+        #expect(model.decisions.count == 1)
+    }
+
+    @Test("みんなを戻すと外した人と決まったことを消す") func restoreAllClearsEverything() throws {
+        let model = try stoppedModel(lighten: false)
+        model.excludeWinner(nextTask: "会計")
+        model.restoreAll()
+        #expect(model.roster.excluded.isEmpty)
+        #expect(model.decisions.isEmpty)
+    }
+
+    @Test("反映待ちの間に編集しても前回の人を取り込む") func editTakesPendingLastPicked() throws {
+        let model = try stoppedModel(lighten: true)
+        let winner = try #require(model.outcome?.memberID)
+        model.addMember(to: model.roster.tiers[0].id)
+        #expect(model.roster.lastPicked == winner)
+        #expect(!model.hasPendingLastPicked)
+    }
 }

@@ -112,6 +112,24 @@ final class SenpaiSpinUITests: XCTestCase {
         XCTAssertTrue(app.descendants(matching: .any)["result"].waitForExistence(timeout: 10))
     }
 
+    /// 結果のあとに当たった人を外し、次のお題で続けて回すと、決まったことの一覧が出る。
+    @MainActor
+    func testExcludeWinnerAndDecideNext() throws {
+        let app = launchApp()
+
+        let spin = app.buttons["spin_button"]
+        XCTAssertTrue(spin.waitForExistence(timeout: 5))
+        spin.tap()
+        let exclude = app.buttons["exclude_and_next"]
+        XCTAssertTrue(exclude.waitForExistence(timeout: 10))
+        exclude.tap()
+
+        let next = app.buttons["next_task_spin"]
+        XCTAssertTrue(next.waitForExistence(timeout: 5))
+        next.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["decisions"].waitForExistence(timeout: 12))
+    }
+
     /// アプリ内の著作権表示が出ていることを確かめる。
     /// 設定やライセンスの画面へ移したら、その画面を開いてから確かめるように直す（年と名義の中身は Unit テストの AppCopyrightTests で確かめる）
     @MainActor

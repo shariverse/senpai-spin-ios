@@ -95,4 +95,38 @@ struct SliceLayoutTests {
         #expect(thin.visualStopAngle(for: 0, index: 0) == 0.25)
         #expect(thin.index(atWheelAngle: thin.visualStopAngle(for: 0.999, index: 0)) == 0)
     }
+
+    @Test("広さが変わっても針は同じスライスの同じ割合の位置に残る", arguments: [0.0, 1, 3, -2])
+    func rotationKeepsPointerInSlice(turns: Double) {
+        let old = SliceLayout(weights: [3, 2, 2, 1, 1])
+        let new = SliceLayout(weights: [1.5, 2, 2, 1, 1])
+        for index in 0..<old.count {
+            // スライスの中ほど（幅の 40% の位置）が針の下に来る回転角
+            let angle = old.startAngle(at: index) + old.sweep(at: index) * 0.4
+            let rotation = 360 - angle + 360 * turns
+            #expect(old.indexUnderPointer(rotation: rotation) == index)
+            let kept = old.rotationKeeping(index: index, at: rotation, in: new)
+            #expect(new.indexUnderPointer(rotation: kept) == index)
+            let newAngle = SliceLayout.wheelAngleUnderPointer(rotation: kept)
+            let expected = new.startAngle(at: index) + new.sweep(at: index) * 0.4
+            #expect(abs(newAngle - expected) < 1e-9)
+            #expect(abs(kept - rotation) <= 180)
+        }
+    }
+
+    @Test("新しい位置も境目から内側に寄せる") func rotationKeepsMargin() {
+        let old = SliceLayout(weights: [1, 1])
+        let new = SliceLayout(weights: [1, 3])
+        // スライス 0 の端ぎりぎり（179.9 度）が針の下
+        let rotation = 360 - 179.9
+        let kept = old.rotationKeeping(index: 0, at: rotation, in: new)
+        let angle = SliceLayout.wheelAngleUnderPointer(rotation: kept)
+        #expect(angle <= new.endAngle(at: 0) - min(SliceLayout.stopMargin, new.sweep(at: 0) / 4) + 1e-9)
+        #expect(new.indexUnderPointer(rotation: kept) == 0)
+    }
+
+    @Test("範囲外の添字なら回転角はそのまま") func rotationKeepingIgnoresBadIndex() {
+        let layout = SliceLayout(weights: [1, 1])
+        #expect(layout.rotationKeeping(index: 5, at: 42, in: layout) == 42)
+    }
 }
