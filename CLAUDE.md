@@ -21,7 +21,8 @@
 
 - SwiftUI + `@Observable`。`ObservableObject` は使わない。Swift 6 の言語モード（Strict Concurrency）。
 - モデルは `@MainActor` で、View は薄く保つ。ロジックは `Core/` の純粋関数に寄せ、乱数は `RandomNumberGenerator` を注入してテストする（テストは Swift Testing）。
-- 文言は `Localizable.xcstrings` にだけ置く（日本語・英語）。
+- 文言は `Localizable.xcstrings` にだけ置く（日本語・英語）。ホーム画面のアイコンの下のアプリ名は、`Info.plist` の `CFBundleDisplayName`（英語の Senpai Spin）と
+  `InfoPlist.xcstrings`（日本語の先輩スピン）。英語は元の言語なので `en.lproj/InfoPlist.strings` は作られず、Info.plist の値をそのまま使う（`InfoPlistTests`）。
 - プロジェクトはフォルダ同期グループなので、ファイルの追加・削除で pbxproj は変わらない。
 - スピン・演出・音・共有画像などは、前身のアプリ（`shariverse/deki-roulette-ios`。審査に落ちて開発を止めた）のコードを移して使う。
   移すときは、等分の盤面を前提にした計算（`360 / count`）を、重みに応じた境目の角度（`SliceLayout`）で計算するように直す。指定・印・ステルスに関わるコード（`targetId` / `firstId` / `lastId`、`MarkVisibility`、`ScreenCaptureMonitor`、`SpinTease`）は持ち込まない。

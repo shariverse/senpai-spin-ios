@@ -223,7 +223,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Each %@"
+            "value" : "%@ each"
           }
         },
         "ja" : {
@@ -1423,7 +1423,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sound follows the silent switch."
+            "value" : "Sound effects don't play in Silent mode."
           }
         },
         "ja" : {
@@ -1963,7 +1963,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ranks higher in the list rank higher. Drag to reorder."
+            "value" : "Ranks nearer the top are more senior. Drag to reorder."
           }
         },
         "ja" : {
@@ -1981,7 +1981,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Freshman"
+            "value" : "1st year"
           }
         },
         "ja" : {
@@ -1999,7 +1999,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Junior"
+            "value" : "2nd year"
           }
         },
         "ja" : {
@@ -2017,7 +2017,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Senior"
+            "value" : "3rd year"
           }
         },
         "ja" : {
