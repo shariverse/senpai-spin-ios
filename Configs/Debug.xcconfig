@@ -6,3 +6,7 @@
 //
 
 #include "Project.xcconfig"
+
+// AdMob の ID（SPEC §10.2）。Debug は Google のテスト用の ID を使う（開発中に本番の広告を押さない）
+GAD_APPLICATION_IDENTIFIER = ca-app-pub-3940256099942544~1458002511
+GAD_BANNER_UNIT_ID = ca-app-pub-3940256099942544/2435281174

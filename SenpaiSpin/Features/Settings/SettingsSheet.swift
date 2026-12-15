@@ -93,6 +93,7 @@ struct SettingsSheet: View {
             .tint(Theme.shu)
             .scrollContentBackground(.hidden)
             .background(Theme.paper)
+            .bannerAdInset()
             .sheet(isPresented: $showingPro) {
                 ProSheet()
             }

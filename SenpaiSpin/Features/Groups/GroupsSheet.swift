@@ -71,6 +71,7 @@ struct GroupsSheet: View {
             .foregroundStyle(Theme.ink)
             .scrollContentBackground(.hidden)
             .background(Theme.paper)
+            .bannerAdInset()
             .navigationTitle(L10n.groups)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

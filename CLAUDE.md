@@ -62,6 +62,10 @@
   「決定」のはんこ（`ResultStamp`）。どちらも `Features/Home/ResultEffects.swift`。`HomeScreen` が `onChange(of: model.outcome)` で結果が出た瞬間に紙吹雪を始め、
   `Confetti.duration` 秒で消す。ON / OFF は `@AppStorage(Config.effectsEnabledKey)`（既定は ON）で、「視差効果を減らす」では紙吹雪を出さず、はんこは動かさない。
   共有画像のはんこは設定に依らず押す。演出の View は触れた操作を受けず、読み上げから外す。
+- バナー広告（SPEC §10.2）は Google Mobile Ads SDK（Swift Package Manager）。シートの `List` に `bannerAdInset()`（`Features/Ads/BannerAd.swift`）を付けて下に置き、
+  出すかは `AdPolicy.showsBanner`（`Core/AdPolicy.swift`。Pro・撮影モード・広告ユニット ID が無いときは出さない）で決める。SDK はバナーを初めて出すときに `AdsSetup.startIfNeeded()` で始め、
+  広告の内容の上限を G にする。リクエストは `npa=1`（個人に合わせない広告）だけで、ATT は求めない（`NSUserTrackingUsageDescription` を持たない）。
+  AdMob のアプリ ID と広告ユニット ID は xcconfig の `GAD_APPLICATION_IDENTIFIER` / `GAD_BANNER_UNIT_ID` を Info.plist で読む。Debug は Google のテスト用の ID で、Release は本番の ID にする。
 - 立場と参加者の編集は `Roster` の mutating な関数（`Core/RosterEditing.swift`。上限・下限・名前の長さはここで守る）で、`HomeModel` の編集の関数は回っている間は何もせず、変えたら表示中の結果を消して `RosterStore`（`UserDefaults` に JSON）へ保存する。
   テンプレートは `RosterTemplate`（立場の文言の鍵と人数）。選び直してもお題は残す。
 - ホーム画面は `List`（先頭の Section に題名・盤面・結果・スピンのボタン、その下に立場ごとの Section）。行のスワイプで参加者を消す。名前の入力欄は行の中に文字を持ち、20 文字に切ってからモデルに渡す。
