@@ -130,4 +130,24 @@ struct HomeModelTests {
         model.renameMember(model.roster.members[0].id, to: "")
         #expect(model.outcome != nil)
     }
+
+    @Test("お題を変えても表示中の結果は残す") func taskKeepsOutcome() throws {
+        let model = makeModel()
+        model.rotation = try #require(model.beginSpin(reducedMotion: false))
+        model.finishSpin()
+        model.setTask("幹事")
+        #expect(model.roster.task == "幹事")
+        #expect(model.outcome != nil)
+    }
+
+    @Test("向きと差のつけ方を変えると盤面が変わり結果を消す") func ruleChangeClearsOutcome() throws {
+        let model = makeModel()
+        model.rotation = try #require(model.beginSpin(reducedMotion: false))
+        model.finishSpin()
+        model.setDirection(.juniorsMore)
+        #expect(model.outcome == nil)
+        #expect(model.entries.map(\.weight) == [1, 2, 2, 3, 3])
+        model.setStrength(.strong)
+        #expect(model.entries.map(\.weight) == [1, 3, 3, 5, 5])
+    }
 }
