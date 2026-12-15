@@ -78,6 +78,10 @@ xcodebuild -project SenpaiSpin.xcodeproj -scheme SenpaiSpin -destination 'platfo
 xcodebuild -project SenpaiSpin.xcodeproj -scheme SenpaiSpin -destination 'platform=iOS Simulator,name=iPhone 17 Pro' -only-testing:SenpaiSpinTests test
 ```
 
+```bash
+swift scripts/make-icon.swift --candidates <出力先>  # アプリアイコンの案（32 案と一覧）を書き出す。アプリには入れない
+```
+
 ## 人のセッション向けの手順
 
 <!-- 人の Claude Code のセッションだけが使う手順を書く -->
