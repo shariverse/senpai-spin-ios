@@ -52,6 +52,9 @@
   決まり音は結果が出たとき（`onChange(of: model.outcome)`）に鳴らし、「視差効果を減らす」でも鳴らす。`AVAudioSession` は `.ambient`（消音スイッチに従う）。
   触覚は `sensoryFeedback` で、回し始め・境目ごと（`boundaryTick` を `TickScheduler` で刻む）・止まったとき。効果音・触覚の ON / OFF は `@AppStorage(Config.soundEnabledKey / hapticsEnabledKey)`（既定は ON）。
   音源（`Resources/Sounds` の `click.wav` / `chime.wav`）は前身のアプリの `scripts/make-click-sound.swift` / `make-chime-sound.swift` で作ったもの（スクリプトは移していない）。
+- 指で回す操作は `WheelView` の `drag`（`WheelDragHandlers`）が受け、`HomeScreen` が `dragRotation`（補間しないトランザクション）で追従させ、離したら `model.rotate(by:)` で取り込んでから
+  `FlickSpin.spin` ならスピン（`releaseVelocity` で回り始めの速さを指につなぐ）、そうでなければ `model.beginCoast`（`FlickCoast`。抽選しない）。惰性の途中で触れたら `model.stopCoast()`。
+  結果のあとに指で動かしたら `highlightDismissed` で強調だけ外し、共有画像・動画は `resultRotation`（止まったときの角度）で描く。
 - 立場と参加者の編集は `Roster` の mutating な関数（`Core/RosterEditing.swift`。上限・下限・名前の長さはここで守る）で、`HomeModel` の編集の関数は回っている間は何もせず、変えたら表示中の結果を消して `RosterStore`（`UserDefaults` に JSON）へ保存する。
   テンプレートは `RosterTemplate`（立場の文言の鍵と人数）。選び直してもお題は残す。
 - ホーム画面は `List`（先頭の Section に題名・盤面・結果・スピンのボタン、その下に立場ごとの Section）。行のスワイプで参加者を消す。名前の入力欄は行の中に文字を持ち、20 文字に切ってからモデルに渡す。
