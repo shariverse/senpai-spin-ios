@@ -1,0 +1,41 @@
+{
+  "identifier" : "4F7A3C2E",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "0.99",
+      "familyShareable" : false,
+      "internalID" : "4F7A3C2F",
+      "localizations" : [
+        {
+          "description" : "No ads, unlimited groups, wheel themes",
+          "displayName" : "Senpai Spin Pro",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "広告なし・グループ保存の上限なし・盤面のテーマ",
+          "displayName" : "先輩スピン Pro",
+          "locale" : "ja"
+        }
+      ],
+      "productID" : "jp.shilokuma.SenpaiSpin.pro",
+      "referenceName" : "Pro",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_failTransactionsEnabled" : false,
+    "_storeKitErrors" : [
+
+    ]
+  },
+  "subscriptionGroups" : [
+
+  ],
+  "version" : {
+    "major" : 4,
+    "minor" : 0
+  }
+}
