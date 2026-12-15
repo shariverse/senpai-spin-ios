@@ -71,6 +71,22 @@ extension Roster {
         tiers.insert(contentsOf: moving, at: min(max(target, 0), tiers.count))
     }
 
+    /// この回の抽選から外す（「外して次を決める」）。盤面には出さず、一覧では薄く出す。
+    mutating func exclude(_ id: Member.ID) {
+        guard members.contains(where: { $0.id == id }) else { return }
+        excluded.insert(id)
+    }
+
+    /// 外した人を戻す。
+    mutating func restore(_ id: Member.ID) {
+        excluded.remove(id)
+    }
+
+    /// 外した人を全員戻す。
+    mutating func restoreAll() {
+        excluded.removeAll()
+    }
+
     /// 名前を `Config.maxNameLength` 文字までに切る。
     static func clipped(_ name: String) -> String {
         String(name.prefix(Config.maxNameLength))
