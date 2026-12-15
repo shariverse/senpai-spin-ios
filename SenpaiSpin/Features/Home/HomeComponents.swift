@@ -83,6 +83,8 @@ struct ResultLine: View {
     let outcome: SpinOutcome?
     let spinCount: Int
     let reduceMotion: Bool
+    /// 名前の帯に「決定」のはんこを押すか（結果の演出が ON）。
+    var showsStamp = true
     @Environment(\.wheelTheme) private var wheelTheme
 
     var body: some View {
@@ -100,6 +102,12 @@ struct ResultLine: View {
                         .padding(.horizontal, 24)
                         .padding(.vertical, 8)
                         .background(Capsule().fill(Theme.tierColor(rank: outcome.tierRank, theme: wheelTheme)))
+                        .overlay(alignment: .topTrailing) {
+                            if showsStamp {
+                                ResultStamp(animated: !reduceMotion)
+                                    .offset(x: 30, y: -18)
+                            }
+                        }
                 }
                 .id(spinCount)
                 .transition(reduceMotion ? .opacity : .scale(scale: 0.6).combined(with: .opacity))

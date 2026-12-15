@@ -24,6 +24,10 @@ struct HomeScreen: View {
     @State private var sound = SpinSoundPlayer()
     @AppStorage(Config.soundEnabledKey) private var soundEnabled = true
     @AppStorage(Config.hapticsEnabledKey) private var hapticsEnabled = true
+    @AppStorage(Config.effectsEnabledKey) private var effectsEnabled = true
+    /// 紙吹雪を始めた時刻と種。結果が出たら入れ、`Confetti.duration` 秒で消す。
+    @State private var confettiStart: Date?
+    @State private var confettiSeed: UInt64 = 0
 
     var body: some View {
         // バーには題名を出さない（先頭の見出しに出す）。スクロールした内容がステータスバーの下に透けないよう、バーの縁の効果を使う
@@ -74,13 +78,20 @@ struct HomeScreen: View {
                     )
                 )
                 .frame(maxWidth: Theme.Layout.wheelMaxDiameter)
+                .overlay {
+                    if let confettiStart {
+                        ConfettiView(start: confettiStart, seed: confettiSeed)
+                            .id(confettiStart)
+                    }
+                }
                 .frame(maxWidth: .infinity)
                 .accessibilityIdentifier("wheel")
                 ResultLine(
                     heading: resultHeading,
                     outcome: model.spinning ? nil : model.outcome,
                     spinCount: model.spinCount,
-                    reduceMotion: reduceMotion
+                    reduceMotion: reduceMotion,
+                    showsStamp: effectsEnabled
                 )
                 spinButton
                 if showsAfterResult {
@@ -169,6 +180,10 @@ struct HomeScreen: View {
             AccessibilityNotification.Announcement(L10n.resultAnnouncement(outcome.label)).post()
             // 決まり音は「視差効果を減らす」でも鳴らす（回転音と触覚の刻みは鳴らさない）
             if soundEnabled { sound.playChime() }
+            if effectsEnabled && !reduceMotion {
+                confettiSeed = UInt64.random(in: 0...UInt64.max)
+                confettiStart = .now
+            }
             settleLastPicked()
         }
         // 触覚: 回し始めの手応え、境目ごとの刻み、止まったときの成功の手応え。設定で OFF にできる
@@ -200,6 +215,11 @@ struct HomeScreen: View {
         }
         .alert(L10n.shareVideoFailed, isPresented: $videoFailed) {
             Button(L10n.done, role: .cancel) {}
+        }
+        .task(id: confettiStart) {
+            guard confettiStart != nil else { return }
+            try? await Task.sleep(for: .seconds(Confetti.duration))
+            confettiStart = nil
         }
         .onAppear { if soundEnabled { sound.prepare() } }
         .onDisappear { sound.stop() }
