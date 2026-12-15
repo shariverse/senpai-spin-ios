@@ -134,6 +134,31 @@ final class SenpaiSpinUITests: XCTestCase {
         XCTAssertTrue(decisions.waitForExistence(timeout: 5))
     }
 
+    /// 今のメンバーをグループとして保存し、一覧から読み込める。
+    @MainActor
+    func testSaveAndLoadGroup() throws {
+        let app = launchApp()
+
+        let open = app.buttons["groups_button"]
+        XCTAssertTrue(open.waitForExistence(timeout: 5))
+        open.tap()
+        let save = app.buttons["save_group"]
+        XCTAssertTrue(save.waitForExistence(timeout: 5))
+        save.tap()
+        // アラートのボタンは入れ子で 2 つ見つかるので、最初のものを押す
+        let confirm = app.buttons["group_name_save"].firstMatch
+        XCTAssertTrue(confirm.waitForExistence(timeout: 5))
+        confirm.tap()
+
+        let row = app.buttons["group_row"]
+        XCTAssertTrue(row.waitForExistence(timeout: 5))
+        row.tap()
+        let load = app.buttons["load_group_confirm"].firstMatch
+        XCTAssertTrue(load.waitForExistence(timeout: 5))
+        load.tap()
+        XCTAssertTrue(app.buttons["spin_button"].waitForExistence(timeout: 5))
+    }
+
     /// 設定画面から同梱の書体のライセンスの全文を開ける。
     @MainActor
     func testSettingsShowsLicense() throws {
