@@ -612,6 +612,114 @@
         }
       }
     },
+    "groupNamePlaceholder" : {
+      "comment" : "グループの名前の入力欄の案内",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "e.g. Sales team"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "例: 営業部の飲み会"
+          }
+        }
+      }
+    },
+    "groupNameTitle" : {
+      "comment" : "保存のときの名前の入力の題名",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name this group"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "グループの名前"
+          }
+        }
+      }
+    },
+    "groupSummary" : {
+      "comment" : "グループの行の説明。%1$@ は立場の名前の並び、%2$@ は人数",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · %2$@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@・%2$@"
+          }
+        }
+      }
+    },
+    "groups" : {
+      "comment" : "グループの一覧の題名と開くボタン",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Groups"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "グループ"
+          }
+        }
+      }
+    },
+    "groupsEmpty" : {
+      "comment" : "グループが無いときの説明",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No groups yet. Save the people you often spin with to load them quickly."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "まだありません。よく集まるメンバーを保存しておくと、すぐに呼び出せます。"
+          }
+        }
+      }
+    },
+    "groupsLimitFree" : {
+      "comment" : "グループの上限の注記",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The free version saves up to %lld groups. Pro removes the limit."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無料版で保存できるのは%lld個までです。Pro なら上限なしで保存できます。"
+          }
+        }
+      }
+    },
     "haptics" : {
       "comment" : "設定の切り替え",
       "extractionState" : "manual",
@@ -698,6 +806,60 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "前回当たった人の重みを、次から半分にします。"
+          }
+        }
+      }
+    },
+    "load" : {
+      "comment" : "読み込む確認のボタン",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Load"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "読み込む"
+          }
+        }
+      }
+    },
+    "loadGroupMessage" : {
+      "comment" : "グループを読み込む確認の説明",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your current ranks and people will be replaced."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今の立場とメンバーは置き換わります。"
+          }
+        }
+      }
+    },
+    "loadGroupTitle" : {
+      "comment" : "グループを読み込む確認の題名。%@ はグループの名前",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Load “%@”?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「%@」を読み込みますか？"
           }
         }
       }
@@ -822,6 +984,24 @@
         }
       }
     },
+    "overwriteGroup" : {
+      "comment" : "グループの操作",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Overwrite with current people"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今のメンバーで上書き"
+          }
+        }
+      }
+    },
     "remainingOne" : {
       "comment" : "外して残りが1人になったときの注記",
       "extractionState" : "manual",
@@ -836,6 +1016,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "残りが1人です。みんなを戻すと、また回せます。"
+          }
+        }
+      }
+    },
+    "renameGroup" : {
+      "comment" : "グループの操作",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rename"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "名前を変える"
           }
         }
       }
@@ -998,6 +1196,42 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@・%2$@"
+          }
+        }
+      }
+    },
+    "save" : {
+      "comment" : "保存のボタン",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保存"
+          }
+        }
+      }
+    },
+    "saveCurrentGroup" : {
+      "comment" : "グループの保存のボタン",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save current people"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今のメンバーを保存"
           }
         }
       }

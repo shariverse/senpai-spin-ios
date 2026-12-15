@@ -8,8 +8,10 @@ enum Config {
     static let maxMembers = 24
     /// 立場の段の数の上限（SPEC §7.2）。
     static let maxTiers = 6
-    /// 名前・お題・立場の名前の文字数の上限。
+    /// 名前・お題・立場の名前・グループの名前の文字数の上限。
     static let maxNameLength = 20
+    /// 無料で保存できるグループの数（SPEC §8。Pro は上限なし）。
+    static let freeGroupLimit = 3
 
     // MARK: スピン（SPEC §5.2）
 
@@ -52,6 +54,8 @@ enum Config {
     static let appearanceModeKey = "appearanceMode"
     /// 今の参加者・立場・決め方・お題（`Roster` の JSON。`RosterStore`）。
     static let currentRosterKey = "currentRoster"
+    /// 名前を付けて保存したグループ（`[SavedGroup]` の JSON。`GroupStore`）。
+    static let savedGroupsKey = "savedGroups"
     /// 効果音の ON / OFF（既定は ON）。
     static let soundEnabledKey = "soundEnabled"
     /// 触覚の ON / OFF（既定は ON）。

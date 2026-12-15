@@ -226,6 +226,16 @@ final class HomeModel {
         }
     }
 
+    /// 保存したグループの中身に置き換える（外した人は戻し、決まったことは消す）。
+    func load(_ group: SavedGroup) {
+        guard canEdit else { return }
+        decisions = []
+        edit {
+            $0 = group.roster
+            $0.excluded = []
+        }
+    }
+
     /// 外した人を戻す。
     func restore(_ id: Member.ID) {
         edit { $0.restore(id) }

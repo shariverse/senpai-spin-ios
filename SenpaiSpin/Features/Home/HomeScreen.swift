@@ -5,12 +5,14 @@ import UIKit
 /// `List` にして、行のスワイプでの削除・キーボードの扱いを標準のまま使う。
 struct HomeScreen: View {
     @Bindable var model: HomeModel
+    @Bindable var groups: GroupsModel
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var showingTierEditor = false
     @State private var pendingTemplate: RosterTemplate?
     @State private var showingBreakdown = false
     @State private var showingNextTask = false
     @State private var showingSettings = false
+    @State private var showingGroups = false
     @State private var sound = SpinSoundPlayer()
     @AppStorage(Config.soundEnabledKey) private var soundEnabled = true
     @AppStorage(Config.hapticsEnabledKey) private var hapticsEnabled = true
@@ -21,6 +23,11 @@ struct HomeScreen: View {
             list
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
+                    ToolbarItem(placement: .topBarLeading) {
+                        Button(L10n.groups, systemImage: "person.2.crop.square.stack") { showingGroups = true }
+                            .disabled(model.spinning)
+                            .accessibilityIdentifier("groups_button")
+                    }
                     ToolbarItem(placement: .topBarTrailing) {
                         Button(L10n.settings, systemImage: "gearshape") { showingSettings = true }
                             .disabled(model.spinning)
@@ -30,6 +37,11 @@ struct HomeScreen: View {
         }
         .sheet(isPresented: $showingSettings) {
             SettingsSheet()
+        }
+        .sheet(isPresented: $showingGroups) {
+            GroupsSheet(groups: groups, current: model.roster) { group in
+                model.load(group)
+            }
         }
     }
 
@@ -351,5 +363,5 @@ private struct ResultLine: View {
 }
 
 #Preview {
-    HomeScreen(model: HomeModel(roster: Roster(template: .senpaiKohai, tierNames: ["先輩", "同期", "後輩"])))
+    HomeScreen(model: HomeModel(roster: Roster(template: .senpaiKohai, tierNames: ["先輩", "同期", "後輩"])), groups: GroupsModel())
 }

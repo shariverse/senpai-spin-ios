@@ -17,3 +17,9 @@ PC 固有の値（ローカルパス・Simulator の UDID・ユーザー名）�
 
 - `@MainActor` の `@Observable` のモデルのメソッドを、`Binding(get: …, set: model.setDirection)` のように関数としてそのまま渡すと、Xcode 26.6 の Swift のコンパイラが IR の生成で落ちる（`report_at_maximum_capacity`。エラーの行は出ず `Command SwiftCompile failed`）。`set: { model.setDirection($0) }` とクロージャで包む（2026-12-15。既定の隔離が MainActor・`NonisolatedNonsendingByDefault` の設定）
 - `xcodebuild build-for-testing` が失敗しても、続けて流した `test-without-building` は前のビルドで動いて成功を返す。ビルドの終了コードを見てから次に進む（2026-12-15）
+
+## UI テスト
+
+- ホーム画面は `List` なので、画面の外の行は作られず、`waitForExistence` で見つからない。バーにボタンを足すなどで内容がずれると、前は見えていた行が画面の外に出ることがある。スワイプしてから探す（`scrollTo`）（2026-12-15）
+- SwiftUI の `.alert` に置いたボタンは、XCUITest で同じ識別子の要素が入れ子で 2 つ見つかり、`tap()` が「Multiple matching elements」で失敗する。`.firstMatch` で押す（2026-12-15）
+- 起動テスト（`SenpaiSpinUITestsLaunchTests`）は外観と向きを変えて流すので、手元で流すと Simulator がダークや横向きのまま残る。手元では `-only-testing:SenpaiSpinUITests/SenpaiSpinUITests` に絞り、残ったら Simulator を再起動する（2026-12-15）
