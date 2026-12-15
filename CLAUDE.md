@@ -34,6 +34,8 @@
   地は `paper`、カード・入力欄は `card`、線は `line`、本文は `ink`、補助の文字は `subInk`。
 - 朱色（`shu`）はスピンのボタンと「決まり」の印の塗りだけに使う（文字は `onShu`。地の上の朱色の文字は `shuText`）。
 - 立場の色（`tierColors`。上の段から 6 色、`Theme.tierColor(rank:)`）は、同じ立場の人を同じ色で塗り、スライスの間を `wheelSeparator` の線で分ける。色は立場の見分けにだけ使い、重みの大小を表さない。上に置く文字は `onTier`。
+- 盤面のテーマ（`WheelTheme`。Pro）は、アプリの根が `Environment` の `wheelTheme` に入れて配る（Pro でなければ標準）。立場の色を使う View は
+  `@Environment(\.wheelTheme)` を読んで `Theme.tierColor(rank:theme:)` / `sliceColor(rank:indexInTier:theme:)` に渡す。共有画像・動画を焼くときも同じ値を入れる。
 - 盤面・立場の色・朱色の塗りは外観で変えない（共有画像・共有動画と同じ見た目にするため）。追加した配色は `ThemeContrastTests` でコントラスト比を確かめる（文字は 4.5:1 以上）。
 - 書体は同梱の Zen Maru Gothic（SIL OFL 1.1。`Resources/Fonts` の Regular / Bold / Black とライセンス文。改変せずに置き、`Info.plist` の `UIAppFonts` で登録）。
   テキストスタイルは `Theme.Typography.font(_:weight:)`（Dynamic Type に追従）、盤面・共有画像は `fixed(size:weight:)`、UIKit で描く文字は `uiFont(size:weight:)`。
