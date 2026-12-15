@@ -579,7 +579,11 @@ let motifs: [(name: String, draw: (CGContext) -> Void)] = [
 
 // MARK: 書き出し
 
-func makeImage(size: CGSize, draw: (CGContext) -> Void) -> CGImage? {
+/// アプリのアイコンにした案（35. ネクタイが針。#44）
+let appIconMotif = motifTiePointer
+
+/// `opaque` はアルファの無い画像（App Store のアイコンはアルファを持てない）
+func makeImage(size: CGSize, opaque: Bool = false, draw: (CGContext) -> Void) -> CGImage? {
     guard let context = CGContext(
         data: nil,
         width: Int(size.width),
@@ -587,7 +591,7 @@ func makeImage(size: CGSize, draw: (CGContext) -> Void) -> CGImage? {
         bitsPerComponent: 8,
         bytesPerRow: 0,
         space: CGColorSpace(name: CGColorSpace.sRGB) ?? CGColorSpaceCreateDeviceRGB(),
-        bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
+        bitmapInfo: (opaque ? CGImageAlphaInfo.noneSkipLast : CGImageAlphaInfo.premultipliedLast).rawValue
     ) else { return nil }
     draw(context)
     return context.makeImage()
@@ -622,8 +626,16 @@ func contactSheet(_ images: [CGImage], columns: Int) -> CGImage? {
 }
 
 let arguments = CommandLine.arguments
+if arguments.count == 3, arguments[1] == "--app-icon" {
+    let url = URL(fileURLWithPath: arguments[2])
+    guard let image = makeImage(size: CGSize(width: canvas, height: canvas), opaque: true, draw: appIconMotif) else { exit(1) }
+    write(image, to: url)
+    print("書き出しました: \(url.path)")
+    exit(0)
+}
 guard arguments.count > 1 else {
-    print("使い方: swift scripts/make-icon-senpai.swift <出力先のフォルダ>")
+    print("使い方: swift scripts/make-icon-senpai.swift <出力先のフォルダ>（案と一覧）")
+    print("       swift scripts/make-icon-senpai.swift --app-icon <PNG のパス>（アプリのアイコン）")
     exit(1)
 }
 let output = URL(fileURLWithPath: arguments[1])
