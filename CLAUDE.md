@@ -69,6 +69,8 @@
 - 共有動画（`Features/Share/ShareVideo.swift`）は、部品を先に画像に焼き（`ShareVideoLayers`。MainActor）、コマの値（`ShareVideoTimeline.frames`）を先に求めて、
   `ShareVideoWriter.write`（`@concurrent`。メインスレッドの外）が盤面の画像を回して重ね、AVAssetWriter で H.264・AAC の mp4 に書き出す。音は `ShareVideoAudio.mix`。
   盤面は画面で止まった角度（`HomeModel.rotation`）で止まるよう、`lastSpinDistance` だけさかのぼって回す。できたら `ActivityPresenter` で共有シートを開く。
+- Pro（`Features/Pro`）は `ProStore`（StoreKit 2。`@Observable`）をアプリの根で 1 つ作り、`environment` で配る。`isPro` を `GroupsModel.isPro` に写す（グループの上限）。
+  広告・盤面のテーマも `ProStore.isPro` で判定する。手元とテストでは、スキームがリポジトリ直下の `SenpaiSpin.storekit` を読む。購入の流れは単体テストの中では確認の画面が出せず待ち続けるので、テストは商品の読み込みまで。
 - 文言に賭け・負け・罰などの語を使わない（SPEC §11）。`ForbiddenWordsTests` が両方の言語のすべての文言で確かめる。
 - iPhone は縦向きだけ（盤面とスピンのボタンを 1 画面に収めるため）。iPad は全向き。
 - UI テストは保存しない撮影モード（`-screenshot-demo -screenshot-scene home`）で起動する。`List` は画面外の行を作らないので、スワイプしてから探す。
