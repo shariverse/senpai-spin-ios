@@ -127,15 +127,37 @@ final class SenpaiSpinUITests: XCTestCase {
         let next = app.buttons["next_task_spin"]
         XCTAssertTrue(next.waitForExistence(timeout: 5))
         next.tap()
-        XCTAssertTrue(app.descendants(matching: .any)["decisions"].waitForExistence(timeout: 12))
+        // 2 回目の結果が出てから、決まったことの一覧を探す（結果の下にあり、画面の外のことがある）
+        XCTAssertTrue(app.buttons["exclude_and_next"].waitForExistence(timeout: 12))
+        let decisions = app.descendants(matching: .any)["decisions"]
+        scrollTo(decisions, in: app)
+        XCTAssertTrue(decisions.waitForExistence(timeout: 5))
     }
 
-    /// アプリ内の著作権表示が出ていることを確かめる。
-    /// 設定やライセンスの画面へ移したら、その画面を開いてから確かめるように直す（年と名義の中身は Unit テストの AppCopyrightTests で確かめる）
+    /// 設定画面から同梱の書体のライセンスの全文を開ける。
+    @MainActor
+    func testSettingsShowsLicense() throws {
+        let app = launchApp()
+
+        app.buttons["settings_button"].tap()
+        let licenses = app.buttons["licenses_link"]
+        XCTAssertTrue(licenses.waitForExistence(timeout: 5))
+        licenses.tap()
+        let font = app.buttons["license_font"]
+        XCTAssertTrue(font.waitForExistence(timeout: 5))
+        font.tap()
+        let license = app.staticTexts.containing(NSPredicate(format: "label CONTAINS %@", "SIL OPEN FONT LICENSE")).firstMatch
+        XCTAssertTrue(license.waitForExistence(timeout: 5))
+    }
+
+    /// 設定画面に著作権表示が出ていることを確かめる（年と名義の中身は Unit テストの AppCopyrightTests で確かめる）。
     @MainActor
     func testCopyrightNoticeIsShown() throws {
         let app = launchApp()
 
+        let settings = app.buttons["settings_button"]
+        XCTAssertTrue(settings.waitForExistence(timeout: 5))
+        settings.tap()
         let notice = app.staticTexts["app_copyright"]
         scrollTo(notice, in: app)
         XCTAssertTrue(notice.waitForExistence(timeout: 5))
