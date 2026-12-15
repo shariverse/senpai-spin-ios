@@ -1,6 +1,6 @@
 //
 //  AppCopyright.swift
-//  IOSTemplateApp
+//  SenpaiSpin
 //
 
 import Foundation
@@ -13,7 +13,7 @@ import Foundation
 /// どの画面・テストからも読めるよう、MainActor に閉じ込めない
 nonisolated enum AppCopyright {
     /// 著作権表示（© と年、名義）。App Store の著作権の欄と同じ文字。どの言語でも訳さない
-    static let notice = "© 2026 Takumi Muraishi"
+    static let notice = "© 2027 Takumi Muraishi"
 
     /// 権利をすべて留保することまで書いた表示。決まった言い回しなので訳さない
     static let allRightsReserved = "\(notice). All rights reserved."

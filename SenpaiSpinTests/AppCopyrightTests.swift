@@ -1,10 +1,10 @@
 //
 //  AppCopyrightTests.swift
-//  IOSTemplateAppTests
+//  SenpaiSpinTests
 //
 
 import Foundation
-@testable import IOSTemplateApp
+@testable import SenpaiSpin
 import Testing
 
 /// アプリ内の著作権表示と、リポジトリの著作権表示（LICENSE・App Store の掲載情報・README）の年と名義が揃っていることを確かめる

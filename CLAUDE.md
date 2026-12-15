@@ -1,4 +1,4 @@
-# IOSTemplateApp
+# SenpaiSpin
 
 ## 全員向けの事実
 

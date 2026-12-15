@@ -1,4 +1,4 @@
-# IOSTemplateApp
+# SenpaiSpin
 
 iOS Application Template (SwiftUI)
 
@@ -26,8 +26,8 @@ SwiftUI のプロジェクト一式と、ビルド・テスト・Archive・TestF
       <tr>
         <td style="border:2px double #000080;text-align:left;">main</td>
         <td style="border:2px double #000080;text-align:center;">
-          <a href="https://github.com/shilokuma-inc/template-app-ios/actions/workflows/build.yml?query=branch%3Amain">
-            <img src="https://github.com/shilokuma-inc/template-app-ios/actions/workflows/build.yml/badge.svg?branch=main" alt="Build">
+          <a href="https://github.com/shariverse/senpai-spin-ios/actions/workflows/build.yml?query=branch%3Amain">
+            <img src="https://github.com/shariverse/senpai-spin-ios/actions/workflows/build.yml/badge.svg?branch=main" alt="Build">
           </a>
         </td>
         <td style="border:2px double #000080;text-align:center;">
@@ -36,13 +36,13 @@ SwiftUI のプロジェクト一式と、ビルド・テスト・Archive・TestF
       <tr>
         <td style="border:2px double #000080;text-align:left;">develop</td>
         <td style="border:2px double #000080;text-align:center;">
-          <a href="https://github.com/shilokuma-inc/template-app-ios/actions/workflows/build.yml?query=branch%3Adevelop">
-            <img src="https://github.com/shilokuma-inc/template-app-ios/actions/workflows/build.yml/badge.svg?branch=develop" alt="Build">
+          <a href="https://github.com/shariverse/senpai-spin-ios/actions/workflows/build.yml?query=branch%3Adevelop">
+            <img src="https://github.com/shariverse/senpai-spin-ios/actions/workflows/build.yml/badge.svg?branch=develop" alt="Build">
           </a>
         </td>
         <td style="border:2px double #000080;text-align:center;">
-          <a href="https://github.com/shilokuma-inc/template-app-ios/actions/workflows/upload.yml?query=branch%3Adevelop">
-            <img src="https://github.com/shilokuma-inc/template-app-ios/actions/workflows/upload.yml/badge.svg?branch=develop" alt="Upload">
+          <a href="https://github.com/shariverse/senpai-spin-ios/actions/workflows/upload.yml?query=branch%3Adevelop">
+            <img src="https://github.com/shariverse/senpai-spin-ios/actions/workflows/upload.yml/badge.svg?branch=develop" alt="Upload">
           </a>
         </td>
       </tr>
@@ -73,7 +73,7 @@ registered=$(gh api "repos/{owner}/{repo}/actions/workflows?per_page=100" --jq '
 
 ### 2. プロジェクト名を変更する
 
-`IOSTemplateApp` を新しいアプリ名に一括変更するスクリプトを用意しています。
+`SenpaiSpin` を新しいアプリ名に一括変更するスクリプトを用意しています。
 ディレクトリ・`.xcodeproj`・スキーム・ソース内の識別子・README のバッジ URL をまとめて置換し、GitHub リポジトリの Discussions を有効にします。
 
 ```bash
@@ -85,7 +85,7 @@ scripts/rename.sh MyApp
 - 作業ツリーがクリーンな状態で実行し、実行後に `git diff` で差分を確認してコミットしてください
 - テンプレートから作成したリポジトリには Discussions の設定が引き継がれず、無効のままになります（AskHub は依頼と質問を Discussion に写します）。スクリプトは `gh repo edit --enable-discussions` で有効にするため、`gh` で認証済みで、リポジトリの管理者権限が必要です
 - Discussions を有効にできなかったときは、リネームは止めずに警告と手順を表示します。表示された手順で有効にしてください
-- 著作権表示の年を、実行した年に揃えます（`LICENSE` の 1 行目・README の License 節・`AppStore/metadata/shared.json` の `copyright`・[IOSTemplateApp/Copyright/AppCopyright.swift](IOSTemplateApp/Copyright/AppCopyright.swift) の `AppCopyright.notice` の 4 か所）。年はそのアプリの最初のリリースの年です。翌年に出すなど別の年にするときは `COPYRIGHT_YEAR=2027 scripts/rename.sh MyApp` のように渡すか、後からこの 4 か所を直します。食い違うと Unit テストの `AppCopyrightTests` が落ちます
+- 著作権表示の年を、実行した年に揃えます（`LICENSE` の 1 行目・README の License 節・`AppStore/metadata/shared.json` の `copyright`・[SenpaiSpin/Copyright/AppCopyright.swift](SenpaiSpin/Copyright/AppCopyright.swift) の `AppCopyright.notice` の 4 か所）。年はそのアプリの最初のリリースの年です。翌年に出すなど別の年にするときは `COPYRIGHT_YEAR=2027 scripts/rename.sh MyApp` のように渡すか、後からこの 4 か所を直します。食い違うと Unit テストの `AppCopyrightTests` が落ちます
 
 ### 3. 署名情報を設定する
 
@@ -200,8 +200,8 @@ App Store のプロダクトページに載せるものは、`AppStore/` の JSO
 
 **スクリーンショット**
 
-- 撮影はアプリの撮影モード（[IOSTemplateApp/Screenshot/ScreenshotDemo.swift](IOSTemplateApp/Screenshot/ScreenshotDemo.swift)）で行います。`Tools/capture_screenshots.sh` が `-screenshot-demo -screenshot-scene <名前>` と言語を起動引数で渡し、アプリはデモデータで目的の画面を開きます
-- 画面を足すときは、`ScreenshotDemo.Scene` に case を足し、`IOSTemplateApp.swift` の `rootView` で開く画面を返し、`AppStore/screenshots.json` の `scenes` に同じ名前を足します（1 表示サイズにつき 10 枚まで）
+- 撮影はアプリの撮影モード（[SenpaiSpin/Screenshot/ScreenshotDemo.swift](SenpaiSpin/Screenshot/ScreenshotDemo.swift)）で行います。`Tools/capture_screenshots.sh` が `-screenshot-demo -screenshot-scene <名前>` と言語を起動引数で渡し、アプリはデモデータで目的の画面を開きます
+- 画面を足すときは、`ScreenshotDemo.Scene` に case を足し、`SenpaiSpin.swift` の `rootView` で開く画面を返し、`AppStore/screenshots.json` の `scenes` に同じ名前を足します（1 表示サイズにつき 10 枚まで）
 - App Store Connect で必須なのは iPhone 6.1 / 6.3 inch（`APP_IPHONE_61`、1206x2622 か 1179x2556）と iPhone Duo（`APP_IPHONE_DUO`）です。iPad に対応するアプリは iPad 13 inch も必須です。大型ディスプレイ（6.5 / 6.7 / 6.9 inch、`APP_IPHONE_67`）は任意ですが、6.3 inch の元になるので必ず撮ります（反映だけ外すなら `display_types` に `APP_IPHONE_61,APP_IPHONE_DUO` のように必要なものだけ書きます）
 - 撮るのはリリースのときだけです。`release/**` ブランチを選んで手動実行します（それ以外のブランチでは止まります）
 - macOS ランナーの枠を開発のビルドと取り合わないよう、撮影は 1 本ずつ流します。6.3 inch（`deriveFrom`）は撮らずに 6.9 inch を ubuntu で縮めて作り、App Store Connect への反映も ubuntu で行います
@@ -223,7 +223,7 @@ App Store のプロダクトページに載せるものは、`AppStore/` の JSO
 - `AppStore/metadata/<言語>.json` と `shared.json` に書きます。テンプレートの仮の文言（`TODO:`）が残っているあいだは反映できません
 - 「このバージョンの最新情報」は `whatsNew` に `{"version": "1.1.0", "text": "…"}` の形で書きます。`version` が反映先のバージョンと一致するときだけ書き込むので、リリースごとに両方を書き換えます（最初のバージョンには最新情報の欄がありません）
 - 名前（`name`）・サブタイトル（`subtitle`）も言語ごとの JSON に書きます（どちらも 30 字まで）。App Store Connect では「App 情報」の項目で、説明文とは別の場所（`appInfoLocalizations`）に書き込みます。アプリを作ったときの言語（日本語）以外は、App Store Connect に App 情報の言語が無いので、`missing_locales` を `create` にして追加します。追加するには `name` が要ります
-- `shared.json` の `privacyPolicyUrl`（プライバシーポリシーの URL。すべてのアプリで必須）は全言語に、`copyright`（著作権。既定は `© 2026 Takumi Muraishi`）はバージョンに書き込みます。shilokuma のアプリのプライバシーポリシーは [shilokuma-inc/shilokuma-web](https://github.com/shilokuma-inc/shilokuma-web) の `privacy/apps.json` にアプリを足して `https://shilokuma.jp/privacy/<slug>/` に置きます
+- `shared.json` の `privacyPolicyUrl`（プライバシーポリシーの URL。すべてのアプリで必須）は全言語に、`copyright`（著作権。既定は `© 2027 Takumi Muraishi`）はバージョンに書き込みます。shilokuma のアプリのプライバシーポリシーは [shilokuma-inc/shilokuma-web](https://github.com/shilokuma-inc/shilokuma-web) の `privacy/apps.json` にアプリを足して `https://shilokuma.jp/privacy/<slug>/` に置きます
 
 **App 情報・審査の情報・リリースの方法・価格と配信状況**
 
@@ -278,9 +278,9 @@ App Store のプロダクトページに載せるものは、`AppStore/` の JSO
 
 **アプリ内の著作権表示**
 
-- アプリ内の著作権表示は [IOSTemplateApp/Copyright/CopyrightNoticeView.swift](IOSTemplateApp/Copyright/CopyrightNoticeView.swift) です。テンプレートには設定・ライセンスの画面が無いので、ホーム画面の下に出しています
+- アプリ内の著作権表示は [SenpaiSpin/Copyright/CopyrightNoticeView.swift](SenpaiSpin/Copyright/CopyrightNoticeView.swift) です。テンプレートには設定・ライセンスの画面が無いので、ホーム画面の下に出しています
 - 設定やライセンスの画面を作ったら、`CopyrightNoticeView` をそちらに移し、UI テストの `testCopyrightNoticeIsShown` もその画面を開いて確かめるように直します。表示は消しません（第三者に複製されたときに、権利を示す手がかりになります）
-- 年と名義は `LICENSE` の 1 行目・README の License 節・`AppStore/metadata/shared.json` の `copyright`・[IOSTemplateApp/Copyright/AppCopyright.swift](IOSTemplateApp/Copyright/AppCopyright.swift) の `AppCopyright.notice` の 4 か所で揃えます。食い違うと Unit テストの `AppCopyrightTests` が落ちます（リポジトリのファイルを `#filePath` からたどって読むので、ソースの無い環境、たとえばビルド済みのテストだけを実機で流すときは、落ちずに飛ばします。CI では必ず流れます）
+- 年と名義は `LICENSE` の 1 行目・README の License 節・`AppStore/metadata/shared.json` の `copyright`・[SenpaiSpin/Copyright/AppCopyright.swift](SenpaiSpin/Copyright/AppCopyright.swift) の `AppCopyright.notice` の 4 か所で揃えます。食い違うと Unit テストの `AppCopyrightTests` が落ちます（リポジトリのファイルを `#filePath` からたどって読むので、ソースの無い環境、たとえばビルド済みのテストだけを実機で流すときは、落ちずに飛ばします。CI では必ず流れます）
 - 説明文（無断で複製・改変・再配布できないこと）は `Localizable.xcstrings` に訳を書いています。`AppStore/languages.json` に言語を足したら、ここにも足します
 
 **審査に出す前に App Store Connect で手入力するもの**
@@ -291,9 +291,9 @@ API が無い・アカウントで一度だけ行うなど、ワークフロー�
 |---|---|
 | アプリの作成（名前・プライマリ言語・バンドル ID・SKU） | API で作れません。「5. App Store Connect にアプリを作成する」の手順で、Upload の Job Summary に出る値で作ります |
 | App Review に関する情報の添付ファイル（実機の画面収録） | API で反映していません。最初の審査では求められることが多いので、上の「審査メモと画面収録」の手順で撮って添付します |
-| App のプライバシー（収集するデータの申告） | API がありません。[IOSTemplateApp/PrivacyInfo.xcprivacy](IOSTemplateApp/PrivacyInfo.xcprivacy) とプライバシーポリシーに合わせて「App のプライバシー」で答え、公開します |
+| App のプライバシー（収集するデータの申告） | API がありません。[SenpaiSpin/PrivacyInfo.xcprivacy](SenpaiSpin/PrivacyInfo.xcprivacy) とプライバシーポリシーに合わせて「App のプライバシー」で答え、公開します |
 | 2 つ目以降のバージョンの作成 | 今は App Store Connect の画面で作る運用にしています（「iOS アプリ」の＋）。作らずに `Metadata/App Store` を流すと「編集できる状態のバージョンがありません」で止まります（dry-run は配信中の値と比べます） |
-| ビルドの選択と審査への提出 | リリースの判断なので人が行います。輸出コンプライアンスは [IOSTemplateApp/Info.plist](IOSTemplateApp/Info.plist) の `ITSAppUsesNonExemptEncryption`（`false`）で申告済みなので、聞かれません |
+| ビルドの選択と審査への提出 | リリースの判断なので人が行います。輸出コンプライアンスは [SenpaiSpin/Info.plist](SenpaiSpin/Info.plist) の `ITSAppUsesNonExemptEncryption`（`false`）で申告済みなので、聞かれません |
 | デジタルサービス法（EU）の取引業者の情報 | アプリごとではなくアカウントで一度だけ行います（「ビジネス」）。登録済みなら不要です |
 | App プレビュー（動画。任意） | ワークフローでは反映していません。載せるときは App Store Connect のメディアマネージャで追加します |
 
@@ -309,10 +309,10 @@ API が無い・アカウントで一度だけ行うなど、ワークフロー�
 ```
 .
 ├── Configs/                 # xcconfig（署名情報・バージョン・Deployment Target）
-├── IOSTemplateApp/          # アプリ本体（SwiftUI）
-├── IOSTemplateAppTests/     # Unit テスト（Swift Testing）
-├── IOSTemplateAppUITests/   # UI テスト（XCTest）
-├── IOSTemplateApp.xcodeproj # 共有スキーム IOSTemplateApp を含む
+├── SenpaiSpin/          # アプリ本体（SwiftUI）
+├── SenpaiSpinTests/     # Unit テスト（Swift Testing）
+├── SenpaiSpinUITests/   # UI テスト（XCTest）
+├── SenpaiSpin.xcodeproj # 共有スキーム SenpaiSpin を含む
 ├── AppStore/                # App Store の掲載情報（言語・撮る画面・説明文・クリエイティブアセット）
 ├── Tools/                   # スクリーンショットの撮影と App Store Connect への反映
 ├── docs/                    # ExportOptions.plist のサンプル
@@ -335,15 +335,15 @@ API が無い・アカウントで一度だけ行うなど、ワークフロー�
 - プロジェクトはフォルダ同期グループ（Xcode 16 以降の形式）で管理しているため、ファイルの追加・削除で pbxproj は変わりません
 - SwiftLint は Build Tool Plugin として全ターゲットに適用され、CI では `swiftlint lint --strict` としても実行されます。ルールは [.swiftlint.yml](.swiftlint.yml) で管理します
 - CI のワークフローは `*.xcodeproj` の名前と同名の共有スキームが存在することを前提にしています
-- [IOSTemplateApp/PrivacyInfo.xcprivacy](IOSTemplateApp/PrivacyInfo.xcprivacy) はプライバシーマニフェストです。UserDefaults（`@AppStorage`）の利用だけを申告しています。データの収集・トラッキング・ほかの理由の申告が必要な API を足したら、ここと App Store Connect の「App のプライバシー」を更新してください
+- [SenpaiSpin/PrivacyInfo.xcprivacy](SenpaiSpin/PrivacyInfo.xcprivacy) はプライバシーマニフェストです。UserDefaults（`@AppStorage`）の利用だけを申告しています。データの収集・トラッキング・ほかの理由の申告が必要な API を足したら、ここと App Store Connect の「App のプライバシー」を更新してください
 
 ## License
 
-© 2026 Takumi Muraishi. All rights reserved. 詳しくは [LICENSE](LICENSE) を見てください。
+© 2027 Takumi Muraishi. All rights reserved. 詳しくは [LICENSE](LICENSE) を見てください。
 
 - リポジトリは CI のために public にしていますが、オープンソースではありません。ソースコード・絵・App Store の掲載情報の複製、改変、再配布、ストアへの提出は、書面での許可がない限りできません（GitHub の利用規約が認める閲覧と fork は除きます）
 - このリポジトリから作ったアプリの名前、アイコン、キャラクターを、ほかのアプリに使うこともできません
 - フォントや音など第三者の素材は、それぞれのライセンスのままです
 - 2026 年 12 月 3 日にこの表示を入れる前の版は MIT License でした。その許諾は当時の版には引き続き及びますが、この表示を入れた後に加えた内容・変えた内容には及びません
 
-このテンプレートから作ったアプリは、この `LICENSE` と License の節をそのまま引き継ぎます。著作権表示の年はそのアプリの最初のリリースの年で、`scripts/rename.sh` が実行した年に揃えます。別の年にするときは、`LICENSE` の 1 行目・この節・`AppStore/metadata/shared.json` の `copyright`・`IOSTemplateApp/Copyright/AppCopyright.swift` の 4 か所を直してください（食い違うと Unit テストの `AppCopyrightTests` が落ちます）。
+このテンプレートから作ったアプリは、この `LICENSE` と License の節をそのまま引き継ぎます。著作権表示の年はそのアプリの最初のリリースの年で、`scripts/rename.sh` が実行した年に揃えます。別の年にするときは、`LICENSE` の 1 行目・この節・`AppStore/metadata/shared.json` の `copyright`・`SenpaiSpin/Copyright/AppCopyright.swift` の 4 か所を直してください（食い違うと Unit テストの `AppCopyrightTests` が落ちます）。

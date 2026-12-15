@@ -1,7 +1,7 @@
 {
   "v": 1,
-  "project": "IOSTemplateApp.xcodeproj",
-  "scheme": "IOSTemplateApp",
+  "project": "SenpaiSpin.xcodeproj",
+  "scheme": "SenpaiSpin",
   "platforms": ["iOS"],
-  "uiTests": "IOSTemplateAppUITests"
+  "uiTests": "SenpaiSpinUITests"
 }
