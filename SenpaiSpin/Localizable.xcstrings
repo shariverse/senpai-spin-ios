@@ -17,6 +17,204 @@
           }
         }
       }
+    },
+    "appName" : {
+      "comment" : "アプリの名前（画面の題名・共有）",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Senpai Spin"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "先輩スピン"
+          }
+        }
+      }
+    },
+    "needMoreMembers" : {
+      "comment" : "回せる人数に足りないときの注記",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add at least 2 people to spin."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2人以上で回せます"
+          }
+        }
+      }
+    },
+    "resultAnnouncement" : {
+      "comment" : "結果が出たときの読み上げ。%@ は当たった人の呼び名",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Decided: %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "決定：%@"
+          }
+        }
+      }
+    },
+    "resultDecided" : {
+      "comment" : "お題が空のときの結果の見出し",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Decided!"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "決定！"
+          }
+        }
+      }
+    },
+    "spin" : {
+      "comment" : "盤面を回すボタン",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spin"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スピン"
+          }
+        }
+      }
+    },
+    "spinning" : {
+      "comment" : "回っている間のボタンの文字",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spinning…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "回転中…"
+          }
+        }
+      }
+    },
+    "tagline" : {
+      "comment" : "題名の下の説明",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A role wheel weighted by seniority"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "立場で当たりやすさが変わるルーレット"
+          }
+        }
+      }
+    },
+    "tierKohai" : {
+      "comment" : "テンプレート「先輩・後輩」の下の立場",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kohai"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "後輩"
+          }
+        }
+      }
+    },
+    "tierPeer" : {
+      "comment" : "テンプレート「先輩・後輩」の中の立場",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peer"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同期"
+          }
+        }
+      }
+    },
+    "tierSenpai" : {
+      "comment" : "テンプレート「先輩・後輩」の上の立場",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Senpai"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "先輩"
+          }
+        }
+      }
+    },
+    "wheelAccessibilityLabel" : {
+      "comment" : "盤面の読み上げ。%lld は盤面に出ている人数",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wheel with %lld people"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld人のルーレット"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

@@ -14,11 +14,24 @@ final class SenpaiSpinUITests: XCTestCase {
     }
 
     @MainActor
-    func testLaunchShowsContentView() throws {
+    func testLaunchShowsWheelAndSpinButton() throws {
         let app = XCUIApplication()
         app.launch()
 
-        XCTAssertTrue(app.staticTexts["Hello, world!"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["spin_button"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.descendants(matching: .any)["wheel"].exists)
+    }
+
+    /// スピンを押すと、止まったあとに結果が出る（「視差効果を減らす」でなくても 4.5 秒で止まる）。
+    @MainActor
+    func testSpinShowsResult() throws {
+        let app = XCUIApplication()
+        app.launch()
+
+        let spin = app.buttons["spin_button"]
+        XCTAssertTrue(spin.waitForExistence(timeout: 5))
+        spin.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["result"].waitForExistence(timeout: 10))
     }
 
     /// アプリ内の著作権表示が出ていることを確かめる。

@@ -46,6 +46,21 @@ enum Theme {
         tierColors[((rank % tierColors.count) + tierColors.count) % tierColors.count]
     }
 
+    /// 立場の色を白に寄せた明るい色。同じ立場のスライスが隣り合うとき、1 つおきにこちらで塗って境目を見せる（SPEC §4）。
+    static let tierTints: [Color] = tierPaints.map { Color(hex: mix($0, with: 0xFFFFFF, amount: tintAmount)) }
+    /// 明るい色の、白に寄せる割合。
+    static let tintAmount = 0.38
+
+    /// 上から `rank` 番目の立場の明るい色。
+    static func tierTint(rank: Int) -> Color {
+        tierTints[((rank % tierTints.count) + tierTints.count) % tierTints.count]
+    }
+
+    /// 盤面のスライスの塗り。立場の色で、同じ立場の中の番号 `indexInTier` が奇数なら明るい色にする。
+    static func sliceColor(rank: Int, indexInTier: Int) -> Color {
+        indexInTier.isMultiple(of: 2) ? tierColor(rank: rank) : tierTint(rank: rank)
+    }
+
     // MARK: 盤面
 
     /// 盤面の外周の縁。
@@ -54,6 +69,57 @@ enum Theme {
     static let wheelSeparator = Color(hex: 0xFFFDF8)
     /// 盤面の影。
     static let wheelShadow = Color(light: 0x000000, dark: 0x000000, lightAlpha: 0.16, darkAlpha: 0.5)
+    /// 針の影。
+    static let pointerShadow = Color(light: 0x000000, dark: 0x000000, lightAlpha: 0.25, darkAlpha: 0.55)
+    /// 止まったあと、止まったスライス以外に重ねて沈める色。
+    static let sliceDim = Color(hex: 0xFFFDF8).opacity(0.62)
+    /// 止まったスライスの縁取り。
+    static let stopOutline = Color(hex: 0x2B2F3B)
+    /// 縁取りの太さ（基準の直径での pt）。
+    static let stopOutlineWidth: CGFloat = 3
+    /// 止まったスライスを前に出す倍率。
+    static let stopHoldScale: CGFloat = 1.05
+
+    // MARK: 動き
+
+    /// スピンの動き `motion` と同じ長さ・曲線のアニメーション。盤面の回転の補間に使う。
+    static func spinAnimation(_ motion: SpinMotion) -> Animation {
+        let easing = motion.easing
+        return .timingCurve(easing.x1, easing.y1, easing.x2, easing.y2, duration: motion.duration)
+    }
+
+    /// 止まったスライスを強調する・解くときの動き。
+    static let stopHighlightAnimation = Animation.spring(duration: 0.4, bounce: 0.3)
+    /// 結果の文字が現れる動き。
+    static let revealAnimation = Animation.spring(duration: 0.45, bounce: 0.35)
+
+    // MARK: 寸法
+
+    enum Layout {
+        /// 盤面の直径の上限（pt）。
+        static let wheelMaxDiameter: CGFloat = 360
+        /// 本文の幅の上限（pt）。iPad で横に広がりすぎないようにする。
+        static let contentMaxWidth: CGFloat = 560
+        /// 画面の左右の余白（pt）。
+        static let screenPadding: CGFloat = 20
+        /// スピンのボタンの高さ（pt）。
+        static let spinButtonHeight: CGFloat = 56
+        /// 盤面の枠からスライスの円までの距離（基準の直径での pt）。外周の縁はこの中に描く。
+        static let wheelInset: CGFloat = 14
+        /// 針の大きさ（pt）。
+        static let pointerWidth: CGFloat = 24
+        static let pointerHeight: CGFloat = 28
+    }
+
+    /// 色の値 `base` を `other` に `amount`（0...1）だけ寄せた値（sRGB のまま線形に混ぜる）。
+    static func mix(_ base: UInt32, with other: UInt32, amount: Double) -> UInt32 {
+        func channel(_ shift: UInt32) -> UInt32 {
+            let from = Double((base >> shift) & 0xFF)
+            let to = Double((other >> shift) & 0xFF)
+            return UInt32((from + (to - from) * amount).rounded()) << shift
+        }
+        return channel(16) | channel(8) | channel(0)
+    }
 
     // MARK: 書体
 

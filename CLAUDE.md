@@ -39,6 +39,17 @@
   テキストスタイルは `Theme.Typography.font(_:weight:)`（Dynamic Type に追従）、盤面・共有画像は `fixed(size:weight:)`、UIKit で描く文字は `uiFont(size:weight:)`。
   太さはフェイスで出すので `.weight(_:)` / `.bold()` を掛けない。アプリの根の `appTypography()` で `.font` を持たない文字も同梱の書体にする。`.fontDesign(.rounded)` を同梱の書体の上の環境に置かない。
 
+### 盤面とスピン
+
+- 盤面（`Features/Wheel/WheelView.swift`）は 12 時を 0 度・時計回り。スライスの角度は `SliceLayout`（重みに比例）から引き、等分を前提にしない。
+  塗りは `Theme.sliceColor(rank:indexInTier:)`（同じ立場の中で 1 つおきに明るい色）で、スライスの間は `wheelSeparator` の線。
+- ラベルは `WheelLabel.placement(sweep:radius:diameter:)` がスライスごとに文字の大きさと置く範囲を決める（細いスライスは外側に寄せて小さく、`minFontSize` 未満なら省く）。長さは View の `lineLimit(1)` と末尾の省略で実際の字幅に合わせて切る。
+- スピンは `HomeModel.beginSpin` が `RouletteMath.draw` で行き先の累積回転角と結果を決め、View が
+  `withAnimation(Theme.spinAnimation(model.motion)) { model.rotation = next } completion: { model.finishSpin() }` で回す。結果は開始時に決まり、完了で表に出す。
+  完了のコールバックが来ないとき向けに、動きの長さ + `Config.spinFallbackMargin` 秒の保険のタイマーを持つ。「視差効果を減らす」では回さずに角度だけ書き、`Config.reducedMotionSpinDuration` 後に結果を出す。
+- 境目を越える時刻（回転音・触覚の刻み）は `SpinMotion.boundaryCrossings(layout:minInterval:)` で、`SliceLayout.crossingRotations` を曲線の逆関数で時刻に直す。
+- 文言は `L10n`（`Localization/L10n.swift`）から鍵で引き、鍵を足したら `Localizable.xcstrings` に英語と日本語の値を足して `L10n.keys` にも足す（`L10nTests`）。
+
 ### ビルドとテスト
 
 ```bash
