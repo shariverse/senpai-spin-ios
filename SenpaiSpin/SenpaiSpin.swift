@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import UIKit
 
 @main
 struct SenpaiSpin: App {
@@ -15,6 +16,13 @@ struct SenpaiSpin: App {
     @State private var homeModel = ScreenshotDemo.isEnabled
         ? HomeModel(roster: Roster(template: .starter, tierNames: L10n.tierNames(for: .starter)))
         : HomeModel(store: RosterStore())
+
+    init() {
+        // 分割の選択肢（向き・差のつけ方）の文字も同梱の書体にする（SwiftUI の `.font` は効かない）
+        let segmented = UISegmentedControl.appearance()
+        segmented.setTitleTextAttributes([.font: Theme.Typography.uiFont(size: 13, weight: .regular)], for: .normal)
+        segmented.setTitleTextAttributes([.font: Theme.Typography.uiFont(size: 13, weight: .bold)], for: .selected)
+    }
 
     var body: some Scene {
         WindowGroup {

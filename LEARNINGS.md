@@ -12,3 +12,8 @@ PC 固有の値（ローカルパス・Simulator の UDID・ユーザー名）�
 ## レビュー
 
 - shariverse の組織には CodeRabbit が入っていないので、PR にレビューは付かない。CI が通り、セルフレビューに必須（`must-badge`）の指摘が無ければマージする（2026-12-15）
+
+## Swift のコンパイラ
+
+- `@MainActor` の `@Observable` のモデルのメソッドを、`Binding(get: …, set: model.setDirection)` のように関数としてそのまま渡すと、Xcode 26.6 の Swift のコンパイラが IR の生成で落ちる（`report_at_maximum_capacity`。エラーの行は出ず `Command SwiftCompile failed`）。`set: { model.setDirection($0) }` とクロージャで包む（2026-12-15。既定の隔離が MainActor・`NonisolatedNonsendingByDefault` の設定）
+- `xcodebuild build-for-testing` が失敗しても、続けて流した `test-without-building` は前のビルドで動いて成功を返す。ビルドの終了コードを見てから次に進む（2026-12-15）
