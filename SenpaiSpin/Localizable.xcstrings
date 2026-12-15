@@ -18,6 +18,42 @@
         }
       }
     },
+    "addMember" : {
+      "comment" : "立場に参加者を足すボタン。%@ は立場の名前",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@を追加"
+          }
+        }
+      }
+    },
+    "addTier" : {
+      "comment" : "立場の編集のボタン",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add a rank"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "立場を追加"
+          }
+        }
+      }
+    },
     "appName" : {
       "comment" : "アプリの名前（画面の題名・共有）",
       "extractionState" : "manual",
@@ -36,6 +72,198 @@
         }
       }
     },
+    "cancel" : {
+      "comment" : "確認のボタン",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "キャンセル"
+          }
+        }
+      }
+    },
+    "chanceAccessibility" : {
+      "comment" : "参加者の行の確率の読み上げ。%@ は百分率",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ chance"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "当たる確率 %@"
+          }
+        }
+      }
+    },
+    "chooseTemplate" : {
+      "comment" : "テンプレートのメニュー",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start from a template"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "テンプレートから選ぶ"
+          }
+        }
+      }
+    },
+    "delete" : {
+      "comment" : "確認のボタン",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "消す"
+          }
+        }
+      }
+    },
+    "deleteTierMessage" : {
+      "comment" : "参加者のいる立場を消すときの確認の説明",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "People in this rank will also be removed."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この立場のメンバーも消えます。"
+          }
+        }
+      }
+    },
+    "deleteTierTitle" : {
+      "comment" : "参加者のいる立場を消すときの確認の題名。%@ は立場の名前",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete “%@”?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「%@」を消しますか？"
+          }
+        }
+      }
+    },
+    "done" : {
+      "comment" : "シートを閉じるボタン",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Done"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "完了"
+          }
+        }
+      }
+    },
+    "editTiers" : {
+      "comment" : "立場の編集を開くボタン",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit ranks"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "立場を編集"
+          }
+        }
+      }
+    },
+    "memberCount" : {
+      "comment" : "立場の見出しの人数。%lld は人数",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld person"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld people"
+                }
+              }
+            }
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld人"
+          }
+        }
+      }
+    },
+    "membersLimit" : {
+      "comment" : "参加者の上限に達したときの注記",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Up to %lld people."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "メンバーは%lld人までです"
+          }
+        }
+      }
+    },
     "needMoreMembers" : {
       "comment" : "回せる人数に足りないときの注記",
       "extractionState" : "manual",
@@ -50,6 +278,42 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "2人以上で回せます"
+          }
+        }
+      }
+    },
+    "newTierName" : {
+      "comment" : "足した立場の最初の名前。%lld は上からの番号",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rank %lld"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "立場%lld"
+          }
+        }
+      }
+    },
+    "replace" : {
+      "comment" : "確認のボタン",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replace"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "置き換える"
           }
         }
       }
@@ -144,6 +408,312 @@
         }
       }
     },
+    "templateAgeGroup" : {
+      "comment" : "テンプレートの名前",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Age groups"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "年代"
+          }
+        }
+      }
+    },
+    "templateConfirmMessage" : {
+      "comment" : "テンプレートを選んだときの確認の説明",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your current ranks and people will be replaced. The task stays."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今の立場とメンバーは置き換わります。お題は残ります。"
+          }
+        }
+      }
+    },
+    "templateConfirmTitle" : {
+      "comment" : "テンプレートを選んだときの確認の題名。%@ はテンプレートの名前",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replace with “%@”?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「%@」に置き換えますか？"
+          }
+        }
+      }
+    },
+    "templateEveryone" : {
+      "comment" : "テンプレートの名前",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Everyone equal"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "みんな同じ"
+          }
+        }
+      }
+    },
+    "templateFamily" : {
+      "comment" : "テンプレートの名前",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Family"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "家族"
+          }
+        }
+      }
+    },
+    "templateSchool" : {
+      "comment" : "テンプレートの名前",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "School years"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "学年"
+          }
+        }
+      }
+    },
+    "templateSenpaiKohai" : {
+      "comment" : "テンプレートの名前",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Senpai & Kohai"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "先輩・後輩"
+          }
+        }
+      }
+    },
+    "templateWorkplace" : {
+      "comment" : "テンプレートの名前",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Workplace"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "職場"
+          }
+        }
+      }
+    },
+    "tierAge20" : {
+      "comment" : "テンプレート「年代」の立場",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "20s"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "20代"
+          }
+        }
+      }
+    },
+    "tierAge30" : {
+      "comment" : "テンプレート「年代」の立場",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "30s"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "30代"
+          }
+        }
+      }
+    },
+    "tierAge40" : {
+      "comment" : "テンプレート「年代」の立場",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "40s"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "40代"
+          }
+        }
+      }
+    },
+    "tierAge50" : {
+      "comment" : "テンプレート「年代」の立場",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "50+"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "50代〜"
+          }
+        }
+      }
+    },
+    "tierEditorFooter" : {
+      "comment" : "立場の編集の注記",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ranks higher in the list rank higher. Drag to reorder."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "上にある立場ほど序列が上です。右端をドラッグして並べ替えられます。"
+          }
+        }
+      }
+    },
+    "tierGrade1" : {
+      "comment" : "テンプレート「学年」の立場",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Freshman"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1年"
+          }
+        }
+      }
+    },
+    "tierGrade2" : {
+      "comment" : "テンプレート「学年」の立場",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Junior"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2年"
+          }
+        }
+      }
+    },
+    "tierGrade3" : {
+      "comment" : "テンプレート「学年」の立場",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Senior"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3年"
+          }
+        }
+      }
+    },
+    "tierKid" : {
+      "comment" : "テンプレート「家族」の立場",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kid"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "子ども"
+          }
+        }
+      }
+    },
     "tierKohai" : {
       "comment" : "テンプレート「先輩・後輩」の下の立場",
       "extractionState" : "manual",
@@ -158,6 +728,114 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "後輩"
+          }
+        }
+      }
+    },
+    "tierLead" : {
+      "comment" : "テンプレート「職場」の立場",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lead"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "課長"
+          }
+        }
+      }
+    },
+    "tierManager" : {
+      "comment" : "テンプレート「職場」の立場",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manager"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "部長"
+          }
+        }
+      }
+    },
+    "tierMember" : {
+      "comment" : "テンプレート「みんな同じ」の立場",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Member"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "メンバー"
+          }
+        }
+      }
+    },
+    "tierNamePlaceholder" : {
+      "comment" : "立場の名前の入力欄の案内",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rank name"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "立場の名前"
+          }
+        }
+      }
+    },
+    "tierNewHire" : {
+      "comment" : "テンプレート「職場」の立場",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New hire"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新人"
+          }
+        }
+      }
+    },
+    "tierParent" : {
+      "comment" : "テンプレート「家族」の立場",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parent"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "親"
           }
         }
       }
@@ -194,6 +872,42 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "先輩"
+          }
+        }
+      }
+    },
+    "tierStaff" : {
+      "comment" : "テンプレート「職場」の立場",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Staff"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一般"
+          }
+        }
+      }
+    },
+    "tiersLimit" : {
+      "comment" : "立場の上限に達したときの注記",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Up to %lld ranks."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "立場は%lld段までです"
           }
         }
       }

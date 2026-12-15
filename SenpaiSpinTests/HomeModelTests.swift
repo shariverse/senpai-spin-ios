@@ -1,10 +1,11 @@
+import Foundation
 @testable import SenpaiSpin
 import Testing
 
 @MainActor
 struct HomeModelTests {
     private func makeModel(seed: UInt64 = 7) -> HomeModel {
-        let model = HomeModel(roster: .starter(tierNames: ["先輩", "同期", "後輩"]))
+        let model = HomeModel(roster: Roster(template: .senpaiKohai, tierNames: ["先輩", "同期", "後輩"]))
         model.randomSource = AnyRandomNumberGenerator(SeededGenerator(seed: seed))
         return model
     }
@@ -82,5 +83,51 @@ struct HomeModelTests {
             let outcome = try #require(model.outcome)
             #expect(model.layout.indexUnderPointer(rotation: model.rotation) == outcome.index)
         }
+    }
+
+    @Test("編集すると保存し表示中の結果を消す") func editSavesAndClearsOutcome() throws {
+        let name = "HomeModelTests-\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: name))
+        defaults.removePersistentDomain(forName: name)
+        let store = RosterStore(defaults: defaults)
+        let model = HomeModel(store: store)
+        model.randomSource = AnyRandomNumberGenerator(SeededGenerator(seed: 1))
+        model.rotation = try #require(model.beginSpin(reducedMotion: false))
+        model.finishSpin()
+        #expect(model.outcome != nil)
+
+        model.addMember(to: model.roster.tiers[0].id)
+        #expect(model.outcome == nil)
+        #expect(store.load() == model.roster)
+        #expect(model.roster.members.count == 6)
+    }
+
+    @Test("回っている間は編集しない") func noEditWhileSpinning() {
+        let model = makeModel()
+        _ = model.beginSpin(reducedMotion: false)
+        let before = model.roster
+        model.addMember(to: model.roster.tiers[0].id)
+        model.removeMember(model.roster.members[0].id)
+        model.apply(.everyone)
+        #expect(model.roster == before)
+        #expect(!model.canEdit)
+    }
+
+    @Test("テンプレートを選び直すとお題を残して置き換える") func applyTemplateKeepsTask() {
+        var roster = Roster(template: .senpaiKohai, tierNames: ["先輩", "同期", "後輩"])
+        roster.task = "幹事"
+        let model = HomeModel(roster: roster)
+        model.apply(.family)
+        #expect(model.roster.tiers.count == 2)
+        #expect(model.roster.members.count == 4)
+        #expect(model.roster.task == "幹事")
+    }
+
+    @Test("同じ名前に変えても何もしない") func renameToSameNameIsNoop() throws {
+        let model = makeModel()
+        model.rotation = try #require(model.beginSpin(reducedMotion: false))
+        model.finishSpin()
+        model.renameMember(model.roster.members[0].id, to: "")
+        #expect(model.outcome != nil)
     }
 }

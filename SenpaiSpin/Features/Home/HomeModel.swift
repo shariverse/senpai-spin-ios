@@ -25,9 +25,20 @@ final class HomeModel {
 
     private var pendingOutcome: SpinOutcome?
     private var fallbackTask: Task<Void, Never>?
+    /// 参加者の保存先。nil なら保存しない（プレビュー・テスト・撮影モード）。
+    private let store: RosterStore?
 
-    init(roster: Roster) {
+    init(roster: Roster, store: RosterStore? = nil) {
         self.roster = roster
+        self.store = store
+    }
+
+    /// 保存した状態から始める。無ければ最初のテンプレート（先輩・後輩）。
+    convenience init(store: RosterStore) {
+        let roster = store.load() ?? Roster(
+            template: RosterTemplate.starter, tierNames: L10n.tierNames(for: RosterTemplate.starter)
+        )
+        self.init(roster: roster, store: store)
     }
 
     /// 盤面に出す項目（外していない参加者を立場の上から順に）。
@@ -66,6 +77,56 @@ final class HomeModel {
             self?.finishSpin()
         }
         return draw.rotation
+    }
+
+    // MARK: 編集（SPEC §7）
+
+    /// いま編集できるか（回っている間は編集しない）。
+    var canEdit: Bool { !spinning }
+
+    func addMember(to tierID: Tier.ID) {
+        edit { $0.addMember(to: tierID) }
+    }
+
+    func removeMember(_ id: Member.ID) {
+        edit { $0.removeMember(id) }
+    }
+
+    func renameMember(_ id: Member.ID, to name: String) {
+        guard roster.members.first(where: { $0.id == id })?.name != Roster.clipped(name) else { return }
+        edit { $0.renameMember(id, to: name) }
+    }
+
+    func addTier() {
+        edit { $0.addTier(named: L10n.newTierName($0.tiers.count + 1)) }
+    }
+
+    func removeTier(_ id: Tier.ID) {
+        edit { $0.removeTier(id) }
+    }
+
+    func renameTier(_ id: Tier.ID, to name: String) {
+        edit { $0.renameTier(id, to: name) }
+    }
+
+    func moveTiers(fromOffsets source: IndexSet, toOffset destination: Int) {
+        edit { $0.moveTiers(fromOffsets: source, toOffset: destination) }
+    }
+
+    /// テンプレートの立場と人数に置き換える（お題は残す）。
+    func apply(_ template: RosterTemplate) {
+        edit { $0 = Roster(template: template, tierNames: L10n.tierNames(for: template), task: $0.task) }
+    }
+
+    /// 参加者を変えて保存する。盤面が変わるので、表示中の結果は消す。回っている間は何もしない。
+    private func edit(_ change: (inout Roster) -> Void) {
+        guard canEdit else { return }
+        var next = roster
+        change(&next)
+        guard next != roster else { return }
+        roster = next
+        outcome = nil
+        store?.save(next)
     }
 
     /// スピンを終えて結果を出す。補間の完了と保険のタイマーのどちらから呼ばれてもよい（2 回目は何もしない）。

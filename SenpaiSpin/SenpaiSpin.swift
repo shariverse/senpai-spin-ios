@@ -11,8 +11,10 @@ import SwiftUI
 struct SenpaiSpin: App {
     /// 外観のモード（設定の「外観」）。未設定・読めない値は自動（端末の外観に従う）。
     @AppStorage(Config.appearanceModeKey) private var appearanceMode = AppearanceMode.default
-    /// ホーム画面の状態。アプリの間ずっと 1 つだけ持つ。参加者の保存は編集の PR で足す
-    @State private var homeModel = HomeModel(roster: .starter(tierNames: L10n.starterTierNames))
+    /// ホーム画面の状態。アプリの間ずっと 1 つだけ持つ。撮影モードでは保存しない
+    @State private var homeModel = ScreenshotDemo.isEnabled
+        ? HomeModel(roster: Roster(template: .starter, tierNames: L10n.tierNames(for: .starter)))
+        : HomeModel(store: RosterStore())
 
     var body: some Scene {
         WindowGroup {

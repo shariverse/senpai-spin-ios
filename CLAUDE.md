@@ -48,6 +48,10 @@
   `withAnimation(Theme.spinAnimation(model.motion)) { model.rotation = next } completion: { model.finishSpin() }` で回す。結果は開始時に決まり、完了で表に出す。
   完了のコールバックが来ないとき向けに、動きの長さ + `Config.spinFallbackMargin` 秒の保険のタイマーを持つ。「視差効果を減らす」では回さずに角度だけ書き、`Config.reducedMotionSpinDuration` 後に結果を出す。
 - 境目を越える時刻（回転音・触覚の刻み）は `SpinMotion.boundaryCrossings(layout:minInterval:)` で、`SliceLayout.crossingRotations` を曲線の逆関数で時刻に直す。
+- 立場と参加者の編集は `Roster` の mutating な関数（`Core/RosterEditing.swift`。上限・下限・名前の長さはここで守る）で、`HomeModel` の編集の関数は回っている間は何もせず、変えたら表示中の結果を消して `RosterStore`（`UserDefaults` に JSON）へ保存する。
+  テンプレートは `RosterTemplate`（立場の文言の鍵と人数）。選び直してもお題は残す。
+- ホーム画面は `List`（先頭の Section に題名・盤面・結果・スピンのボタン、その下に立場ごとの Section）。行のスワイプで参加者を消す。名前の入力欄は行の中に文字を持ち、20 文字に切ってからモデルに渡す。
+- UI テストは保存しない撮影モード（`-screenshot-demo -screenshot-scene home`）で起動する。`List` は画面外の行を作らないので、スワイプしてから探す。
 - 文言は `L10n`（`Localization/L10n.swift`）から鍵で引き、鍵を足したら `Localizable.xcstrings` に英語と日本語の値を足して `L10n.keys` にも足す（`L10nTests`）。
 
 ### ビルドとテスト
