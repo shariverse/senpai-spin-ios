@@ -16,6 +16,9 @@ PC 固有の値（ローカルパス・Simulator の UDID・ユーザー名）�
 ## Swift のコンパイラ
 
 - `@MainActor` の `@Observable` のモデルのメソッドを、`Binding(get: …, set: model.setDirection)` のように関数としてそのまま渡すと、Xcode 26.6 の Swift のコンパイラが IR の生成で落ちる（`report_at_maximum_capacity`。エラーの行は出ず `Command SwiftCompile failed`）。`set: { model.setDirection($0) }` とクロージャで包む（2026-12-15。既定の隔離が MainActor・`NonisolatedNonsendingByDefault` の設定）
+- このプロジェクトは `NonisolatedNonsendingByDefault` が有効なので、`nonisolated` な async 関数は呼び出し元のアクター（多くはメインスレッド）で動く。動画の書き出しのような重い処理は `@concurrent` を付けてメインスレッドの外で動かす（2026-12-15）
+- Core の型は既定の隔離（MainActor）のままなので、メインスレッドの外から使えない。外で動く処理には、必要な値をメインスレッドで先に求めて `nonisolated` で `Sendable` な値（例: `ShareVideoFrame` の配列）にして渡す（2026-12-15）
+- `AVAssetWriter` に映像と音を書くとき、音を渡し終えたらすぐ `markAsFinished()` する。映像の後にすると、書き出し側が音の続きを待って映像の `isReadyForMoreMediaData` が true にならず、最後で止まる（2026-12-15）
 - `xcodebuild build-for-testing` が失敗しても、続けて流した `test-without-building` は前のビルドで動いて成功を返す。ビルドの終了コードを見てから次に進む（2026-12-15）
 
 ## UI テスト
