@@ -6,9 +6,12 @@ struct WheelView: View {
     let entries: [WheelEntry]
     let layout: SliceLayout
     let rotation: Double
+    /// 回転の動き。回転の値の変化は外側のトランザクションに依らずこの動きで補間する
+    /// （名前の入力中に回し始めるとキーボードが閉じ、その変化の更新に巻き込まれて補間が落ちることがあるため）。
+    var motion = SpinMotion.idle
     /// 止まったスライスの添字。nil なら強調しない。
     var highlight: Int?
-    /// 強調の変化を補間するか（「視差効果を減らす」では false）。
+    /// 回転と強調の変化を補間するか（「視差効果を減らす」では false）。
     var animated = true
 
     var body: some View {
@@ -17,6 +20,7 @@ struct WheelView: View {
             ZStack(alignment: .top) {
                 WheelFaceView(entries: entries, layout: layout, side: side, highlight: highlight, animated: animated)
                     .rotationEffect(.degrees(rotation))
+                    .animation(animated ? Theme.spinAnimation(motion) : nil, value: rotation)
                     .shadow(color: Theme.wheelShadow, radius: 10, y: 6)
                 WheelPointerView()
                     .offset(y: -Theme.Layout.pointerHeight * 0.18)
@@ -181,7 +185,7 @@ private struct PointerShape: Shape {
 }
 
 #Preview("先輩・後輩") {
-    let roster = Roster.starter(tierNames: ["先輩", "同期", "後輩"])
+    let roster = Roster(template: .senpaiKohai, tierNames: ["先輩", "同期", "後輩"])
     WheelView(entries: roster.entries, layout: SliceLayout(entries: roster.entries), rotation: 0)
         .padding(24)
         .background(Theme.paper)
