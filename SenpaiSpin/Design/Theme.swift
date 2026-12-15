@@ -35,15 +35,22 @@ enum Theme {
     /// 立場の色（上の段から順）。同じ立場の人は同じ色で塗り、スライスの間は `wheelSeparator` の線で分ける。
     /// 盤面の上で「どの立場がどれだけの広さか」が色のかたまりで見える。段は最大 `Config.maxTiers`（6）で、色も 6 つ。
     /// 色は立場の見分けだけに使い、重みの大小（上ほど・下ほど）は表さない。
+    /// 標準のテーマの色。ほかのテーマは `tierColor(rank:theme:)` で引く（`WheelTheme`）。
     static let tierColors: [Color] = tierPaints.map { Color(hex: $0) }
-    /// 立場の色の値（コーラル・アプリコット・レモン・ミント・スカイ・ラベンダー）。
-    static let tierPaints: [UInt32] = [0xFF8E7F, 0xFFB561, 0xF5D547, 0x7ED6A0, 0x7CC2EE, 0xBBA5F0]
+    /// 標準のテーマの立場の色の値（コーラル・アプリコット・レモン・ミント・スカイ・ラベンダー）。
+    static let tierPaints: [UInt32] = WheelTheme.standard.paints
     /// 立場の色の上の文字（盤面のラベル・立場の札）。
     static let onTier = Color(hex: 0x22252E)
 
-    /// 上から `rank` 番目（0 始まり）の立場の色。段が色の数より多いときは頭から繰り返す。
-    static func tierColor(rank: Int) -> Color {
-        tierColors[((rank % tierColors.count) + tierColors.count) % tierColors.count]
+    /// テーマ `theme` で、上から `rank` 番目（0 始まり）の立場の色。段が色の数より多いときは頭から繰り返す。
+    static func tierColor(rank: Int, theme: WheelTheme = .standard) -> Color {
+        Color(hex: paint(rank: rank, theme: theme))
+    }
+
+    /// テーマ `theme` の `rank` 番目の色の値。
+    static func paint(rank: Int, theme: WheelTheme) -> UInt32 {
+        let paints = theme.paints
+        return paints[((rank % paints.count) + paints.count) % paints.count]
     }
 
     /// 立場の色を白に寄せた明るい色。同じ立場のスライスが隣り合うとき、1 つおきにこちらで塗って境目を見せる（SPEC §4）。
@@ -51,14 +58,14 @@ enum Theme {
     /// 明るい色の、白に寄せる割合。
     static let tintAmount = 0.38
 
-    /// 上から `rank` 番目の立場の明るい色。
-    static func tierTint(rank: Int) -> Color {
-        tierTints[((rank % tierTints.count) + tierTints.count) % tierTints.count]
+    /// テーマ `theme` で、上から `rank` 番目の立場の明るい色。
+    static func tierTint(rank: Int, theme: WheelTheme = .standard) -> Color {
+        Color(hex: mix(paint(rank: rank, theme: theme), with: 0xFFFFFF, amount: tintAmount))
     }
 
     /// 盤面のスライスの塗り。立場の色で、同じ立場の中の番号 `indexInTier` が奇数なら明るい色にする。
-    static func sliceColor(rank: Int, indexInTier: Int) -> Color {
-        indexInTier.isMultiple(of: 2) ? tierColor(rank: rank) : tierTint(rank: rank)
+    static func sliceColor(rank: Int, indexInTier: Int, theme: WheelTheme = .standard) -> Color {
+        indexInTier.isMultiple(of: 2) ? tierColor(rank: rank, theme: theme) : tierTint(rank: rank, theme: theme)
     }
 
     // MARK: 盤面
