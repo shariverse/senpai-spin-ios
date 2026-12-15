@@ -139,6 +139,18 @@ enum L10n {
         return fmt("groupSummary", roster.tiers.map(\.name).joined(separator: separator), memberCount(roster.members.count))
     }
 
+    // MARK: 共有（SPEC §9）
+
+    static var share: String { tr("share") }
+    static var shareHashtag: String { tr("shareHashtag") }
+    static func sharePerPerson(_ tierName: String, _ percent: String) -> String { fmt("sharePerPerson", tierName, percent) }
+
+    /// 共有の本文（SPEC §9.3）。「{お題}は {名前} に決定！」・ルールの 1 文・ハッシュタグ。App Store の URL は ID が決まったら足す。
+    static func shareText(task: String, label: String, rule: RuleKind) -> String {
+        let headline = task.isEmpty ? fmt("shareDecided", label) : fmt("shareDecidedWithTask", task, label)
+        return [headline, ruleSentence(rule), "", shareHashtag].joined(separator: "\n")
+    }
+
     // MARK: テンプレート
 
     static func templateTitle(_ template: RosterTemplate) -> String {
@@ -164,7 +176,8 @@ enum L10n {
         "decisionNoTask", "breakdownLastPickedNote", "remainingOne", "settings", "soundSection", "soundEffects", "haptics",
         "soundFooter", "appearance", "appearanceSystem", "appearanceLight", "appearanceDark", "about", "version", "licenses",
         "copyright", "groups", "saveCurrentGroup", "groupNameTitle", "groupNamePlaceholder", "save", "loadGroupTitle",
-        "loadGroupMessage", "load", "overwriteGroup", "renameGroup", "groupsLimitFree", "groupsEmpty", "groupSummary"
+        "loadGroupMessage", "load", "overwriteGroup", "renameGroup", "groupsLimitFree", "groupsEmpty", "groupSummary", "share",
+        "shareDecidedWithTask", "shareDecided", "shareHashtag", "sharePerPerson"
     ] + taskSuggestionKeys + RosterTemplate.allCases.flatMap(\.tierKeys)
         + RosterTemplate.allCases.map { "template" + $0.rawValue.prefix(1).uppercased() + $0.rawValue.dropFirst() }
 

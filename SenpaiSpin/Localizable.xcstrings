@@ -1254,6 +1254,96 @@
         }
       }
     },
+    "share" : {
+      "comment" : "結果のあとの共有のボタン",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "共有"
+          }
+        }
+      }
+    },
+    "shareDecided" : {
+      "comment" : "お題が空のときの共有の本文の 1 行目。%@ は当たった人",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ it is!"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ に決定！"
+          }
+        }
+      }
+    },
+    "shareDecidedWithTask" : {
+      "comment" : "共有の本文の 1 行目。%1$@ はお題、%2$@ は当たった人",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: %2$@!"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@は %2$@ に決定！"
+          }
+        }
+      }
+    },
+    "shareHashtag" : {
+      "comment" : "共有の本文のハッシュタグ",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "#SenpaiSpin"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "#先輩スピン"
+          }
+        }
+      }
+    },
+    "sharePerPerson" : {
+      "comment" : "共有画像の立場ごとの 1 人あたりの %。%1$@ は立場の名前、%2$@ は百分率",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ %2$@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ %2$@"
+          }
+        }
+      }
+    },
     "soundEffects" : {
       "comment" : "設定の切り替え",
       "extractionState" : "manual",

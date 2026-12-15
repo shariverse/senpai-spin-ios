@@ -1,7 +1,12 @@
 import SwiftUI
+import UIKit
 
-/// 結果のあとの操作（SPEC §6）。「外して次を決める」と「みんなを戻す」。もう 1 回はスピンのボタンが「もう1回」になる。
+/// 結果のあとの操作（SPEC §6）。「共有」「外して次を決める」と「みんなを戻す」。もう 1 回はスピンのボタンが「もう1回」になる。
 struct ResultActions: View {
+    /// 共有の本文（結果が出ているときだけ）。nil なら「共有」を出さない。
+    var shareText: String?
+    /// 共有の画像。焼けるまでは nil で、そのあいだは本文だけを共有する。
+    var shareImage: UIImage?
     /// 外して次を決められるか（外したあとも 2 人以上が残る）。
     let canExclude: Bool
     /// 戻すものがあるか（外した人・決まったこと）。
@@ -10,33 +15,86 @@ struct ResultActions: View {
     let onRestoreAll: () -> Void
 
     var body: some View {
-        HStack(spacing: 10) {
-            if canExclude {
-                Button(action: onExclude) {
-                    Label(L10n.excludeAndNext, systemImage: "arrow.turn.down.right")
-                        .font(Theme.Typography.font(.subheadline, weight: .bold))
-                        .foregroundStyle(Theme.ink)
-                        .padding(.horizontal, 14)
-                        .padding(.vertical, 9)
-                        .background(Capsule().fill(Theme.card))
-                        .overlay(Capsule().strokeBorder(Theme.line, lineWidth: 1))
-                }
-                .buttonStyle(.plain)
-                .accessibilityIdentifier("exclude_and_next")
+        // 1 段目に共有と外して次を決める、2 段目にみんなを戻す（3 つを横に並べると幅が足りず、文字が折り返される）
+        VStack(spacing: 6) {
+            HStack(spacing: 10) {
+                share
+                exclude
             }
-            if canRestore {
-                Button(action: onRestoreAll) {
-                    Label(L10n.restoreAll, systemImage: "arrow.uturn.backward")
-                        .font(Theme.Typography.font(.subheadline))
-                        .foregroundStyle(Theme.shuText)
-                        .padding(.horizontal, 12)
-                        .padding(.vertical, 9)
-                }
-                .buttonStyle(.plain)
-                .accessibilityIdentifier("restore_all")
-            }
+            restore
         }
         .frame(maxWidth: .infinity)
+    }
+
+    @ViewBuilder private var share: some View {
+        if let shareText {
+            shareLink(text: shareText)
+        }
+    }
+
+    @ViewBuilder private var exclude: some View {
+        if canExclude {
+            Button(action: onExclude) {
+                Label(L10n.excludeAndNext, systemImage: "arrow.turn.down.right")
+                    .font(Theme.Typography.font(.subheadline, weight: .bold))
+                    .foregroundStyle(Theme.ink)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 9)
+                    .background(Capsule().fill(Theme.card))
+                    .overlay(Capsule().strokeBorder(Theme.line, lineWidth: 1))
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("exclude_and_next")
+        }
+    }
+
+    @ViewBuilder private var restore: some View {
+        if canRestore {
+            Button(action: onRestoreAll) {
+                Label(L10n.restoreAll, systemImage: "arrow.uturn.backward")
+                    .font(Theme.Typography.font(.subheadline))
+                    .foregroundStyle(Theme.shuText)
+                    .lineLimit(1)
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 9)
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("restore_all")
+        }
+    }
+}
+
+extension ResultActions {
+    /// 「共有」。画像があれば画像と本文を別々の項目として、無ければ本文だけを共有シートに渡す。
+    @ViewBuilder
+    private func shareLink(text: String) -> some View {
+        if let shareImage {
+            ShareLink(
+                items: ShareItem.items(image: ShareImageFile(image: shareImage), text: text),
+                preview: { _ in SharePreview(L10n.appName, image: Image(uiImage: shareImage)) },
+                label: { shareLabel }
+            )
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("share_button")
+        } else {
+            ShareLink(item: text) {
+                shareLabel
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("share_button")
+        }
+    }
+
+    private var shareLabel: some View {
+        Label(L10n.share, systemImage: "square.and.arrow.up")
+            .font(Theme.Typography.font(.subheadline, weight: .bold))
+            .foregroundStyle(Theme.onShu)
+            .lineLimit(1)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 9)
+            .background(Capsule().fill(Theme.shu))
     }
 }
 
