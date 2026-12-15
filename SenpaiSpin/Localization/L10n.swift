@@ -79,6 +79,24 @@ enum L10n {
         "taskOrganizer", "taskTreasurer", "taskCleanup", "taskShopping", "taskToast", "taskFirstPresenter"
     ]
 
+    // MARK: 結果のあと・前回の人
+
+    static var spinAgain: String { tr("spinAgain") }
+    static var excludeAndNext: String { tr("excludeAndNext") }
+    static var restoreAll: String { tr("restoreAll") }
+    static var restore: String { tr("restore") }
+    static var excludedBadge: String { tr("excludedBadge") }
+    static var lastPickedBadge: String { tr("lastPickedBadge") }
+    static var lightenLastPicked: String { tr("lightenLastPicked") }
+    static var lightenLastPickedFooter: String { tr("lightenLastPickedFooter") }
+    static var nextTaskTitle: String { tr("nextTaskTitle") }
+    static func nextTaskMessage(_ label: String) -> String { fmt("nextTaskMessage", label) }
+    static var excludeAndSpin: String { tr("excludeAndSpin") }
+    static var decisionsTitle: String { tr("decisionsTitle") }
+    static var decisionNoTask: String { tr("decisionNoTask") }
+    static func breakdownLastPickedNote(_ label: String) -> String { fmt("breakdownLastPickedNote", label) }
+    static var remainingOne: String { tr("remainingOne") }
+
     // MARK: テンプレート
 
     static func templateTitle(_ template: RosterTemplate) -> String {
@@ -99,7 +117,9 @@ enum L10n {
         "ruleFavors", "ruleEven", "ruleJoin", "strengthGentle", "strengthNormal", "strengthStrong", "directionSeniorsMore",
         "directionJuniorsMore", "directionEven", "directionLabel", "strengthLabel", "chancesSectionTitle", "taskSectionTitle",
         "taskPlaceholder", "resultTaskHeading", "breakdownTitle", "breakdownPerPerson", "breakdownTotal", "breakdownFooter",
-        "breakdownHint"
+        "breakdownHint", "spinAgain", "excludeAndNext", "restoreAll", "restore", "excludedBadge", "lastPickedBadge",
+        "lightenLastPicked", "lightenLastPickedFooter", "nextTaskTitle", "nextTaskMessage", "excludeAndSpin", "decisionsTitle",
+        "decisionNoTask", "breakdownLastPickedNote", "remainingOne"
     ] + taskSuggestionKeys + RosterTemplate.allCases.flatMap(\.tierKeys)
         + RosterTemplate.allCases.map { "template" + $0.rawValue.prefix(1).uppercased() + $0.rawValue.dropFirst() }
 
