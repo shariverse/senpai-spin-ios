@@ -10,9 +10,6 @@ enum Config {
     /// 名前・お題・立場の名前の文字数の上限。
     static let maxNameLength = 20
 
-    /// 最初の起動で始める「先輩・後輩」の人数（上の段から。SPEC §7.1）。
-    static let starterMemberCounts = [1, 2, 2]
-
     // MARK: スピン（SPEC §5.2）
 
     /// 1 回のスピンで回る周回数。
@@ -30,4 +27,6 @@ enum Config {
 
     /// 外観のモード（`AppearanceMode` の `rawValue`）。
     static let appearanceModeKey = "appearanceMode"
+    /// 今の参加者・立場・決め方・お題（`Roster` の JSON。`RosterStore`）。
+    static let currentRosterKey = "currentRoster"
 }
