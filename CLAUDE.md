@@ -63,6 +63,9 @@
 - 共有画像（`Features/Share/ShareCard.swift` の `ShareCardView`）は 1080 × 1350 を `ShareImageRenderer` が `colorScheme` を `.light`・`scale = 1` で焼く（外観のモードに依らない）。
   ホーム画面が結果が出て止まってから `.task(id:)` で焼き、前回の人を縮めて盤面が変わったら焼き直す。共有シートには画像と本文を別々の項目（`ShareItem`）で渡す。
   共有の型（`ShareItem` / `ShareImageFile`）は共有シートが別のスレッドから書き出すので `nonisolated` にする。
+- 共有動画（`Features/Share/ShareVideo.swift`）は、部品を先に画像に焼き（`ShareVideoLayers`。MainActor）、コマの値（`ShareVideoTimeline.frames`）を先に求めて、
+  `ShareVideoWriter.write`（`@concurrent`。メインスレッドの外）が盤面の画像を回して重ね、AVAssetWriter で H.264・AAC の mp4 に書き出す。音は `ShareVideoAudio.mix`。
+  盤面は画面で止まった角度（`HomeModel.rotation`）で止まるよう、`lastSpinDistance` だけさかのぼって回す。できたら `ActivityPresenter` で共有シートを開く。
 - 文言に賭け・負け・罰などの語を使わない（SPEC §11）。`ForbiddenWordsTests` が両方の言語のすべての文言で確かめる。
 - iPhone は縦向きだけ（盤面とスピンのボタンを 1 画面に収めるため）。iPad は全向き。
 - UI テストは保存しない撮影モード（`-screenshot-demo -screenshot-scene home`）で起動する。`List` は画面外の行を作らないので、スワイプしてから探す。

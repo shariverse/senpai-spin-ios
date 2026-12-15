@@ -25,6 +25,8 @@ final class HomeModel {
     private(set) var clickTimes: [TimeInterval] = []
     /// スピン中に針が境目を越えた回数（間引いたあと）。境目ごとの触覚のトリガで、戻さない。
     private(set) var boundaryTick = 0
+    /// 直前のスピンで回った角度（度）。共有動画で同じだけ回して見せる。
+    private(set) var lastSpinDistance: Double = 0
 
     /// スピンの乱数の取得元（止まる位置 → 周回数の順に引く）。テストで決まった列に差し替える。
     @ObservationIgnored var randomSource = AnyRandomNumberGenerator(SystemRandomNumberGenerator())
@@ -79,6 +81,7 @@ final class HomeModel {
         spinning = true
         spinCount += 1
         motion = SpinMotion(from: rotation, to: draw.rotation, duration: Config.spinDuration, easing: Config.spinEasing)
+        lastSpinDistance = draw.rotation - rotation
 
         // 補間中の角度は observable でないので、境目を越える時刻を先に求めておく（境目は重みで不等間隔）。
         // 「視差効果を減らす」では盤面が回らないので鳴らさず、刻まない

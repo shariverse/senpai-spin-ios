@@ -1,12 +1,16 @@
 import SwiftUI
 import UIKit
 
-/// 結果のあとの操作（SPEC §6）。「共有」「外して次を決める」と「みんなを戻す」。もう 1 回はスピンのボタンが「もう1回」になる。
+/// 結果のあとの操作（SPEC §6・§9）。「共有」「動画」「外して次を決める」と「みんなを戻す」。もう 1 回はスピンのボタンが「もう1回」になる。
 struct ResultActions: View {
     /// 共有の本文（結果が出ているときだけ）。nil なら「共有」を出さない。
     var shareText: String?
     /// 共有の画像。焼けるまでは nil で、そのあいだは本文だけを共有する。
     var shareImage: UIImage?
+    /// 動画を作っている間の進み具合（0...1）。作っていなければ nil。
+    var videoProgress: Double?
+    /// 「動画」を押したとき。nil なら「動画」を出さない。
+    var onShareVideo: (() -> Void)?
     /// 外して次を決められるか（外したあとも 2 人以上が残る）。
     let canExclude: Bool
     /// 戻すものがあるか（外した人・決まったこと）。
@@ -15,12 +19,13 @@ struct ResultActions: View {
     let onRestoreAll: () -> Void
 
     var body: some View {
-        // 1 段目に共有と外して次を決める、2 段目にみんなを戻す（3 つを横に並べると幅が足りず、文字が折り返される）
-        VStack(spacing: 6) {
+        // 1 段目に共有（画像・動画）、2 段目に外して次を決める、3 段目にみんなを戻す（横に 3 つ並べると幅が足りず、文字が折り返される）
+        VStack(spacing: 8) {
             HStack(spacing: 10) {
                 share
-                exclude
+                video
             }
+            exclude
             restore
         }
         .frame(maxWidth: .infinity)
@@ -29,6 +34,31 @@ struct ResultActions: View {
     @ViewBuilder private var share: some View {
         if let shareText {
             shareLink(text: shareText)
+        }
+    }
+
+    @ViewBuilder private var video: some View {
+        if let onShareVideo {
+            Button(action: onShareVideo) {
+                Group {
+                    if let videoProgress {
+                        let percent = videoProgress.formatted(.percent.precision(.fractionLength(0)))
+                        Label(L10n.shareVideoMaking(percent), systemImage: "hourglass")
+                    } else {
+                        Label(L10n.shareVideo, systemImage: "video")
+                    }
+                }
+                .font(Theme.Typography.font(.subheadline, weight: .bold))
+                .foregroundStyle(Theme.shuText)
+                .lineLimit(1)
+                .padding(.horizontal, 14)
+                .padding(.vertical, 9)
+                .background(Capsule().fill(Theme.card))
+                .overlay(Capsule().strokeBorder(Theme.shu, lineWidth: 1.5))
+            }
+            .buttonStyle(.plain)
+            .disabled(videoProgress != nil)
+            .accessibilityIdentifier("share_video_button")
         }
     }
 
