@@ -18,6 +18,24 @@
         }
       }
     },
+    "about" : {
+      "comment" : "設定の見出し",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "About"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このアプリについて"
+          }
+        }
+      }
+    },
     "addMember" : {
       "comment" : "立場に参加者を足すボタン。%@ は立場の名前",
       "extractionState" : "manual",
@@ -68,6 +86,78 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "先輩スピン"
+          }
+        }
+      }
+    },
+    "appearance" : {
+      "comment" : "設定の見出し",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appearance"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "外観"
+          }
+        }
+      }
+    },
+    "appearanceDark" : {
+      "comment" : "外観の選択肢",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dark"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ダーク"
+          }
+        }
+      }
+    },
+    "appearanceLight" : {
+      "comment" : "外観の選択肢",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Light"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ライト"
+          }
+        }
+      }
+    },
+    "appearanceSystem" : {
+      "comment" : "外観の選択肢（端末の設定に従う）",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatic"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自動"
           }
         }
       }
@@ -248,6 +338,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "テンプレートから選ぶ"
+          }
+        }
+      }
+    },
+    "copyright" : {
+      "comment" : "設定の著作権の見出し",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copyright"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "著作権"
           }
         }
       }
@@ -504,6 +612,24 @@
         }
       }
     },
+    "haptics" : {
+      "comment" : "設定の切り替え",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haptics"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "触覚"
+          }
+        }
+      }
+    },
     "lastPickedBadge" : {
       "comment" : "前回当たった人の行の印",
       "extractionState" : "manual",
@@ -518,6 +644,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "前回"
+          }
+        }
+      }
+    },
+    "licenses" : {
+      "comment" : "設定のライセンスの行と画面の題名",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Licenses"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ライセンス"
           }
         }
       }
@@ -854,6 +998,78 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@・%2$@"
+          }
+        }
+      }
+    },
+    "settings" : {
+      "comment" : "設定画面の題名と、開くボタンの読み上げ",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Settings"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定"
+          }
+        }
+      }
+    },
+    "soundEffects" : {
+      "comment" : "設定の切り替え",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sound effects"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "効果音"
+          }
+        }
+      }
+    },
+    "soundFooter" : {
+      "comment" : "サウンドと触覚の注記",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sound follows the silent switch."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "効果音は、消音モードのときは鳴りません。"
+          }
+        }
+      }
+    },
+    "soundSection" : {
+      "comment" : "設定の見出し",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sound & haptics"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サウンドと触覚"
           }
         }
       }
@@ -1646,6 +1862,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "立場は%lld段までです"
+          }
+        }
+      }
+    },
+    "version" : {
+      "comment" : "設定のバージョンの行",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "バージョン"
           }
         }
       }

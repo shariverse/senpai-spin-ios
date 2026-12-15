@@ -7,8 +7,7 @@ import SwiftUI
 
 /// アプリ内の著作権表示（年と名義、無断で複製などができないことの説明）。
 ///
-/// テンプレートには設定・ライセンスの画面が無いので、ホーム画面の下に置いている。
-/// 設定やライセンスの画面を作ったら、そちらへ移す（UI テストの `testCopyrightNoticeIsShown` の行き先も直す）。
+/// 設定画面（`SettingsSheet`）の「著作権」に置いている（UI テストの `testCopyrightNoticeIsShown` は設定画面を開いて確かめる）。
 /// 表示を消すと、複製されたときに権利を示しにくくなるので消さない
 struct CopyrightNoticeView: View {
     var body: some View {
