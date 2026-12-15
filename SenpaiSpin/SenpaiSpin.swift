@@ -18,6 +18,8 @@ struct SenpaiSpin: App {
         : HomeModel(store: RosterStore())
     /// 名前を付けたグループ。撮影モードでは保存しない
     @State private var groupsModel = ScreenshotDemo.isEnabled ? GroupsModel() : GroupsModel(store: GroupStore())
+    /// 買い切りの Pro の購入状態。撮影モードでは App Store に問い合わせない
+    @State private var proStore = ProStore(listensForUpdates: !ScreenshotDemo.isEnabled)
 
     init() {
         // 分割の選択肢（向き・差のつけ方）の文字も同梱の書体にする（SwiftUI の `.font` は効かない）
@@ -31,6 +33,14 @@ struct SenpaiSpin: App {
             rootView
                 .appTypography()
                 .appAppearance(appearanceMode)
+                .environment(proStore)
+                .task {
+                    guard !ScreenshotDemo.isEnabled else { return }
+                    await proStore.load()
+                }
+                .onChange(of: proStore.isPro, initial: true) { _, isPro in
+                    groupsModel.isPro = isPro
+                }
         }
     }
 

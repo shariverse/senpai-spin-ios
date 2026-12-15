@@ -8,10 +8,29 @@ struct SettingsSheet: View {
     @AppStorage(Config.soundEnabledKey) private var soundEnabled = true
     @AppStorage(Config.hapticsEnabledKey) private var hapticsEnabled = true
     @AppStorage(Config.appearanceModeKey) private var appearanceMode = AppearanceMode.default
+    @Environment(ProStore.self) private var pro
+    @State private var showingPro = false
 
     var body: some View {
         NavigationStack {
             List {
+                Section {
+                    if pro.isPro {
+                        Label(L10n.proOwned, systemImage: "checkmark.seal.fill")
+                            .foregroundStyle(Theme.ink)
+                    } else {
+                        Button(L10n.proSeeMore, systemImage: "sparkles") { showingPro = true }
+                            .foregroundStyle(Theme.shuText)
+                            .accessibilityIdentifier("settings_pro")
+                        Button(L10n.proRestore, systemImage: "arrow.clockwise") {
+                            Task { await pro.restore() }
+                        }
+                        .foregroundStyle(Theme.shuText)
+                    }
+                } header: {
+                    sectionHeader(L10n.proTitle)
+                }
+
                 Section {
                     Toggle(L10n.soundEffects, isOn: $soundEnabled)
                         .accessibilityIdentifier("sound_toggle")
@@ -58,6 +77,9 @@ struct SettingsSheet: View {
             .tint(Theme.shu)
             .scrollContentBackground(.hidden)
             .background(Theme.paper)
+            .sheet(isPresented: $showingPro) {
+                ProSheet()
+            }
             .navigationTitle(L10n.settings)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -144,4 +166,5 @@ private struct LicenseTextView: View {
 
 #Preview {
     SettingsSheet()
+        .environment(ProStore(listensForUpdates: false))
 }
