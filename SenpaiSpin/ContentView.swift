@@ -18,8 +18,9 @@ struct ContentView: View {
 
                     Image(systemName: "globe")
                         .imageScale(.large)
-                        .foregroundStyle(.tint)
+                        .foregroundStyle(Theme.shuText)
                     Text("Hello, world!")
+                        .foregroundStyle(Theme.ink)
 
                     Spacer()
 
@@ -31,6 +32,7 @@ struct ContentView: View {
             }
             .scrollBounceBehavior(.basedOnSize)
         }
+        .background(Theme.paper)
     }
 }
 
