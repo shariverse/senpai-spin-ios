@@ -8,6 +8,7 @@ struct HomeScreen: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var showingTierEditor = false
     @State private var pendingTemplate: RosterTemplate?
+    @State private var showingBreakdown = false
 
     var body: some View {
         // バーには題名を出さない（先頭の見出しに出す）。スクロールした内容がステータスバーの下に透けないよう、バーの縁の効果を使う。
@@ -22,6 +23,8 @@ struct HomeScreen: View {
         List {
             Section {
                 header
+                RuleCapsule(kind: model.roster.ruleKind) { showingBreakdown = true }
+                    .frame(maxWidth: .infinity)
                 WheelView(
                     entries: model.entries,
                     layout: model.layout,
@@ -33,12 +36,20 @@ struct HomeScreen: View {
                 .frame(maxWidth: Theme.Layout.wheelMaxDiameter)
                 .frame(maxWidth: .infinity)
                 .accessibilityIdentifier("wheel")
-                ResultLine(outcome: model.spinning ? nil : model.outcome, spinCount: model.spinCount, reduceMotion: reduceMotion)
+                ResultLine(
+                    heading: resultHeading,
+                    outcome: model.spinning ? nil : model.outcome,
+                    spinCount: model.spinCount,
+                    reduceMotion: reduceMotion
+                )
                 spinButton
             }
             .listRowBackground(Color.clear)
             .listRowSeparator(.hidden)
             .listRowInsets(EdgeInsets(top: 8, leading: 0, bottom: 8, trailing: 0))
+
+            TaskSection(model: model)
+            ChancesSection(model: model)
 
             ForEach(Array(model.roster.tiers.enumerated()), id: \.element.id) { rank, tier in
                 TierSection(model: model, tier: tier, rank: rank)
@@ -76,6 +87,10 @@ struct HomeScreen: View {
         .sheet(isPresented: $showingTierEditor) {
             TierEditorSheet(model: model)
         }
+        .sheet(isPresented: $showingBreakdown) {
+            RuleBreakdownSheet(roster: model.roster)
+                .presentationDetents([.medium, .large])
+        }
         .confirmationDialog(
             pendingTemplate.map(L10n.templateConfirmTitle) ?? "",
             isPresented: Binding(get: { pendingTemplate != nil }, set: { if !$0 { pendingTemplate = nil } }),
@@ -91,6 +106,11 @@ struct HomeScreen: View {
             guard let outcome else { return }
             AccessibilityNotification.Announcement(L10n.resultAnnouncement(outcome.label)).post()
         }
+    }
+
+    /// 結果の見出し。お題があれば「{お題}は」、無ければ「決定！」（SPEC §6）。
+    private var resultHeading: String {
+        model.roster.task.isEmpty ? L10n.resultDecided : L10n.resultTaskHeading(model.roster.task)
     }
 
     private var header: some View {
@@ -220,8 +240,9 @@ private struct PressScaleButtonStyle: ButtonStyle {
     }
 }
 
-/// 結果の 1 行（「決定！」と、止まった人の名前を立場の色の帯で）。結果が無いときも同じ高さを取り、盤面とボタンが動かないようにする。
+/// 結果の 1 行（見出しと、止まった人の名前を立場の色の帯で）。結果が無いときも同じ高さを取り、盤面とボタンが動かないようにする。
 private struct ResultLine: View {
+    let heading: String
     let outcome: SpinOutcome?
     let spinCount: Int
     let reduceMotion: Bool
@@ -230,7 +251,7 @@ private struct ResultLine: View {
         ZStack {
             if let outcome {
                 VStack(spacing: 6) {
-                    Text(L10n.resultDecided)
+                    Text(heading)
                         .font(Theme.Typography.font(.headline))
                         .foregroundStyle(Theme.shuText)
                     Text(outcome.label)
