@@ -19,11 +19,16 @@ final class HomeModel {
     private(set) var spinCount = 0
     /// いま（または直前）の回転の動き。View の補間と完了の保険はこの動きを共有する。
     private(set) var motion = SpinMotion.idle
+    /// 決まったこと（決まった順）。「みんなを戻す」で消す。保存しない。
+    private(set) var decisions: [Decision] = []
 
     /// スピンの乱数の取得元（止まる位置 → 周回数の順に引く）。テストで決まった列に差し替える。
     @ObservationIgnored var randomSource = AnyRandomNumberGenerator(SystemRandomNumberGenerator())
 
     private var pendingOutcome: SpinOutcome?
+    /// 「前回の人は当たりにくく」が ON のとき、まだ盤面に反映していない前回の人。
+    /// 結果が出てすぐに広さを変えると、止まった位置と結果が食い違って見えるので、少し待ってから `applyPendingLastPicked()` で反映する。
+    private var pendingLastPicked: Member.ID?
     private var fallbackTask: Task<Void, Never>?
     /// 参加者の保存先。nil なら保存しない（プレビュー・テスト・撮影モード）。
     private let store: RosterStore?
@@ -55,6 +60,8 @@ final class HomeModel {
     /// View は返した角度をアニメーションなしで書き、保険のタイマー（`Config.reducedMotionSpinDuration`）が完了させる。
     func beginSpin(reducedMotion: Bool, fullSpins: Int? = nil, direction: SpinDirection = .clockwise) -> Double? {
         guard canSpin else { return nil }
+        // 前回の人をまだ盤面に反映していなければ、回す前に反映する（抽選は新しい広さで行う）
+        applyPendingLastPicked()
         let entries = roster.entries
         let layout = SliceLayout(entries: entries)
         let draw = if let fullSpins {
@@ -142,6 +149,11 @@ final class HomeModel {
     private func edit(_ change: (inout Roster) -> Void) {
         guard canEdit else { return }
         var next = roster
+        // 反映待ちの前回の人があれば先に取り込む（結果は消すので、回転角は合わせない）
+        if let pending = pendingLastPicked {
+            next.lastPicked = pending
+            pendingLastPicked = nil
+        }
         change(&next)
         guard next != roster else { return }
         roster = next
@@ -150,6 +162,8 @@ final class HomeModel {
     }
 
     /// スピンを終えて結果を出す。補間の完了と保険のタイマーのどちらから呼ばれてもよい（2 回目は何もしない）。
+    /// 当たった人を決まったことに足し、「前回の人」として覚える。「前回の人は当たりにくく」が ON なら盤面の広さが変わるので、
+    /// すぐには反映せず `pendingLastPicked` に置く（View が少し待ってから `applyPendingLastPicked()` を呼ぶ）。
     func finishSpin() {
         fallbackTask?.cancel()
         fallbackTask = nil
@@ -157,5 +171,61 @@ final class HomeModel {
         guard let pendingOutcome else { return }
         outcome = pendingOutcome
         self.pendingOutcome = nil
+        decisions.append(Decision(task: roster.task, outcome: pendingOutcome))
+        if roster.rule.lightenLastPicked && roster.lastPicked != pendingOutcome.memberID {
+            pendingLastPicked = pendingOutcome.memberID
+        } else {
+            pendingLastPicked = nil
+            roster.lastPicked = pendingOutcome.memberID
+            store?.save(roster)
+        }
+    }
+
+    /// 前回の人の反映が残っているか（View が少し待ってから `applyPendingLastPicked()` を呼ぶ）。
+    var hasPendingLastPicked: Bool { pendingLastPicked != nil }
+
+    /// 残っている前回の人を盤面に反映する。広さが変わっても針が当たった人のスライスの中に残るよう、回転角を
+    /// `SliceLayout.rotationKeeping` で合わせ、`motion` をその短い動き（`Config.lastPickedSettleDuration`）にする。
+    /// View は同じ長さ・曲線の `withAnimation` の中で呼ぶ（スライスの角度と回転が一緒に動く）。結果は消さない。
+    func applyPendingLastPicked() {
+        guard let id = pendingLastPicked else { return }
+        pendingLastPicked = nil
+        var next = roster
+        next.lastPicked = id
+        if let outcome, !spinning {
+            let target = layout.rotationKeeping(index: outcome.index, at: rotation, in: SliceLayout(entries: next.entries))
+            motion = SpinMotion(from: rotation, to: target, duration: Config.lastPickedSettleDuration, easing: Config.settleEasing)
+            rotation = target
+        }
+        roster = next
+        store?.save(next)
+    }
+
+    // MARK: 結果のあと（SPEC §6）
+
+    /// 当たった人を外し、お題を `nextTask` にする（「外して次を決める」）。続けて回すのは View。結果は消す。
+    func excludeWinner(nextTask: String) {
+        guard let outcome, canEdit else { return }
+        edit {
+            $0.exclude(outcome.memberID)
+            $0.setTask(nextTask)
+        }
+    }
+
+    /// 外した人を戻す。
+    func restore(_ id: Member.ID) {
+        edit { $0.restore(id) }
+    }
+
+    /// 外した人を全員戻し、決まったことを消す。
+    func restoreAll() {
+        guard canEdit else { return }
+        decisions = []
+        edit { $0.restoreAll() }
+    }
+
+    /// 「前回の人は当たりにくく」を切り替える。
+    func setLightenLastPicked(_ isOn: Bool) {
+        edit { $0.rule.lightenLastPicked = isOn }
     }
 }

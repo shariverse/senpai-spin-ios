@@ -23,6 +23,15 @@ enum Config {
     /// 「視差効果を減らす」で、回さずに結果を出すまでの秒。
     static let reducedMotionSpinDuration: TimeInterval = 0.32
 
+    // MARK: 前回の人（SPEC §7.4）
+
+    /// 結果が出てから、前回の人のスライスを縮め始めるまでの秒（止まったスライスを見せてから縮める）。
+    static let lastPickedSettleDelay: TimeInterval = 0.9
+    /// 前回の人のスライスを縮める長さ（秒）。盤面の回転も同じ長さ・曲線で動かし、針をその人のスライスの中に残す。
+    static let lastPickedSettleDuration: TimeInterval = 0.6
+    /// 縮める動きの曲線（ease-in-out）。
+    static let settleEasing = CubicBezierCurve(0.42, 0, 0.58, 1)
+
     // MARK: 保存の鍵（UserDefaults）。リリースしたら変えない
 
     /// 外観のモード（`AppearanceMode` の `rawValue`）。
