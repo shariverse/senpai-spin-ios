@@ -18,6 +18,8 @@ struct HomeScreen: View {
     /// 共有動画を作っている間の進み具合（0...1）。作っていなければ nil。
     @State private var videoProgress: Double?
     @State private var videoFailed = false
+    /// 指で回している分の角度。離したらモデルの回転角に取り込んで 0 に戻す。
+    @State private var dragRotation: Double = 0
     @State private var sound = SpinSoundPlayer()
     @AppStorage(Config.soundEnabledKey) private var soundEnabled = true
     @AppStorage(Config.hapticsEnabledKey) private var hapticsEnabled = true
@@ -59,10 +61,16 @@ struct HomeScreen: View {
                 WheelView(
                     entries: model.entries,
                     layout: model.layout,
-                    rotation: model.rotation,
+                    rotation: model.rotation + dragRotation,
                     motion: model.motion,
-                    highlight: model.spinning ? nil : model.outcome?.index,
-                    animated: !reduceMotion
+                    highlight: model.spinning || model.highlightDismissed ? nil : model.outcome?.index,
+                    animated: !reduceMotion,
+                    drag: WheelDragHandlers(
+                        interactive: !model.spinning,
+                        onGrab: grabWheel,
+                        onChanged: dragWheel,
+                        onEnded: releaseWheel
+                    )
                 )
                 .frame(maxWidth: Theme.Layout.wheelMaxDiameter)
                 .frame(maxWidth: .infinity)
@@ -169,17 +177,21 @@ struct HomeScreen: View {
         .sensoryFeedback(trigger: model.boundaryTick) { _, _ in
             hapticsEnabled ? .selection : nil
         }
+        // 指で動かしている間の境目は、スピン中の刻みより強く返す
+        .sensoryFeedback(trigger: model.dragBoundaryTick) { _, _ in
+            hapticsEnabled ? .impact(weight: Config.hapticDragBoundaryWeight) : nil
+        }
         .sensoryFeedback(trigger: model.outcome) { _, outcome in
             hapticsEnabled && outcome != nil ? .success : nil
         }
         // 共有画像は結果が出て止まってから焼く（重い描画をスピンの回転・音・触覚に重ねない）。
         // 前回の人を縮めて盤面が変わったら焼き直す
-        .task(id: ShareImageKey(outcome: model.spinning ? nil : model.outcome, roster: model.roster, rotation: model.rotation)) {
+        .task(id: ShareImageKey(outcome: model.spinning ? nil : model.outcome, roster: model.roster, rotation: model.resultRotation)) {
             shareImage = nil
             guard !model.spinning, let outcome = model.outcome else { return }
             try? await Task.sleep(for: .milliseconds(200))
             guard !Task.isCancelled else { return }
-            shareImage = ShareImageRenderer.render(roster: model.roster, outcome: outcome, rotation: model.rotation)
+            shareImage = ShareImageRenderer.render(roster: model.roster, outcome: outcome, rotation: model.resultRotation)
         }
         .alert(L10n.shareVideoFailed, isPresented: $videoFailed) {
             Button(L10n.done, role: .cancel) {}
@@ -191,23 +203,6 @@ struct HomeScreen: View {
     /// 結果のあとの操作を出すか（結果が出ている・外した人か決まったことがある。回っている間は出さない）。
     private var showsAfterResult: Bool {
         !model.spinning && (model.outcome != nil || !model.roster.excluded.isEmpty || !model.decisions.isEmpty)
-    }
-
-    /// 前回の人を当たりにくくする分を、止まったスライスを少し見せてから、スライスを縮める動きで反映する。
-    /// 盤面の回転も同じ長さ・曲線で動くので、針は当たった人のスライスの中に残る。「視差効果を減らす」では待たずに反映する。
-    private func settleLastPicked() {
-        guard model.hasPendingLastPicked else { return }
-        guard !reduceMotion else {
-            model.applyPendingLastPicked()
-            return
-        }
-        Task {
-            try? await Task.sleep(for: .seconds(Config.lastPickedSettleDelay))
-            let easing = Config.settleEasing
-            withAnimation(.timingCurve(easing.x1, easing.y1, easing.x2, easing.y2, duration: Config.lastPickedSettleDuration)) {
-                model.applyPendingLastPicked()
-            }
-        }
     }
 
     /// 結果の見出し。お題があれば「{お題}は」、無ければ「決定！」（SPEC §6）。
@@ -231,7 +226,7 @@ struct HomeScreen: View {
 
     private var spinButton: some View {
         VStack(spacing: 8) {
-            Button(action: spin) {
+            Button { spin() } label: {
                 Text(spinTitle)
                     .font(Theme.Typography.font(.title3, weight: .black))
                     .foregroundStyle(Theme.onShu)
@@ -253,11 +248,99 @@ struct HomeScreen: View {
         .frame(maxWidth: .infinity)
     }
 
+    /// スピンのボタンの文字。回っている間は「回転中…」、結果が出ていれば「もう1回」。
+    private var spinTitle: String {
+        if model.spinning { return L10n.spinning }
+        return model.outcome == nil ? L10n.spin : L10n.spinAgain
+    }
+}
+
+// MARK: - 操作（スピン・指で回す・前回の人の反映・動画）
+
+extension HomeScreen {
+    private func spin(fullSpins: Int? = nil, direction: SpinDirection = .clockwise, releaseVelocity: Double? = nil) {
+        // 名前の入力中ならキーボードを閉じてから回す（盤面の回転は `WheelView` の `.animation` が補間するので、閉じる動きに巻き込まれない）
+        UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+        guard let next = model.beginSpin(
+            reducedMotion: reduceMotion, fullSpins: fullSpins, direction: direction, releaseVelocity: releaseVelocity
+        ) else { return }
+        if soundEnabled { sound.play(at: model.clickTimes) }
+        if reduceMotion {
+            // 回さずに結果を出す。完了は保険のタイマー（`Config.reducedMotionSpinDuration`）に任せる
+            model.rotation = next
+        } else {
+            withAnimation(Theme.spinAnimation(model.motion)) {
+                model.rotation = next
+            } completion: {
+                model.finishSpin()
+            }
+        }
+    }
+
+    /// 補間しないトランザクション（指の動きと、惰性を止めるとき。盤面の `.animation` を効かせない）。
+    private var immediate: Transaction {
+        var transaction = Transaction()
+        transaction.disablesAnimations = true
+        return transaction
+    }
+
+    /// 盤面に触れ始めた。惰性で回っていたら、その場で止めて回転音も止める。
+    private func grabWheel() {
+        withTransaction(immediate) {
+            if model.stopCoast() != nil { sound.stop() }
+        }
+    }
+
+    /// 指が回った分だけ盤面を追従させる。境目を越えたら回転音と触覚（間引く）。
+    private func dragWheel(_ delta: Double) {
+        let before = model.rotation + dragRotation
+        withTransaction(immediate) { dragRotation += delta }
+        let crossed = WheelDrag.boundaryCrossings(from: before, to: before + delta, layout: model.layout) > 0
+        if crossed, model.crossDragBoundary(at: ProcessInfo.processInfo.systemUptime), soundEnabled {
+            sound.playClick()
+        }
+    }
+
+    /// 指を離した。勢いがあればその向き・強さでスピンし、足りなければ少しだけ惰性で回す（抽選しない）。
+    private func releaseWheel(_ angularVelocity: Double) {
+        withTransaction(immediate) {
+            model.rotate(by: dragRotation)
+            dragRotation = 0
+        }
+        if let flick = FlickSpin.spin(angularVelocity: angularVelocity) {
+            spin(fullSpins: flick.fullSpins, direction: flick.direction, releaseVelocity: angularVelocity)
+        } else if let target = model.beginCoast(angularVelocity: angularVelocity, reducedMotion: reduceMotion) {
+            if soundEnabled { sound.play(at: model.clickTimes) }
+            withAnimation(Theme.spinAnimation(model.motion)) {
+                model.rotation = target
+            } completion: {
+                model.finishCoast()
+            }
+        }
+    }
+
+    /// 前回の人を当たりにくくする分を、止まったスライスを少し見せてから、スライスを縮める動きで反映する。
+    /// 盤面の回転も同じ長さ・曲線で動くので、針は当たった人のスライスの中に残る。「視差効果を減らす」では待たずに反映する。
+    private func settleLastPicked() {
+        guard model.hasPendingLastPicked else { return }
+        guard !reduceMotion else {
+            model.applyPendingLastPicked()
+            return
+        }
+        Task {
+            try? await Task.sleep(for: .seconds(Config.lastPickedSettleDelay))
+            let easing = Config.settleEasing
+            withAnimation(.timingCurve(easing.x1, easing.y1, easing.x2, easing.y2, duration: Config.lastPickedSettleDuration)) {
+                model.applyPendingLastPicked()
+            }
+        }
+    }
+
     /// 共有動画を作って、できたら共有シートを開く（SPEC §9.2）。作っている間は進み具合をボタンに出す。
     private func shareVideo() {
         guard videoProgress == nil, !model.spinning, let outcome = model.outcome else { return }
         let roster = model.roster
-        let rotation = model.rotation
+        let rotation = model.resultRotation
         let distance = model.lastSpinDistance
         let text = L10n.shareText(task: roster.task, label: outcome.label, rule: roster.ruleKind)
         videoProgress = 0
@@ -272,29 +355,6 @@ struct HomeScreen: View {
                 ActivityPresenter.present(items: [url, text])
             } catch {
                 videoFailed = true
-            }
-        }
-    }
-
-    /// スピンのボタンの文字。回っている間は「回転中…」、結果が出ていれば「もう1回」。
-    private var spinTitle: String {
-        if model.spinning { return L10n.spinning }
-        return model.outcome == nil ? L10n.spin : L10n.spinAgain
-    }
-
-    private func spin() {
-        // 名前の入力中ならキーボードを閉じてから回す（盤面の回転は `WheelView` の `.animation` が補間するので、閉じる動きに巻き込まれない）
-        UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
-        guard let next = model.beginSpin(reducedMotion: reduceMotion) else { return }
-        if soundEnabled { sound.play(at: model.clickTimes) }
-        if reduceMotion {
-            // 回さずに結果を出す。完了は保険のタイマー（`Config.reducedMotionSpinDuration`）に任せる
-            model.rotation = next
-        } else {
-            withAnimation(Theme.spinAnimation(model.motion)) {
-                model.rotation = next
-            } completion: {
-                model.finishSpin()
             }
         }
     }
