@@ -97,6 +97,27 @@ enum L10n {
     static func breakdownLastPickedNote(_ label: String) -> String { fmt("breakdownLastPickedNote", label) }
     static var remainingOne: String { tr("remainingOne") }
 
+    // MARK: 設定
+
+    static var settings: String { tr("settings") }
+    static var soundSection: String { tr("soundSection") }
+    static var soundEffects: String { tr("soundEffects") }
+    static var haptics: String { tr("haptics") }
+    static var soundFooter: String { tr("soundFooter") }
+    static var appearance: String { tr("appearance") }
+    static var about: String { tr("about") }
+    static var version: String { tr("version") }
+    static var licenses: String { tr("licenses") }
+    static var copyright: String { tr("copyright") }
+
+    static func appearanceName(_ mode: AppearanceMode) -> String {
+        switch mode {
+        case .system: tr("appearanceSystem")
+        case .light: tr("appearanceLight")
+        case .dark: tr("appearanceDark")
+        }
+    }
+
     // MARK: テンプレート
 
     static func templateTitle(_ template: RosterTemplate) -> String {
@@ -119,7 +140,9 @@ enum L10n {
         "taskPlaceholder", "resultTaskHeading", "breakdownTitle", "breakdownPerPerson", "breakdownTotal", "breakdownFooter",
         "breakdownHint", "spinAgain", "excludeAndNext", "restoreAll", "restore", "excludedBadge", "lastPickedBadge",
         "lightenLastPicked", "lightenLastPickedFooter", "nextTaskTitle", "nextTaskMessage", "excludeAndSpin", "decisionsTitle",
-        "decisionNoTask", "breakdownLastPickedNote", "remainingOne"
+        "decisionNoTask", "breakdownLastPickedNote", "remainingOne", "settings", "soundSection", "soundEffects", "haptics",
+        "soundFooter", "appearance", "appearanceSystem", "appearanceLight", "appearanceDark", "about", "version", "licenses",
+        "copyright"
     ] + taskSuggestionKeys + RosterTemplate.allCases.flatMap(\.tierKeys)
         + RosterTemplate.allCases.map { "template" + $0.rawValue.prefix(1).uppercased() + $0.rawValue.dropFirst() }
 
