@@ -118,6 +118,27 @@ enum L10n {
         }
     }
 
+    // MARK: グループ
+
+    static var groups: String { tr("groups") }
+    static var saveCurrentGroup: String { tr("saveCurrentGroup") }
+    static var groupNameTitle: String { tr("groupNameTitle") }
+    static var groupNamePlaceholder: String { tr("groupNamePlaceholder") }
+    static var save: String { tr("save") }
+    static func loadGroupTitle(_ name: String) -> String { fmt("loadGroupTitle", name) }
+    static var loadGroupMessage: String { tr("loadGroupMessage") }
+    static var load: String { tr("load") }
+    static var overwriteGroup: String { tr("overwriteGroup") }
+    static var renameGroup: String { tr("renameGroup") }
+    static var groupsLimitFree: String { fmt("groupsLimitFree", Config.freeGroupLimit) }
+    static var groupsEmpty: String { tr("groupsEmpty") }
+
+    /// グループの行の説明（例:「先輩・同期・後輩・5人」）。
+    static func groupSummary(_ roster: Roster) -> String {
+        let separator = Locale.current.language.languageCode == .japanese ? "・" : ", "
+        return fmt("groupSummary", roster.tiers.map(\.name).joined(separator: separator), memberCount(roster.members.count))
+    }
+
     // MARK: テンプレート
 
     static func templateTitle(_ template: RosterTemplate) -> String {
@@ -142,7 +163,8 @@ enum L10n {
         "lightenLastPicked", "lightenLastPickedFooter", "nextTaskTitle", "nextTaskMessage", "excludeAndSpin", "decisionsTitle",
         "decisionNoTask", "breakdownLastPickedNote", "remainingOne", "settings", "soundSection", "soundEffects", "haptics",
         "soundFooter", "appearance", "appearanceSystem", "appearanceLight", "appearanceDark", "about", "version", "licenses",
-        "copyright"
+        "copyright", "groups", "saveCurrentGroup", "groupNameTitle", "groupNamePlaceholder", "save", "loadGroupTitle",
+        "loadGroupMessage", "load", "overwriteGroup", "renameGroup", "groupsLimitFree", "groupsEmpty", "groupSummary"
     ] + taskSuggestionKeys + RosterTemplate.allCases.flatMap(\.tierKeys)
         + RosterTemplate.allCases.map { "template" + $0.rawValue.prefix(1).uppercased() + $0.rawValue.dropFirst() }
 
