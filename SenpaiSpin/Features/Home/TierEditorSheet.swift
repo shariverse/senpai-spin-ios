@@ -45,6 +45,7 @@ struct TierEditorSheet: View {
             .environment(\.editMode, .constant(.active))
             .scrollContentBackground(.hidden)
             .background(Theme.paper)
+            .bannerAdInset()
             .navigationTitle(L10n.editTiers)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
