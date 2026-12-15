@@ -98,4 +98,19 @@ struct RosterTests {
         let data = try JSONEncoder().encode(roster)
         #expect(try JSONDecoder().decode(Roster.self, from: data) == roster)
     }
+
+    @Test("最初の起動は先輩1・同期2・後輩2で名前は空") func starterRoster() {
+        let roster = Roster.starter(tierNames: ["先輩", "同期", "後輩"])
+        #expect(roster.tiers.map(\.name) == ["先輩", "同期", "後輩"])
+        #expect(roster.entries.map(\.label) == ["先輩 1", "同期 1", "同期 2", "後輩 1", "後輩 2"])
+        #expect(roster.entries.map(\.weight) == [3, 2, 2, 1, 1])
+        #expect(roster.rule == WeightRule())
+        #expect(roster.task.isEmpty)
+        #expect(roster.canSpin)
+    }
+
+    @Test("同じ立場の中の番号は立場ごとに0から数える") func indicesInTier() {
+        let roster = sampleRoster().roster
+        #expect(roster.entries.indicesInTier == [0, 0, 1, 0, 1, 2])
+    }
 }
