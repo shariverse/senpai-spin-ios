@@ -99,6 +99,7 @@ struct WheelFaceView: View {
     let side: CGFloat
     var highlight: Int?
     var animated = true
+    @Environment(\.wheelTheme) private var wheelTheme
 
     var body: some View {
         let scale = side / CGFloat(WheelLabel.referenceDiameter)
@@ -112,7 +113,7 @@ struct WheelFaceView: View {
 
             if entries.count == 1 {
                 Circle()
-                    .fill(Theme.tierColor(rank: entries[0].tierRank))
+                    .fill(Theme.tierColor(rank: entries[0].tierRank, theme: wheelTheme))
                     .frame(width: radius * 2, height: radius * 2)
                 Text(entries[0].label)
                     .font(Theme.Typography.fixed(size: WheelLabel.soloFontSize(diameter: side), weight: .bold))
@@ -158,7 +159,7 @@ struct WheelFaceView: View {
         let placement = WheelLabel.placement(sweep: end - start, radius: Double(radius), diameter: Double(side))
 
         return ZStack {
-            shape.fill(Theme.sliceColor(rank: entry.tierRank, indexInTier: indexInTier))
+            shape.fill(Theme.sliceColor(rank: entry.tierRank, indexInTier: indexInTier, theme: wheelTheme))
             shape.stroke(Theme.wheelSeparator, style: StrokeStyle(lineWidth: 1.5 * scale, lineJoin: .round))
             if let placement {
                 Text(entry.label)

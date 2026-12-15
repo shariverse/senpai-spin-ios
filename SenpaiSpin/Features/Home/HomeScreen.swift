@@ -7,6 +7,7 @@ struct HomeScreen: View {
     @Bindable var model: HomeModel
     @Bindable var groups: GroupsModel
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.wheelTheme) private var wheelTheme
     @State private var showingTierEditor = false
     @State private var pendingTemplate: RosterTemplate?
     @State private var showingBreakdown = false
@@ -186,12 +187,16 @@ struct HomeScreen: View {
         }
         // 共有画像は結果が出て止まってから焼く（重い描画をスピンの回転・音・触覚に重ねない）。
         // 前回の人を縮めて盤面が変わったら焼き直す
-        .task(id: ShareImageKey(outcome: model.spinning ? nil : model.outcome, roster: model.roster, rotation: model.resultRotation)) {
+        .task(id: ShareImageKey(
+            outcome: model.spinning ? nil : model.outcome, roster: model.roster, rotation: model.resultRotation, theme: wheelTheme
+        )) {
             shareImage = nil
             guard !model.spinning, let outcome = model.outcome else { return }
             try? await Task.sleep(for: .milliseconds(200))
             guard !Task.isCancelled else { return }
-            shareImage = ShareImageRenderer.render(roster: model.roster, outcome: outcome, rotation: model.resultRotation)
+            shareImage = ShareImageRenderer.render(
+                roster: model.roster, outcome: outcome, rotation: model.resultRotation, theme: wheelTheme
+            )
         }
         .alert(L10n.shareVideoFailed, isPresented: $videoFailed) {
             Button(L10n.done, role: .cancel) {}
@@ -348,7 +353,7 @@ extension HomeScreen {
             defer { videoProgress = nil }
             do {
                 let url = try await ShareVideoRenderer.render(
-                    roster: roster, outcome: outcome, endRotation: rotation, spinDistance: distance
+                    roster: roster, outcome: outcome, endRotation: rotation, spinDistance: distance, theme: wheelTheme
                 ) { value in
                     if videoProgress != nil { videoProgress = value }
                 }
@@ -365,6 +370,7 @@ private struct TierSection: View {
     @Bindable var model: HomeModel
     let tier: Tier
     let rank: Int
+    @Environment(\.wheelTheme) private var wheelTheme
 
     var body: some View {
         let members = model.roster.members(in: tier.id)
@@ -376,7 +382,7 @@ private struct TierSection: View {
                 MemberRow(
                     name: member.name,
                     placeholder: model.roster.displayName(of: Member(id: member.id, name: "", tierID: member.tierID)),
-                    color: Theme.tierColor(rank: rank),
+                    color: Theme.tierColor(rank: rank, theme: wheelTheme),
                     chance: entry.flatMap { total > 0 ? $0.weight / total : nil },
                     isExcluded: model.roster.excluded.contains(member.id),
                     isLastPicked: model.roster.lastPicked == member.id,
@@ -402,7 +408,7 @@ private struct TierSection: View {
         } header: {
             HStack(spacing: 8) {
                 Circle()
-                    .fill(Theme.tierColor(rank: rank))
+                    .fill(Theme.tierColor(rank: rank, theme: wheelTheme))
                     .frame(width: 12, height: 12)
                 Text(tier.name)
                     .font(Theme.Typography.listSectionHeader)
@@ -440,6 +446,7 @@ private struct ResultLine: View {
     let outcome: SpinOutcome?
     let spinCount: Int
     let reduceMotion: Bool
+    @Environment(\.wheelTheme) private var wheelTheme
 
     var body: some View {
         ZStack {
@@ -455,7 +462,7 @@ private struct ResultLine: View {
                         .minimumScaleFactor(0.6)
                         .padding(.horizontal, 24)
                         .padding(.vertical, 8)
-                        .background(Capsule().fill(Theme.tierColor(rank: outcome.tierRank)))
+                        .background(Capsule().fill(Theme.tierColor(rank: outcome.tierRank, theme: wheelTheme)))
                 }
                 .id(spinCount)
                 .transition(reduceMotion ? .opacity : .scale(scale: 0.6).combined(with: .opacity))
@@ -478,4 +485,5 @@ private struct ShareImageKey: Equatable {
     let outcome: SpinOutcome?
     let roster: Roster
     let rotation: Double
+    let theme: WheelTheme
 }

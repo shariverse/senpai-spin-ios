@@ -15,10 +15,11 @@ enum ShareVideoRenderer {
         outcome: SpinOutcome,
         endRotation: Double,
         spinDistance: Double,
+        theme: WheelTheme = .standard,
         progress: @escaping @MainActor (Double) -> Void
     ) async throws -> URL {
         let timeline = ShareVideoTimeline(endRotation: endRotation, distance: spinDistance)
-        let layers = try ShareVideoLayers.make(roster: roster, outcome: outcome)
+        let layers = try ShareVideoLayers.make(roster: roster, outcome: outcome, theme: theme)
         let audio = ShareVideoSound.make(timeline: timeline, layout: SliceLayout(entries: roster.entries))
         removeOldVideos()
         let url = FileManager.default.temporaryDirectory.appendingPathComponent("\(filePrefix)\(UUID().uuidString).mp4")
@@ -63,24 +64,27 @@ nonisolated struct ShareVideoLayers: Sendable {
     let result: UIImage
 
     @MainActor
-    static func make(roster: Roster, outcome: SpinOutcome) throws -> ShareVideoLayers {
+    static func make(roster: Roster, outcome: SpinOutcome, theme: WheelTheme = .standard) throws -> ShareVideoLayers {
         let entries = roster.entries
         let layout = SliceLayout(entries: entries)
-        guard let background = image(ShareVideoBackgroundView(roster: roster), opaque: true),
-              let wheel = image(WheelFaceView(entries: entries, layout: layout, side: wheelSide, animated: false), opaque: false),
+        guard let background = image(ShareVideoBackgroundView(roster: roster), opaque: true, theme: theme),
+              let wheel = image(
+                  WheelFaceView(entries: entries, layout: layout, side: wheelSide, animated: false), opaque: false, theme: theme
+              ),
               let highlighted = image(
                   WheelFaceView(entries: entries, layout: layout, side: wheelSide, highlight: outcome.index, animated: false),
-                  opaque: false
+                  opaque: false,
+                  theme: theme
               ),
-              let pointer = image(WheelPointerView(width: 64, height: 76).padding(8), opaque: false),
-              let result = image(ShareVideoResultView(outcome: outcome), opaque: false)
+              let pointer = image(WheelPointerView(width: 64, height: 76).padding(8), opaque: false, theme: theme),
+              let result = image(ShareVideoResultView(outcome: outcome), opaque: false, theme: theme)
         else { throw ShareVideoError.renderingFailed }
         return ShareVideoLayers(background: background, wheel: wheel, wheelHighlighted: highlighted, pointer: pointer, result: result)
     }
 
     @MainActor
-    private static func image(_ content: some View, opaque: Bool) -> UIImage? {
-        let renderer = ImageRenderer(content: content.environment(\.colorScheme, .light))
+    private static func image(_ content: some View, opaque: Bool, theme: WheelTheme) -> UIImage? {
+        let renderer = ImageRenderer(content: content.environment(\.colorScheme, .light).environment(\.wheelTheme, theme))
         renderer.scale = 1
         renderer.isOpaque = opaque
         return renderer.uiImage
@@ -136,6 +140,7 @@ private struct ShareVideoBackgroundView: View {
 /// 動画の結果の帯（「田中 に決定！」を立場の色の帯で）。
 private struct ShareVideoResultView: View {
     let outcome: SpinOutcome
+    @Environment(\.wheelTheme) private var wheelTheme
 
     var body: some View {
         Text(L10n.shareDecidedLine(outcome.label))
@@ -145,7 +150,7 @@ private struct ShareVideoResultView: View {
             .minimumScaleFactor(0.4)
             .padding(.horizontal, 64)
             .padding(.vertical, 20)
-            .background(Capsule().fill(Theme.tierColor(rank: outcome.tierRank)))
+            .background(Capsule().fill(Theme.tierColor(rank: outcome.tierRank, theme: wheelTheme)))
             .shadow(color: Theme.pointerShadow, radius: 12, y: 6)
             .padding(24)
             .frame(maxWidth: 1000)

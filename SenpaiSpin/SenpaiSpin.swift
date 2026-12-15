@@ -20,6 +20,8 @@ struct SenpaiSpin: App {
     @State private var groupsModel = ScreenshotDemo.isEnabled ? GroupsModel() : GroupsModel(store: GroupStore())
     /// 買い切りの Pro の購入状態。撮影モードでは App Store に問い合わせない
     @State private var proStore = ProStore(listensForUpdates: !ScreenshotDemo.isEnabled)
+    /// 盤面のテーマ（設定の値。標準以外は Pro のときだけ効く）
+    @AppStorage(Config.wheelThemeKey) private var wheelTheme = WheelTheme.default.rawValue
 
     init() {
         // 分割の選択肢（向き・差のつけ方）の文字も同梱の書体にする（SwiftUI の `.font` は効かない）
@@ -34,6 +36,7 @@ struct SenpaiSpin: App {
                 .appTypography()
                 .appAppearance(appearanceMode)
                 .environment(proStore)
+                .environment(\.wheelTheme, proStore.isPro ? WheelTheme(storedValue: wheelTheme) : .standard)
                 .task {
                     guard !ScreenshotDemo.isEnabled else { return }
                     await proStore.load()
