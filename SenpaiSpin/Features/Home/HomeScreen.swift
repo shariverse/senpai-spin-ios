@@ -24,6 +24,10 @@ struct HomeScreen: View {
     @State private var sound = SpinSoundPlayer()
     @AppStorage(Config.soundEnabledKey) private var soundEnabled = true
     @AppStorage(Config.hapticsEnabledKey) private var hapticsEnabled = true
+    @AppStorage(Config.effectsEnabledKey) private var effectsEnabled = true
+    /// 紙吹雪を始めた時刻と種。結果が出たら入れ、`Confetti.duration` 秒で消す。
+    @State private var confettiStart: Date?
+    @State private var confettiSeed: UInt64 = 0
 
     var body: some View {
         // バーには題名を出さない（先頭の見出しに出す）。スクロールした内容がステータスバーの下に透けないよう、バーの縁の効果を使う
@@ -74,13 +78,20 @@ struct HomeScreen: View {
                     )
                 )
                 .frame(maxWidth: Theme.Layout.wheelMaxDiameter)
+                .overlay {
+                    if let confettiStart {
+                        ConfettiView(start: confettiStart, seed: confettiSeed)
+                            .id(confettiStart)
+                    }
+                }
                 .frame(maxWidth: .infinity)
                 .accessibilityIdentifier("wheel")
                 ResultLine(
                     heading: resultHeading,
                     outcome: model.spinning ? nil : model.outcome,
                     spinCount: model.spinCount,
-                    reduceMotion: reduceMotion
+                    reduceMotion: reduceMotion,
+                    showsStamp: effectsEnabled
                 )
                 spinButton
                 if showsAfterResult {
@@ -169,6 +180,10 @@ struct HomeScreen: View {
             AccessibilityNotification.Announcement(L10n.resultAnnouncement(outcome.label)).post()
             // 決まり音は「視差効果を減らす」でも鳴らす（回転音と触覚の刻みは鳴らさない）
             if soundEnabled { sound.playChime() }
+            if effectsEnabled && !reduceMotion {
+                confettiSeed = UInt64.random(in: 0...UInt64.max)
+                confettiStart = .now
+            }
             settleLastPicked()
         }
         // 触覚: 回し始めの手応え、境目ごとの刻み、止まったときの成功の手応え。設定で OFF にできる
@@ -200,6 +215,11 @@ struct HomeScreen: View {
         }
         .alert(L10n.shareVideoFailed, isPresented: $videoFailed) {
             Button(L10n.done, role: .cancel) {}
+        }
+        .task(id: confettiStart) {
+            guard confettiStart != nil else { return }
+            try? await Task.sleep(for: .seconds(Confetti.duration))
+            confettiStart = nil
         }
         .onAppear { if soundEnabled { sound.prepare() } }
         .onDisappear { sound.stop() }
@@ -365,125 +385,7 @@ extension HomeScreen {
     }
 }
 
-/// 立場 1 つの欄。見出し（色・名前・人数）、参加者の行（名前の入力・当たる確率・スワイプで削除）、追加のボタン。
-private struct TierSection: View {
-    @Bindable var model: HomeModel
-    let tier: Tier
-    let rank: Int
-    @Environment(\.wheelTheme) private var wheelTheme
-
-    var body: some View {
-        let members = model.roster.members(in: tier.id)
-        let entries = model.entries
-        let total = entries.reduce(0) { $0 + $1.weight }
-        Section {
-            ForEach(members) { member in
-                let entry = entries.first { $0.memberID == member.id }
-                MemberRow(
-                    name: member.name,
-                    placeholder: model.roster.displayName(of: Member(id: member.id, name: "", tierID: member.tierID)),
-                    color: Theme.tierColor(rank: rank, theme: wheelTheme),
-                    chance: entry.flatMap { total > 0 ? $0.weight / total : nil },
-                    isExcluded: model.roster.excluded.contains(member.id),
-                    isLastPicked: model.roster.lastPicked == member.id,
-                    onRestore: { model.restore(member.id) },
-                    onRename: { name in model.renameMember(member.id, to: name) }
-                )
-                .id(member.id)
-            }
-            .onDelete { offsets in
-                for index in offsets {
-                    model.removeMember(members[index].id)
-                }
-            }
-
-            if model.roster.canAddMember {
-                Button(L10n.addMember(tier.name), systemImage: "plus.circle.fill") {
-                    model.addMember(to: tier.id)
-                }
-                .font(Theme.Typography.font(.body))
-                .foregroundStyle(Theme.shuText)
-                .accessibilityIdentifier("add_member_\(rank)")
-            }
-        } header: {
-            HStack(spacing: 8) {
-                Circle()
-                    .fill(Theme.tierColor(rank: rank, theme: wheelTheme))
-                    .frame(width: 12, height: 12)
-                Text(tier.name)
-                    .font(Theme.Typography.listSectionHeader)
-                    .foregroundStyle(Theme.ink)
-                Spacer()
-                Text(L10n.memberCount(members.count))
-                    .font(Theme.Typography.font(.footnote))
-                    .foregroundStyle(Theme.subInk)
-            }
-            .textCase(nil)
-        } footer: {
-            if !model.roster.canAddMember && rank == model.roster.tiers.count - 1 {
-                Text(L10n.membersLimit)
-                    .font(Theme.Typography.listSectionFooter)
-                    .foregroundStyle(Theme.subInk)
-            }
-        }
-        .listRowBackground(Theme.card)
-        .disabled(!model.canEdit)
-    }
-}
-
-/// 押している間だけ少し縮めるボタンの見た目。
-private struct PressScaleButtonStyle: ButtonStyle {
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .scaleEffect(configuration.isPressed ? 0.96 : 1)
-            .animation(.spring(duration: 0.2, bounce: 0.4), value: configuration.isPressed)
-    }
-}
-
-/// 結果の 1 行（見出しと、止まった人の名前を立場の色の帯で）。結果が無いときも同じ高さを取り、盤面とボタンが動かないようにする。
-private struct ResultLine: View {
-    let heading: String
-    let outcome: SpinOutcome?
-    let spinCount: Int
-    let reduceMotion: Bool
-    @Environment(\.wheelTheme) private var wheelTheme
-
-    var body: some View {
-        ZStack {
-            if let outcome {
-                VStack(spacing: 6) {
-                    Text(heading)
-                        .font(Theme.Typography.font(.headline))
-                        .foregroundStyle(Theme.shuText)
-                    Text(outcome.label)
-                        .font(Theme.Typography.font(.title2, weight: .black))
-                        .foregroundStyle(Theme.onTier)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.6)
-                        .padding(.horizontal, 24)
-                        .padding(.vertical, 8)
-                        .background(Capsule().fill(Theme.tierColor(rank: outcome.tierRank, theme: wheelTheme)))
-                }
-                .id(spinCount)
-                .transition(reduceMotion ? .opacity : .scale(scale: 0.6).combined(with: .opacity))
-                .accessibilityElement(children: .combine)
-                .accessibilityIdentifier("result")
-            }
-        }
-        .frame(maxWidth: .infinity, minHeight: 84)
-        .animation(reduceMotion ? nil : Theme.revealAnimation, value: outcome)
-    }
-}
-
 #Preview {
     HomeScreen(model: HomeModel(roster: Roster(template: .senpaiKohai, tierNames: ["先輩", "同期", "後輩"])), groups: GroupsModel())
         .environment(ProStore(listensForUpdates: false))
-}
-
-/// 共有画像を焼き直す鍵（結果・参加者・回転角）。
-private struct ShareImageKey: Equatable {
-    let outcome: SpinOutcome?
-    let roster: Roster
-    let rotation: Double
-    let theme: WheelTheme
 }

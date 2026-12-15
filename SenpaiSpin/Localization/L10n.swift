@@ -178,6 +178,12 @@ enum L10n {
     static var proUnavailable: String { tr("proUnavailable") }
     static var proSeeMore: String { tr("proSeeMore") }
 
+    // MARK: 結果の演出
+
+    static var stamp: String { tr("stamp") }
+    static var spinEffects: String { tr("spinEffects") }
+    static var spinEffectsFooter: String { tr("spinEffectsFooter") }
+
     // MARK: 盤面のテーマ
 
     static var wheelThemeSection: String { tr("wheelThemeSection") }
@@ -222,7 +228,8 @@ enum L10n {
         "shareVideoFailed", "videoHeading", "videoHeadingTask", "proTitle", "proSubtitle", "proBenefitNoAds",
         "proBenefitNoAdsDetail", "proBenefitGroups", "proBenefitGroupsDetail", "proBenefitThemes", "proBenefitThemesDetail",
         "proFreeNote", "proBuy", "proRestore", "proOwned", "proFailed", "proPending", "proUnavailable", "proSeeMore",
-        "wheelThemeSection", "themeStandard", "themeVivid", "themeSakura", "themeWashi", "themeProNote"
+        "wheelThemeSection", "themeStandard", "themeVivid", "themeSakura", "themeWashi", "themeProNote", "stamp", "spinEffects",
+        "spinEffectsFooter"
     ] + taskSuggestionKeys + RosterTemplate.allCases.flatMap(\.tierKeys)
         + RosterTemplate.allCases.map { "template" + $0.rawValue.prefix(1).uppercased() + $0.rawValue.dropFirst() }
 
