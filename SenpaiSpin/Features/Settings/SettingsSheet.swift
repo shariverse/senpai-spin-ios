@@ -7,6 +7,7 @@ struct SettingsSheet: View {
     @Environment(\.dismiss) private var dismiss
     @AppStorage(Config.soundEnabledKey) private var soundEnabled = true
     @AppStorage(Config.hapticsEnabledKey) private var hapticsEnabled = true
+    @AppStorage(Config.effectsEnabledKey) private var effectsEnabled = true
     @AppStorage(Config.appearanceModeKey) private var appearanceMode = AppearanceMode.default
     @AppStorage(Config.wheelThemeKey) private var wheelTheme = WheelTheme.default.rawValue
     @Environment(ProStore.self) private var pro
@@ -37,10 +38,12 @@ struct SettingsSheet: View {
                         .accessibilityIdentifier("sound_toggle")
                     Toggle(L10n.haptics, isOn: $hapticsEnabled)
                         .accessibilityIdentifier("haptics_toggle")
+                    Toggle(L10n.spinEffects, isOn: $effectsEnabled)
+                        .accessibilityIdentifier("effects_toggle")
                 } header: {
                     sectionHeader(L10n.soundSection)
                 } footer: {
-                    sectionFooter(L10n.soundFooter)
+                    sectionFooter([L10n.soundFooter, L10n.spinEffectsFooter].joined(separator: "\n"))
                 }
 
                 Section {
