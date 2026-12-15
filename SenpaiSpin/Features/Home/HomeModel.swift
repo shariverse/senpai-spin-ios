@@ -21,6 +21,10 @@ final class HomeModel {
     private(set) var motion = SpinMotion.idle
     /// 決まったこと（決まった順）。「みんなを戻す」で消す。保存しない。
     private(set) var decisions: [Decision] = []
+    /// スピン中に回転音を鳴らす時刻（開始からの秒）。View が再生に渡す。「視差効果を減らす」では空。
+    private(set) var clickTimes: [TimeInterval] = []
+    /// スピン中に針が境目を越えた回数（間引いたあと）。境目ごとの触覚のトリガで、戻さない。
+    private(set) var boundaryTick = 0
 
     /// スピンの乱数の取得元（止まる位置 → 周回数の順に引く）。テストで決まった列に差し替える。
     @ObservationIgnored var randomSource = AnyRandomNumberGenerator(SystemRandomNumberGenerator())
@@ -30,6 +34,7 @@ final class HomeModel {
     /// 結果が出てすぐに広さを変えると、止まった位置と結果が食い違って見えるので、少し待ってから `applyPendingLastPicked()` で反映する。
     private var pendingLastPicked: Member.ID?
     private var fallbackTask: Task<Void, Never>?
+    private var tickTask: Task<Void, Never>?
     /// 参加者の保存先。nil なら保存しない（プレビュー・テスト・撮影モード）。
     private let store: RosterStore?
 
@@ -74,6 +79,13 @@ final class HomeModel {
         spinning = true
         spinCount += 1
         motion = SpinMotion(from: rotation, to: draw.rotation, duration: Config.spinDuration, easing: Config.spinEasing)
+
+        // 補間中の角度は observable でないので、境目を越える時刻を先に求めておく（境目は重みで不等間隔）。
+        // 「視差効果を減らす」では盤面が回らないので鳴らさず、刻まない
+        clickTimes = reducedMotion ? [] : motion.boundaryCrossings(layout: layout, minInterval: Config.clickMinInterval)
+        tickTask?.cancel()
+        let crossings = reducedMotion ? [] : motion.boundaryCrossings(layout: layout, minInterval: Config.hapticMinInterval)
+        tickTask = TickScheduler.run(at: crossings) { [weak self] in self?.boundaryTick += 1 }
 
         // 完了コールバックが来ない環境（バックグラウンドなど）向けの保険
         fallbackTask?.cancel()
@@ -167,6 +179,8 @@ final class HomeModel {
     func finishSpin() {
         fallbackTask?.cancel()
         fallbackTask = nil
+        tickTask?.cancel()
+        tickTask = nil
         spinning = false
         guard let pendingOutcome else { return }
         outcome = pendingOutcome

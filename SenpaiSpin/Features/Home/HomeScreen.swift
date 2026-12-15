@@ -10,6 +10,9 @@ struct HomeScreen: View {
     @State private var pendingTemplate: RosterTemplate?
     @State private var showingBreakdown = false
     @State private var showingNextTask = false
+    @State private var sound = SpinSoundPlayer()
+    @AppStorage(Config.soundEnabledKey) private var soundEnabled = true
+    @AppStorage(Config.hapticsEnabledKey) private var hapticsEnabled = true
 
     var body: some View {
         // バーには題名を出さない（先頭の見出しに出す）。スクロールした内容がステータスバーの下に透けないよう、バーの縁の効果を使う。
@@ -127,8 +130,22 @@ struct HomeScreen: View {
         .onChange(of: model.outcome) { _, outcome in
             guard let outcome else { return }
             AccessibilityNotification.Announcement(L10n.resultAnnouncement(outcome.label)).post()
+            // 決まり音は「視差効果を減らす」でも鳴らす（回転音と触覚の刻みは鳴らさない）
+            if soundEnabled { sound.playChime() }
             settleLastPicked()
         }
+        // 触覚: 回し始めの手応え、境目ごとの刻み、止まったときの成功の手応え。設定で OFF にできる
+        .sensoryFeedback(trigger: model.spinning) { _, spinning in
+            hapticsEnabled && spinning ? .impact(weight: Config.hapticSpinStartWeight) : nil
+        }
+        .sensoryFeedback(trigger: model.boundaryTick) { _, _ in
+            hapticsEnabled ? .selection : nil
+        }
+        .sensoryFeedback(trigger: model.outcome) { _, outcome in
+            hapticsEnabled && outcome != nil ? .success : nil
+        }
+        .onAppear { if soundEnabled { sound.prepare() } }
+        .onDisappear { sound.stop() }
     }
 
     /// 結果のあとの操作を出すか（結果が出ている・外した人か決まったことがある。回っている間は出さない）。
@@ -206,6 +223,7 @@ struct HomeScreen: View {
         // 名前の入力中ならキーボードを閉じてから回す（盤面の回転は `WheelView` の `.animation` が補間するので、閉じる動きに巻き込まれない）
         UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
         guard let next = model.beginSpin(reducedMotion: reduceMotion) else { return }
+        if soundEnabled { sound.play(at: model.clickTimes) }
         if reduceMotion {
             // 回さずに結果を出す。完了は保険のタイマー（`Config.reducedMotionSpinDuration`）に任せる
             model.rotation = next

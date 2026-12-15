@@ -48,6 +48,10 @@
   `withAnimation(Theme.spinAnimation(model.motion)) { model.rotation = next } completion: { model.finishSpin() }` で回す。結果は開始時に決まり、完了で表に出す。
   完了のコールバックが来ないとき向けに、動きの長さ + `Config.spinFallbackMargin` 秒の保険のタイマーを持つ。「視差効果を減らす」では回さずに角度だけ書き、`Config.reducedMotionSpinDuration` 後に結果を出す。
 - 境目を越える時刻（回転音・触覚の刻み）は `SpinMotion.boundaryCrossings(layout:minInterval:)` で、`SliceLayout.crossingRotations` を曲線の逆関数で時刻に直す。
+- 回転音は `HomeModel.beginSpin` が求めた `clickTimes` を、`SpinSoundPlayer` が 1 本の波形（`ClickTrack`）に焼いて一度に流す（1 発ずつタイマーで鳴らすとリズムが揺れる）。
+  決まり音は結果が出たとき（`onChange(of: model.outcome)`）に鳴らし、「視差効果を減らす」でも鳴らす。`AVAudioSession` は `.ambient`（消音スイッチに従う）。
+  触覚は `sensoryFeedback` で、回し始め・境目ごと（`boundaryTick` を `TickScheduler` で刻む）・止まったとき。効果音・触覚の ON / OFF は `@AppStorage(Config.soundEnabledKey / hapticsEnabledKey)`（既定は ON）。
+  音源（`Resources/Sounds` の `click.wav` / `chime.wav`）は前身のアプリの `scripts/make-click-sound.swift` / `make-chime-sound.swift` で作ったもの（スクリプトは移していない）。
 - 立場と参加者の編集は `Roster` の mutating な関数（`Core/RosterEditing.swift`。上限・下限・名前の長さはここで守る）で、`HomeModel` の編集の関数は回っている間は何もせず、変えたら表示中の結果を消して `RosterStore`（`UserDefaults` に JSON）へ保存する。
   テンプレートは `RosterTemplate`（立場の文言の鍵と人数）。選び直してもお題は残す。
 - ホーム画面は `List`（先頭の Section に題名・盤面・結果・スピンのボタン、その下に立場ごとの Section）。行のスワイプで参加者を消す。名前の入力欄は行の中に文字を持ち、20 文字に切ってからモデルに渡す。
