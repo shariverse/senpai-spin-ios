@@ -59,6 +59,7 @@
   向き・差のつけ方を変えると表示中の結果を消し、お題は消さない（盤面が変わらないため）。英語では「当たりやすさ」を Chances と呼び、odds は使わない。
 - 設定画面（`Features/Settings/SettingsSheet.swift`）はホーム画面のバーの歯車から開く。効果音・触覚・外観は `@AppStorage` で、ホーム画面・アプリの根と同じ鍵・既定値で持つ。
   著作権表示（`CopyrightNoticeView`）は設定画面に置く（消さない）。ライセンスの全文は原文の語句のまま、段落の中の改行だけを `LicenseText.reflow` でつないで出す。
+- 名前を付けたグループ（`SavedGroup`）は `GroupsModel` が持ち、`GroupStore`（`UserDefaults` に JSON の配列）へ保存する。上限は `GroupLimit`（無料は `Config.freeGroupLimit`、`GroupsModel.isPro` なら上限なし）。読み込みは `HomeModel.load(_:)`。
 - iPhone は縦向きだけ（盤面とスピンのボタンを 1 画面に収めるため）。iPad は全向き。
 - UI テストは保存しない撮影モード（`-screenshot-demo -screenshot-scene home`）で起動する。`List` は画面外の行を作らないので、スワイプしてから探す。
 - 文言は `L10n`（`Localization/L10n.swift`）から鍵で引き、鍵を足したら `Localizable.xcstrings` に英語と日本語の値を足して `L10n.keys` にも足す（`L10nTests`）。
