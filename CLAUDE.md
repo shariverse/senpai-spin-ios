@@ -80,6 +80,7 @@ xcodebuild -project SenpaiSpin.xcodeproj -scheme SenpaiSpin -destination 'platfo
 
 ```bash
 swift scripts/make-icon.swift --candidates <出力先>  # アプリアイコンの案（32 案と一覧）を書き出す。アプリには入れない
+swift scripts/make-icon-senpai.swift <出力先>  # アイコンの案の第 2 弾（33〜44。ネクタイなどの先輩らしい装い＋格好いい配色、文字なし）と一覧
 ```
 
 ## 人のセッション向けの手順
