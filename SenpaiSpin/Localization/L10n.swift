@@ -106,6 +106,7 @@ enum L10n {
     static var soundFooter: String { tr("soundFooter") }
     static var appearance: String { tr("appearance") }
     static var about: String { tr("about") }
+    static var adPrivacySettings: String { tr("adPrivacySettings") }
     static var version: String { tr("version") }
     static var licenses: String { tr("licenses") }
     static var copyright: String { tr("copyright") }
@@ -229,7 +230,7 @@ enum L10n {
         "proBenefitNoAdsDetail", "proBenefitGroups", "proBenefitGroupsDetail", "proBenefitThemes", "proBenefitThemesDetail",
         "proFreeNote", "proBuy", "proRestore", "proOwned", "proFailed", "proPending", "proUnavailable", "proSeeMore",
         "wheelThemeSection", "themeStandard", "themeVivid", "themeSakura", "themeWashi", "themeProNote", "stamp", "spinEffects",
-        "spinEffectsFooter"
+        "spinEffectsFooter", "adPrivacySettings"
     ] + taskSuggestionKeys + RosterTemplate.allCases.flatMap(\.tierKeys)
         + RosterTemplate.allCases.map { "template" + $0.rawValue.prefix(1).uppercased() + $0.rawValue.dropFirst() }
 
