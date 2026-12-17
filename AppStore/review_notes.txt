@@ -29,7 +29,7 @@ No login, account, credentials, or sample files are required. The app is in Japa
 No analytics or AI services. Groups and settings stay on the device.
 
 5. REGIONAL DIFFERENCES
-Features and content are the same everywhere the app is available. Version 1.0 is not distributed in the EEA, the United Kingdom, or Switzerland (no ad consent screen yet), or in China mainland.
+Features and content are the same everywhere the app is available. In the EEA, the United Kingdom, and Switzerland, Google's User Messaging Platform asks for ad consent before any ad is loaded.
 
 6. REGULATED INDUSTRY / THIRD-PARTY MATERIAL
 Not a regulated industry; no gambling or simulated gambling features (section 2). All graphics, sounds, and text were made by our team. The only third-party asset is the font "Zen Maru Gothic" (SIL Open Font License 1.1), whose license is shown in Settings > "ライセンス" [Licenses].
