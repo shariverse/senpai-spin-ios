@@ -20,6 +20,8 @@ struct SenpaiSpin: App {
     @State private var groupsModel = ScreenshotDemo.isEnabled ? GroupsModel() : GroupsModel(store: GroupStore())
     /// 買い切りの Pro の購入状態。撮影モードでは App Store に問い合わせない
     @State private var proStore = ProStore(listensForUpdates: !ScreenshotDemo.isEnabled)
+    /// 広告の同意（EEA・英国・スイスなどで UMP の同意の画面を出す）
+    @State private var adConsent = AdConsent()
     /// 盤面のテーマ（設定の値。標準以外は Pro のときだけ効く）
     @AppStorage(Config.wheelThemeKey) private var wheelTheme = WheelTheme.default.rawValue
 
@@ -36,10 +38,15 @@ struct SenpaiSpin: App {
                 .appTypography()
                 .appAppearance(appearanceMode)
                 .environment(proStore)
+                .environment(adConsent)
                 .environment(\.wheelTheme, proStore.isPro ? WheelTheme(storedValue: wheelTheme) : .standard)
                 .task {
                     guard !ScreenshotDemo.isEnabled else { return }
                     await proStore.load()
+                    // 広告を出す利用者（Pro でない）にだけ、Pro の状態を読んでから広告の同意を求める
+                    if AdPolicy.servesAds(isPro: proStore.isPro, screenshotMode: false, unitID: AdPolicy.bannerUnitID) {
+                        await adConsent.gatherIfNeeded()
+                    }
                 }
                 .onChange(of: proStore.isPro, initial: true) { _, isPro in
                     groupsModel.isPro = isPro
