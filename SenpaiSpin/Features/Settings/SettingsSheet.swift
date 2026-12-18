@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// 設定画面。ホーム画面のバーの歯車から開く。
-/// 効果音・触覚の ON / OFF、外観のモード、バージョン・ライセンス・著作権表示。
+/// 効果音・触覚の ON / OFF、外観のモード、バージョン・ライセンス・広告のプライバシー設定（同意が要る地域だけ）・著作権表示。
 /// 値は `@AppStorage` で、ホーム画面・アプリの根と同じ鍵・同じ既定値で持つ。
 struct SettingsSheet: View {
     @Environment(\.dismiss) private var dismiss
@@ -11,6 +11,7 @@ struct SettingsSheet: View {
     @AppStorage(Config.appearanceModeKey) private var appearanceMode = AppearanceMode.default
     @AppStorage(Config.wheelThemeKey) private var wheelTheme = WheelTheme.default.rawValue
     @Environment(ProStore.self) private var pro
+    @Environment(AdConsent.self) private var consent: AdConsent?
     @State private var showingPro = false
 
     var body: some View {
@@ -77,6 +78,13 @@ struct SettingsSheet: View {
                         LicensesView()
                     }
                     .accessibilityIdentifier("licenses_link")
+                    if let consent,
+                       AdPolicy.showsPrivacyOptions(required: consent.privacyOptionsRequired, screenshotMode: ScreenshotDemo.isEnabled) {
+                        Button(L10n.adPrivacySettings, systemImage: "hand.raised") {
+                            Task { await consent.presentPrivacyOptions() }
+                        }
+                        .accessibilityIdentifier("ad_privacy_settings")
+                    }
                 } header: {
                     sectionHeader(L10n.about)
                 }

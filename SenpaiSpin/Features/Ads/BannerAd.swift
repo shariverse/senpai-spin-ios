@@ -9,12 +9,19 @@ extension View {
 }
 
 /// バナー広告の置き場所。標準の 320 × 50 のバナーを中央に置く（アダプティブの大きいバナーはシートの下をふさぐので使わない）。
+/// 広告の同意（`AdConsent`）で広告を求めてよいと分かるまでは置かない。
 struct BannerAdSlot: View {
     @Environment(ProStore.self) private var pro
+    @Environment(AdConsent.self) private var consent: AdConsent?
 
     var body: some View {
         if let unitID = AdPolicy.bannerUnitID,
-           AdPolicy.showsBanner(isPro: pro.isPro, screenshotMode: ScreenshotDemo.isEnabled, unitID: unitID) {
+           AdPolicy.showsBanner(
+               isPro: pro.isPro,
+               screenshotMode: ScreenshotDemo.isEnabled,
+               unitID: unitID,
+               canRequestAds: consent?.canRequestAds ?? false
+           ) {
             BannerAdView(adSize: AdSizeBanner, unitID: unitID)
                 .frame(width: AdSizeBanner.size.width, height: AdSizeBanner.size.height)
                 .frame(maxWidth: .infinity)
@@ -41,7 +48,7 @@ private struct BannerAdView: UIViewRepresentable {
     func updateUIView(_ uiView: BannerView, context: Context) {}
 }
 
-/// SDK の初期化と、リクエストの作り方。初期化はバナーを初めて出すときに 1 回だけ行う（Pro・撮影モード・テストでは始めない）。
+/// SDK の初期化と、リクエストの作り方。初期化はバナーを初めて出すとき（広告の同意のあと）に 1 回だけ行う（Pro・撮影モード・テストでは始めない）。
 enum AdsSetup {
     private static var started = false
 

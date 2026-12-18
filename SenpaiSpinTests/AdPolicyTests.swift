@@ -3,15 +3,30 @@ import Foundation
 import Testing
 
 struct AdPolicyTests {
-    @Test("バナーは Pro・撮影モード・広告ユニット ID が無いときは出さない") func showsBanner() {
+    @Test("広告は Pro・撮影モード・広告ユニット ID が無いときは出さない（広告の同意もこの利用者にだけ求める）") func servesAds() {
         let unit = "ca-app-pub-3940256099942544/2435281174"
-        #expect(AdPolicy.showsBanner(isPro: false, screenshotMode: false, unitID: unit))
-        #expect(!AdPolicy.showsBanner(isPro: true, screenshotMode: false, unitID: unit))
-        #expect(!AdPolicy.showsBanner(isPro: false, screenshotMode: true, unitID: unit))
-        #expect(!AdPolicy.showsBanner(isPro: false, screenshotMode: false, unitID: nil))
-        #expect(!AdPolicy.showsBanner(isPro: false, screenshotMode: false, unitID: ""))
+        #expect(AdPolicy.servesAds(isPro: false, screenshotMode: false, unitID: unit))
+        #expect(!AdPolicy.servesAds(isPro: true, screenshotMode: false, unitID: unit))
+        #expect(!AdPolicy.servesAds(isPro: false, screenshotMode: true, unitID: unit))
+        #expect(!AdPolicy.servesAds(isPro: false, screenshotMode: false, unitID: nil))
+        #expect(!AdPolicy.servesAds(isPro: false, screenshotMode: false, unitID: ""))
         // xcconfig の変数が展開されなかったときも出さない
-        #expect(!AdPolicy.showsBanner(isPro: false, screenshotMode: false, unitID: "$(GAD_BANNER_UNIT_ID)"))
+        #expect(!AdPolicy.servesAds(isPro: false, screenshotMode: false, unitID: "$(GAD_BANNER_UNIT_ID)"))
+    }
+
+    @Test("バナーは、広告の同意で広告を求めてよいと分かるまで出さない") func showsBannerAfterConsent() {
+        let unit = "ca-app-pub-3940256099942544/2435281174"
+        #expect(AdPolicy.showsBanner(isPro: false, screenshotMode: false, unitID: unit, canRequestAds: true))
+        #expect(!AdPolicy.showsBanner(isPro: false, screenshotMode: false, unitID: unit, canRequestAds: false))
+        // 同意があっても、Pro・撮影モードでは出さない
+        #expect(!AdPolicy.showsBanner(isPro: true, screenshotMode: false, unitID: unit, canRequestAds: true))
+        #expect(!AdPolicy.showsBanner(isPro: false, screenshotMode: true, unitID: unit, canRequestAds: true))
+    }
+
+    @Test("広告のプライバシー設定は、同意が要る利用者にだけ出す（撮影モードでは出さない）") func showsPrivacyOptions() {
+        #expect(AdPolicy.showsPrivacyOptions(required: true, screenshotMode: false))
+        #expect(!AdPolicy.showsPrivacyOptions(required: false, screenshotMode: false))
+        #expect(!AdPolicy.showsPrivacyOptions(required: true, screenshotMode: true))
     }
 
     @Test("個人に合わせない広告だけを求める") func nonPersonalized() {

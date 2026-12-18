@@ -36,6 +36,24 @@
         }
       }
     },
+    "adPrivacySettings" : {
+      "comment" : "設定の、広告の同意（Google の UMP のプライバシーの選択）を変える行。同意が要る地域の利用者にだけ出す",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ad privacy settings"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "広告のプライバシー設定"
+          }
+        }
+      }
+    },
     "addMember" : {
       "comment" : "立場に参加者を足すボタン。%@ は立場の名前",
       "extractionState" : "manual",
