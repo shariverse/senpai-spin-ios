@@ -1,21 +1,35 @@
-TODO: アプリの名前 - Notes for App Review
-TODO: 最初の審査で Apple が求める 6 項目（Guideline 2.1 - Information Needed）への回答。英語で書き、TODO: の行をすべて書き換える（上限 4000 字）。書き方の例は shilokuma-inc/numer0n-lens-ios の AppStore/review_notes.txt
+Senpai Spin - Notes for App Review
 
-1. SCREEN RECORDING
-A screen recording from a physical iPhone running the latest iOS is attached to the App Review Information. It starts by launching the app and shows the typical flow: TODO: 映す画面を順に書く（例: tutorial, creating an item, editing it, settings）.
-TODO: アカウントの登録・ログイン・アカウントの削除、ユーザーの投稿（通報とブロック）、課金があれば、動画にも映してここに書く。無ければ次の 1 文にする: The app has no account registration, login, user-generated content, paid content, or In-App Purchases.
+1. USER FLOW
+Typical flow: see section 3. No screen recording is attached; one from a physical iPhone can be provided in our App Review reply on request.
+There is no account, login, or user-generated content shared with others. There is one non-consumable In-App Purchase, "Senpai Spin Pro" (jp.shilokuma.SenpaiSpin.pro): no ads, unlimited saved groups (3 in the free version), and extra wheel color themes. It does not change how results are chosen. Open it from Settings > "Pro を見る" [See Pro]; "購入を復元" [Restore purchase] is in Settings and on the Pro screen.
 
 2. PURPOSE AND TARGET AUDIENCE
-TODO: 何をするアプリか・誰のためのアプリか・どんな困りごとを解決し、どんな価値があるか。
+Senpai Spin is a picker wheel for deciding who takes on a task in a group, such as organizing a team dinner or cleaning up. In Japan, seniors (senpai) often take on more of such roles, so a group can make each person's chance depend on their rank (e.g. senior / peer / junior). Audience: coworkers, school clubs, and families.
+Why this is not gambling:
+- Each chance is always visible to everyone as the slice size, as a percentage next to each name, and in a breakdown sheet. The rule is one sentence above the wheel.
+- Users never type numbers. Chances come only from visible settings: rank order, which side is more likely, and how big the gap is. An optional toggle halves the chance of the last person picked, also shown in the slices.
+- The stopping point is drawn uniformly at random from the whole wheel (0-360 degrees), so each chance equals the slice size.
+- There is no way to fix a result in advance or to hide or disguise the chances: no hidden gestures, no long-press tricks, no screen-recording detection.
+- No betting or wagering, no money, currency, points, or prizes; nothing is won or lost. The only outcome is who does a task.
+- No templates based on gender; templates use seniority, school year, age group, and family roles.
 
 3. HOW TO ACCESS THE MAIN FEATURES
-TODO: 主な機能までの手順を番号付きで書く。ログインやサンプルファイルが要らなければ、まず No login, account, credentials, or sample files are required. と書く。UI が英語でなければ、ボタンの文言を原文のまま引用し、[角括弧] で英訳を添える。ログインが要るなら app_info.json の review.demoAccountRequired を true にし、デモアカウントは Secrets で渡す（ここには書かない）。
+No login, account, credentials, or sample files are required. The app is in Japanese and English and follows the device language; Japanese labels are given with English in brackets.
+1. The home screen shows a wheel with a sample group. Tap the rule sentence above the wheel for "当たりやすさの内訳" [Chance breakdown].
+2. Tap "スピン" [Spin] or flick the wheel. It stops after about 4.5 seconds and shows the picked person.
+3. After a result: "共有" [Share] (image), "動画" [Video] (short vertical video), "外して次を決める" [Set aside & decide next], and "みんなを戻す" [Bring everyone back].
+4. Below the wheel: the task ("お題" [Task]), "当たりやすい側" [Who's more likely], "差のつけ方" [How big the gap is], people in each rank, "立場を編集" [Edit ranks], and "テンプレートから選ぶ" [Start from a template].
+5. Top left: "グループ" [Groups] to save and load people.
+6. Top right (gear): "設定" [Settings] with Pro, sound, haptics, result effects, wheel theme, appearance, version, copyright, and licenses.
 
 4. EXTERNAL SERVICES
-TODO: 主な機能のために使う外部サービス（データ提供元・認証・決済・解析・広告・AI など）を挙げる。無ければ None. The app works entirely offline. のように書く。
+- Google AdMob: banner ads in the free version, only at the bottom of the editing, groups, and settings screens; never on the spin screen or in shared images and videos. Non-personalized ads only, no tracking, so no App Tracking Transparency prompt. Gambling and betting ad categories are blocked, and the maximum ad content rating is G.
+- Apple StoreKit for the In-App Purchase.
+No analytics or AI services. Groups and settings stay on the device.
 
 5. REGIONAL DIFFERENCES
-TODO: 地域による機能や内容の違い。無ければ None. The app's features and content are the same in all regions. と書く。
+Features and content are the same everywhere the app is available. In the EEA, the United Kingdom, and Switzerland, Google's User Messaging Platform asks for ad consent before any ad is loaded.
 
 6. REGULATED INDUSTRY / THIRD-PARTY MATERIAL
-TODO: 規制のある業種（金融・医療・ギャンブルなど）か、第三者の保護された素材（商標・著作物・ライセンスを受けた素材）を含むかと、使ってよいことを示す資料。どちらも無ければそう書く。同梱したフォントなどのライセンスはここに挙げる。
+Not a regulated industry; no gambling or simulated gambling features (section 2). All graphics, sounds, and text were made by our team. The only third-party asset is the font "Zen Maru Gothic" (SIL Open Font License 1.1), whose license is shown in Settings > "ライセンス" [Licenses].
