@@ -6,3 +6,8 @@
 //
 
 #include "Project.xcconfig"
+
+// AdMob の ID（SPEC §10.2）。本番のアプリ ID と広告ユニット ID に差し替える。
+// TODO: 本番の ID が届くまでは Google のテスト用の ID。差し替えるまでリリースしない
+GAD_APPLICATION_IDENTIFIER = ca-app-pub-3940256099942544~1458002511
+GAD_BANNER_UNIT_ID = ca-app-pub-3940256099942544/2435281174

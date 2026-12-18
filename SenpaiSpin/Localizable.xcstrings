@@ -36,6 +36,24 @@
         }
       }
     },
+    "adPrivacySettings" : {
+      "comment" : "設定の、広告の同意（Google の UMP のプライバシーの選択）を変える行。同意が要る地域の利用者にだけ出す",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ad privacy settings"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "広告のプライバシー設定"
+          }
+        }
+      }
+    },
     "addMember" : {
       "comment" : "立場に参加者を足すボタン。%@ は立場の名前",
       "extractionState" : "manual",
@@ -223,7 +241,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Each %@"
+            "value" : "%@ each"
           }
         },
         "ja" : {
@@ -1002,6 +1020,294 @@
         }
       }
     },
+    "proBenefitGroups" : {
+      "comment" : "Pro の画面のできること",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unlimited groups"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "グループを好きなだけ保存"
+          }
+        }
+      }
+    },
+    "proBenefitGroupsDetail" : {
+      "comment" : "Pro の画面のできることの説明。%lld は無料の上限",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The free version saves up to %lld."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無料版は%lld個までです"
+          }
+        }
+      }
+    },
+    "proBenefitNoAds" : {
+      "comment" : "Pro の画面のできること",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No ads"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "広告なし"
+          }
+        }
+      }
+    },
+    "proBenefitNoAdsDetail" : {
+      "comment" : "Pro の画面のできることの説明",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Removes the ads from editing, groups and settings."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "編集・グループ・設定の画面の広告を消します"
+          }
+        }
+      }
+    },
+    "proBenefitThemes" : {
+      "comment" : "Pro の画面のできること",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wheel themes"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "盤面のテーマ"
+          }
+        }
+      }
+    },
+    "proBenefitThemesDetail" : {
+      "comment" : "Pro の画面のできることの説明",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pick a color style for the wheel."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "盤面の色合いを選べます"
+          }
+        }
+      }
+    },
+    "proBuy" : {
+      "comment" : "Pro の画面の購入のボタン。%@ は価格",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buy for %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ で購入"
+          }
+        }
+      }
+    },
+    "proFailed" : {
+      "comment" : "購入に失敗したときの知らせ",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The purchase didn't go through. Please try again."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "購入できませんでした。もう一度お試しください。"
+          }
+        }
+      }
+    },
+    "proFreeNote" : {
+      "comment" : "Pro の画面の注記",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weights, templates and sharing stay free."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重み・テンプレート・共有は、無料のまま使えます"
+          }
+        }
+      }
+    },
+    "proOwned" : {
+      "comment" : "Pro を買ったあとの表示",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You have Pro. Thank you!"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro を使っています。ありがとうございます！"
+          }
+        }
+      }
+    },
+    "proPending" : {
+      "comment" : "購入が承認待ちのときの知らせ",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waiting for approval."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "購入の承認を待っています"
+          }
+        }
+      }
+    },
+    "proRestore" : {
+      "comment" : "購入の復元のボタン",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restore purchase"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "購入を復元"
+          }
+        }
+      }
+    },
+    "proSeeMore" : {
+      "comment" : "Pro の画面を開くボタン",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "See Pro"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro を見る"
+          }
+        }
+      }
+    },
+    "proSubtitle" : {
+      "comment" : "Pro の画面の説明",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One-time purchase. Yours to keep."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1回の購入で、ずっと使えます"
+          }
+        }
+      }
+    },
+    "proTitle" : {
+      "comment" : "Pro の画面の題名",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Senpai Spin Pro"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "先輩スピン Pro"
+          }
+        }
+      }
+    },
+    "proUnavailable" : {
+      "comment" : "商品を読み込めないときの表示",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro isn't available right now. Check your connection and try again."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今は購入できません。通信を確かめて、もう一度お試しください。"
+          }
+        }
+      }
+    },
     "remainingOne" : {
       "comment" : "外して残りが1人になったときの注記",
       "extractionState" : "manual",
@@ -1423,7 +1729,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sound follows the silent switch."
+            "value" : "Sound effects don't play in Silent mode."
           }
         },
         "ja" : {
@@ -1488,6 +1794,42 @@
         }
       }
     },
+    "spinEffects" : {
+      "comment" : "設定の切り替え（紙吹雪とはんこ）",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Result effects"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "結果の演出"
+          }
+        }
+      }
+    },
+    "spinEffectsFooter" : {
+      "comment" : "結果の演出の注記",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confetti and a stamp when the result appears."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "結果が出たときの紙吹雪とはんこです。"
+          }
+        }
+      }
+    },
     "spinning" : {
       "comment" : "回っている間のボタンの文字",
       "extractionState" : "manual",
@@ -1502,6 +1844,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "回転中…"
+          }
+        }
+      }
+    },
+    "stamp" : {
+      "comment" : "結果の帯に押すはんこの文字（短く）",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PICKED"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "決定"
           }
         }
       }
@@ -1884,6 +2244,96 @@
         }
       }
     },
+    "themeProNote" : {
+      "comment" : "盤面のテーマの注記",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Themes other than Standard come with Pro."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "標準以外のテーマは、Pro で使えます"
+          }
+        }
+      }
+    },
+    "themeSakura" : {
+      "comment" : "盤面のテーマ",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sakura"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "さくら"
+          }
+        }
+      }
+    },
+    "themeStandard" : {
+      "comment" : "盤面のテーマ",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Standard"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "標準"
+          }
+        }
+      }
+    },
+    "themeVivid" : {
+      "comment" : "盤面のテーマ",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vivid"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ビビッド"
+          }
+        }
+      }
+    },
+    "themeWashi" : {
+      "comment" : "盤面のテーマ（日本の伝統色）",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Japanese"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "和"
+          }
+        }
+      }
+    },
     "tierAge20" : {
       "comment" : "テンプレート「年代」の立場",
       "extractionState" : "manual",
@@ -1963,7 +2413,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ranks higher in the list rank higher. Drag to reorder."
+            "value" : "Ranks nearer the top are more senior. Drag to reorder."
           }
         },
         "ja" : {
@@ -1981,7 +2431,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Freshman"
+            "value" : "1st year"
           }
         },
         "ja" : {
@@ -1999,7 +2449,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Junior"
+            "value" : "2nd year"
           }
         },
         "ja" : {
@@ -2017,7 +2467,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Senior"
+            "value" : "3rd year"
           }
         },
         "ja" : {
@@ -2312,6 +2762,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld人のルーレット"
+          }
+        }
+      }
+    },
+    "wheelThemeSection" : {
+      "comment" : "設定の見出し",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wheel theme"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "盤面のテーマ"
           }
         }
       }

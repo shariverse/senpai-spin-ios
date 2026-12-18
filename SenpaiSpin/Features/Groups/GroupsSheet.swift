@@ -12,6 +12,7 @@ struct GroupsSheet: View {
     @State private var naming: Naming?
     @State private var nameText = ""
     @State private var pendingLoad: SavedGroup?
+    @State private var showingPro = false
 
     /// 名前の入力の用途（新しく保存する・名前を変える）。
     private enum Naming: Identifiable {
@@ -37,6 +38,11 @@ struct GroupsSheet: View {
                     .foregroundStyle(groups.canSaveMore ? Theme.shuText : Theme.subInk)
                     .disabled(!groups.canSaveMore)
                     .accessibilityIdentifier("save_group")
+                    if !groups.canSaveMore {
+                        Button(L10n.proSeeMore, systemImage: "sparkles") { showingPro = true }
+                            .foregroundStyle(Theme.shuText)
+                            .accessibilityIdentifier("groups_pro")
+                    }
                 } footer: {
                     if !groups.isPro {
                         Text(L10n.groupsLimitFree)
@@ -65,6 +71,7 @@ struct GroupsSheet: View {
             .foregroundStyle(Theme.ink)
             .scrollContentBackground(.hidden)
             .background(Theme.paper)
+            .bannerAdInset()
             .navigationTitle(L10n.groups)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -78,6 +85,9 @@ struct GroupsSheet: View {
                         .font(Theme.Typography.barButton)
                         .accessibilityIdentifier("groups_done")
                 }
+            }
+            .sheet(isPresented: $showingPro) {
+                ProSheet()
             }
             .alert(L10n.groupNameTitle, isPresented: Binding(get: { naming != nil }, set: { if !$0 { naming = nil } })) {
                 TextField(L10n.groupNamePlaceholder, text: $nameText)

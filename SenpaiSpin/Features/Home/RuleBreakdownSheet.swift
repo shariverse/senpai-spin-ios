@@ -5,6 +5,7 @@ import SwiftUI
 struct RuleBreakdownSheet: View {
     let roster: Roster
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.wheelTheme) private var wheelTheme
 
     var body: some View {
         NavigationStack {
@@ -47,7 +48,7 @@ struct RuleBreakdownSheet: View {
     private func row(_ share: TierShare) -> some View {
         HStack(spacing: 12) {
             Circle()
-                .fill(Theme.tierColor(rank: share.rank))
+                .fill(Theme.tierColor(rank: share.rank, theme: wheelTheme))
                 .frame(width: 14, height: 14)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {

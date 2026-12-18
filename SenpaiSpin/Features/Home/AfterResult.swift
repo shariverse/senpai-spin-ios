@@ -131,6 +131,7 @@ extension ResultActions {
 /// 決まったことの一覧（お題と当たった人を、決まった順に）。2 つ以上決まったら結果の下に出す。
 struct DecisionsCard: View {
     let decisions: [Decision]
+    @Environment(\.wheelTheme) private var wheelTheme
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -150,7 +151,7 @@ struct DecisionsCard: View {
                         .lineLimit(1)
                         .padding(.horizontal, 10)
                         .padding(.vertical, 3)
-                        .background(Capsule().fill(Theme.tierColor(rank: decision.tierRank)))
+                        .background(Capsule().fill(Theme.tierColor(rank: decision.tierRank, theme: wheelTheme)))
                 }
                 .accessibilityElement(children: .combine)
             }

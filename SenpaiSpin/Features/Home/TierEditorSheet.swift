@@ -6,13 +6,14 @@ struct TierEditorSheet: View {
     @Bindable var model: HomeModel
     @Environment(\.dismiss) private var dismiss
     @State private var pendingDeletion: Tier?
+    @Environment(\.wheelTheme) private var wheelTheme
 
     var body: some View {
         NavigationStack {
             List {
                 Section {
                     ForEach(Array(model.roster.tiers.enumerated()), id: \.element.id) { rank, tier in
-                        TierNameRow(name: tier.name, color: Theme.tierColor(rank: rank)) { name in
+                        TierNameRow(name: tier.name, color: Theme.tierColor(rank: rank, theme: wheelTheme)) { name in
                             model.renameTier(tier.id, to: name)
                         }
                         .deleteDisabled(!model.roster.canRemoveTier)
@@ -44,6 +45,7 @@ struct TierEditorSheet: View {
             .environment(\.editMode, .constant(.active))
             .scrollContentBackground(.hidden)
             .background(Theme.paper)
+            .bannerAdInset()
             .navigationTitle(L10n.editTiers)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

@@ -15,6 +15,7 @@ struct ShareCardView: View {
     let outcome: SpinOutcome
     /// 止まったときの累積回転角（画面の盤面と同じ）。
     let rotation: Double
+    @Environment(\.wheelTheme) private var wheelTheme
 
     var body: some View {
         let entries = roster.entries
@@ -41,7 +42,11 @@ struct ShareCardView: View {
                 .minimumScaleFactor(0.5)
                 .padding(.horizontal, 56)
                 .padding(.vertical, 12)
-                .background(Capsule().fill(Theme.tierColor(rank: outcome.tierRank)))
+                .background(Capsule().fill(Theme.tierColor(rank: outcome.tierRank, theme: wheelTheme)))
+                .overlay(alignment: .topTrailing) {
+                    ResultStamp(size: 110, animated: false)
+                        .offset(x: 62, y: -36)
+                }
                 .padding(.top, 8)
 
             Spacer(minLength: 20)
@@ -92,7 +97,7 @@ struct ShareCardView: View {
             ForEach(shares) { share in
                 HStack(spacing: 8) {
                     Circle()
-                        .fill(Theme.tierColor(rank: share.rank))
+                        .fill(Theme.tierColor(rank: share.rank, theme: wheelTheme))
                         .frame(width: 20, height: 20)
                     Text(L10n.sharePerPerson(share.name, RuleBreakdownSheet.percent(share.perPerson)))
                         .font(Theme.Typography.fixed(size: 26))
@@ -108,10 +113,11 @@ struct ShareCardView: View {
 /// 共有画像を焼く。外観のモードによらずライトの配色で、端末の画面倍率に依らず 1080 × 1350 px の画像にする。
 @MainActor
 enum ShareImageRenderer {
-    static func render(roster: Roster, outcome: SpinOutcome, rotation: Double) -> UIImage? {
+    static func render(roster: Roster, outcome: SpinOutcome, rotation: Double, theme: WheelTheme = .standard) -> UIImage? {
         let renderer = ImageRenderer(
             content: ShareCardView(roster: roster, outcome: outcome, rotation: rotation)
                 .environment(\.colorScheme, .light)
+                .environment(\.wheelTheme, theme)
         )
         renderer.scale = 1
         renderer.isOpaque = true

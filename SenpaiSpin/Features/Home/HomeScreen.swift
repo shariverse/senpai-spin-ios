@@ -7,6 +7,7 @@ struct HomeScreen: View {
     @Bindable var model: HomeModel
     @Bindable var groups: GroupsModel
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.wheelTheme) private var wheelTheme
     @State private var showingTierEditor = false
     @State private var pendingTemplate: RosterTemplate?
     @State private var showingBreakdown = false
@@ -18,9 +19,15 @@ struct HomeScreen: View {
     /// 共有動画を作っている間の進み具合（0...1）。作っていなければ nil。
     @State private var videoProgress: Double?
     @State private var videoFailed = false
+    /// 指で回している分の角度。離したらモデルの回転角に取り込んで 0 に戻す。
+    @State private var dragRotation: Double = 0
     @State private var sound = SpinSoundPlayer()
     @AppStorage(Config.soundEnabledKey) private var soundEnabled = true
     @AppStorage(Config.hapticsEnabledKey) private var hapticsEnabled = true
+    @AppStorage(Config.effectsEnabledKey) private var effectsEnabled = true
+    /// 紙吹雪を始めた時刻と種。結果が出たら入れ、`Confetti.duration` 秒で消す。
+    @State private var confettiStart: Date?
+    @State private var confettiSeed: UInt64 = 0
 
     var body: some View {
         // バーには題名を出さない（先頭の見出しに出す）。スクロールした内容がステータスバーの下に透けないよう、バーの縁の効果を使う
@@ -59,19 +66,32 @@ struct HomeScreen: View {
                 WheelView(
                     entries: model.entries,
                     layout: model.layout,
-                    rotation: model.rotation,
+                    rotation: model.rotation + dragRotation,
                     motion: model.motion,
-                    highlight: model.spinning ? nil : model.outcome?.index,
-                    animated: !reduceMotion
+                    highlight: model.spinning || model.highlightDismissed ? nil : model.outcome?.index,
+                    animated: !reduceMotion,
+                    drag: WheelDragHandlers(
+                        interactive: !model.spinning,
+                        onGrab: grabWheel,
+                        onChanged: dragWheel,
+                        onEnded: releaseWheel
+                    )
                 )
                 .frame(maxWidth: Theme.Layout.wheelMaxDiameter)
+                .overlay {
+                    if let confettiStart {
+                        ConfettiView(start: confettiStart, seed: confettiSeed)
+                            .id(confettiStart)
+                    }
+                }
                 .frame(maxWidth: .infinity)
                 .accessibilityIdentifier("wheel")
                 ResultLine(
                     heading: resultHeading,
                     outcome: model.spinning ? nil : model.outcome,
                     spinCount: model.spinCount,
-                    reduceMotion: reduceMotion
+                    reduceMotion: reduceMotion,
+                    showsStamp: effectsEnabled
                 )
                 spinButton
                 if showsAfterResult {
@@ -160,6 +180,10 @@ struct HomeScreen: View {
             AccessibilityNotification.Announcement(L10n.resultAnnouncement(outcome.label)).post()
             // 決まり音は「視差効果を減らす」でも鳴らす（回転音と触覚の刻みは鳴らさない）
             if soundEnabled { sound.playChime() }
+            if effectsEnabled && !reduceMotion {
+                confettiSeed = UInt64.random(in: 0...UInt64.max)
+                confettiStart = .now
+            }
             settleLastPicked()
         }
         // 触覚: 回し始めの手応え、境目ごとの刻み、止まったときの成功の手応え。設定で OFF にできる
@@ -169,20 +193,33 @@ struct HomeScreen: View {
         .sensoryFeedback(trigger: model.boundaryTick) { _, _ in
             hapticsEnabled ? .selection : nil
         }
+        // 指で動かしている間の境目は、スピン中の刻みより強く返す
+        .sensoryFeedback(trigger: model.dragBoundaryTick) { _, _ in
+            hapticsEnabled ? .impact(weight: Config.hapticDragBoundaryWeight) : nil
+        }
         .sensoryFeedback(trigger: model.outcome) { _, outcome in
             hapticsEnabled && outcome != nil ? .success : nil
         }
         // 共有画像は結果が出て止まってから焼く（重い描画をスピンの回転・音・触覚に重ねない）。
         // 前回の人を縮めて盤面が変わったら焼き直す
-        .task(id: ShareImageKey(outcome: model.spinning ? nil : model.outcome, roster: model.roster, rotation: model.rotation)) {
+        .task(id: ShareImageKey(
+            outcome: model.spinning ? nil : model.outcome, roster: model.roster, rotation: model.resultRotation, theme: wheelTheme
+        )) {
             shareImage = nil
             guard !model.spinning, let outcome = model.outcome else { return }
             try? await Task.sleep(for: .milliseconds(200))
             guard !Task.isCancelled else { return }
-            shareImage = ShareImageRenderer.render(roster: model.roster, outcome: outcome, rotation: model.rotation)
+            shareImage = ShareImageRenderer.render(
+                roster: model.roster, outcome: outcome, rotation: model.resultRotation, theme: wheelTheme
+            )
         }
         .alert(L10n.shareVideoFailed, isPresented: $videoFailed) {
             Button(L10n.done, role: .cancel) {}
+        }
+        .task(id: confettiStart) {
+            guard confettiStart != nil else { return }
+            try? await Task.sleep(for: .seconds(Confetti.duration))
+            confettiStart = nil
         }
         .onAppear { if soundEnabled { sound.prepare() } }
         .onDisappear { sound.stop() }
@@ -191,23 +228,6 @@ struct HomeScreen: View {
     /// 結果のあとの操作を出すか（結果が出ている・外した人か決まったことがある。回っている間は出さない）。
     private var showsAfterResult: Bool {
         !model.spinning && (model.outcome != nil || !model.roster.excluded.isEmpty || !model.decisions.isEmpty)
-    }
-
-    /// 前回の人を当たりにくくする分を、止まったスライスを少し見せてから、スライスを縮める動きで反映する。
-    /// 盤面の回転も同じ長さ・曲線で動くので、針は当たった人のスライスの中に残る。「視差効果を減らす」では待たずに反映する。
-    private func settleLastPicked() {
-        guard model.hasPendingLastPicked else { return }
-        guard !reduceMotion else {
-            model.applyPendingLastPicked()
-            return
-        }
-        Task {
-            try? await Task.sleep(for: .seconds(Config.lastPickedSettleDelay))
-            let easing = Config.settleEasing
-            withAnimation(.timingCurve(easing.x1, easing.y1, easing.x2, easing.y2, duration: Config.lastPickedSettleDuration)) {
-                model.applyPendingLastPicked()
-            }
-        }
     }
 
     /// 結果の見出し。お題があれば「{お題}は」、無ければ「決定！」（SPEC §6）。
@@ -231,7 +251,7 @@ struct HomeScreen: View {
 
     private var spinButton: some View {
         VStack(spacing: 8) {
-            Button(action: spin) {
+            Button { spin() } label: {
                 Text(spinTitle)
                     .font(Theme.Typography.font(.title3, weight: .black))
                     .foregroundStyle(Theme.onShu)
@@ -253,39 +273,22 @@ struct HomeScreen: View {
         .frame(maxWidth: .infinity)
     }
 
-    /// 共有動画を作って、できたら共有シートを開く（SPEC §9.2）。作っている間は進み具合をボタンに出す。
-    private func shareVideo() {
-        guard videoProgress == nil, !model.spinning, let outcome = model.outcome else { return }
-        let roster = model.roster
-        let rotation = model.rotation
-        let distance = model.lastSpinDistance
-        let text = L10n.shareText(task: roster.task, label: outcome.label, rule: roster.ruleKind)
-        videoProgress = 0
-        Task {
-            defer { videoProgress = nil }
-            do {
-                let url = try await ShareVideoRenderer.render(
-                    roster: roster, outcome: outcome, endRotation: rotation, spinDistance: distance
-                ) { value in
-                    if videoProgress != nil { videoProgress = value }
-                }
-                ActivityPresenter.present(items: [url, text])
-            } catch {
-                videoFailed = true
-            }
-        }
-    }
-
     /// スピンのボタンの文字。回っている間は「回転中…」、結果が出ていれば「もう1回」。
     private var spinTitle: String {
         if model.spinning { return L10n.spinning }
         return model.outcome == nil ? L10n.spin : L10n.spinAgain
     }
+}
 
-    private func spin() {
+// MARK: - 操作（スピン・指で回す・前回の人の反映・動画）
+
+extension HomeScreen {
+    private func spin(fullSpins: Int? = nil, direction: SpinDirection = .clockwise, releaseVelocity: Double? = nil) {
         // 名前の入力中ならキーボードを閉じてから回す（盤面の回転は `WheelView` の `.animation` が補間するので、閉じる動きに巻き込まれない）
         UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
-        guard let next = model.beginSpin(reducedMotion: reduceMotion) else { return }
+        guard let next = model.beginSpin(
+            reducedMotion: reduceMotion, fullSpins: fullSpins, direction: direction, releaseVelocity: releaseVelocity
+        ) else { return }
         if soundEnabled { sound.play(at: model.clickTimes) }
         if reduceMotion {
             // 回さずに結果を出す。完了は保険のタイマー（`Config.reducedMotionSpinDuration`）に任せる
@@ -298,123 +301,91 @@ struct HomeScreen: View {
             }
         }
     }
-}
 
-/// 立場 1 つの欄。見出し（色・名前・人数）、参加者の行（名前の入力・当たる確率・スワイプで削除）、追加のボタン。
-private struct TierSection: View {
-    @Bindable var model: HomeModel
-    let tier: Tier
-    let rank: Int
+    /// 補間しないトランザクション（指の動きと、惰性を止めるとき。盤面の `.animation` を効かせない）。
+    private var immediate: Transaction {
+        var transaction = Transaction()
+        transaction.disablesAnimations = true
+        return transaction
+    }
 
-    var body: some View {
-        let members = model.roster.members(in: tier.id)
-        let entries = model.entries
-        let total = entries.reduce(0) { $0 + $1.weight }
-        Section {
-            ForEach(members) { member in
-                let entry = entries.first { $0.memberID == member.id }
-                MemberRow(
-                    name: member.name,
-                    placeholder: model.roster.displayName(of: Member(id: member.id, name: "", tierID: member.tierID)),
-                    color: Theme.tierColor(rank: rank),
-                    chance: entry.flatMap { total > 0 ? $0.weight / total : nil },
-                    isExcluded: model.roster.excluded.contains(member.id),
-                    isLastPicked: model.roster.lastPicked == member.id,
-                    onRestore: { model.restore(member.id) },
-                    onRename: { name in model.renameMember(member.id, to: name) }
-                )
-                .id(member.id)
-            }
-            .onDelete { offsets in
-                for index in offsets {
-                    model.removeMember(members[index].id)
-                }
-            }
+    /// 盤面に触れ始めた。惰性で回っていたら、その場で止めて回転音も止める。
+    private func grabWheel() {
+        withTransaction(immediate) {
+            if model.stopCoast() != nil { sound.stop() }
+        }
+    }
 
-            if model.roster.canAddMember {
-                Button(L10n.addMember(tier.name), systemImage: "plus.circle.fill") {
-                    model.addMember(to: tier.id)
-                }
-                .font(Theme.Typography.font(.body))
-                .foregroundStyle(Theme.shuText)
-                .accessibilityIdentifier("add_member_\(rank)")
-            }
-        } header: {
-            HStack(spacing: 8) {
-                Circle()
-                    .fill(Theme.tierColor(rank: rank))
-                    .frame(width: 12, height: 12)
-                Text(tier.name)
-                    .font(Theme.Typography.listSectionHeader)
-                    .foregroundStyle(Theme.ink)
-                Spacer()
-                Text(L10n.memberCount(members.count))
-                    .font(Theme.Typography.font(.footnote))
-                    .foregroundStyle(Theme.subInk)
-            }
-            .textCase(nil)
-        } footer: {
-            if !model.roster.canAddMember && rank == model.roster.tiers.count - 1 {
-                Text(L10n.membersLimit)
-                    .font(Theme.Typography.listSectionFooter)
-                    .foregroundStyle(Theme.subInk)
+    /// 指が回った分だけ盤面を追従させる。境目を越えたら回転音と触覚（間引く）。
+    private func dragWheel(_ delta: Double) {
+        let before = model.rotation + dragRotation
+        withTransaction(immediate) { dragRotation += delta }
+        let crossed = WheelDrag.boundaryCrossings(from: before, to: before + delta, layout: model.layout) > 0
+        if crossed, model.crossDragBoundary(at: ProcessInfo.processInfo.systemUptime), soundEnabled {
+            sound.playClick()
+        }
+    }
+
+    /// 指を離した。勢いがあればその向き・強さでスピンし、足りなければ少しだけ惰性で回す（抽選しない）。
+    private func releaseWheel(_ angularVelocity: Double) {
+        withTransaction(immediate) {
+            model.rotate(by: dragRotation)
+            dragRotation = 0
+        }
+        if let flick = FlickSpin.spin(angularVelocity: angularVelocity) {
+            spin(fullSpins: flick.fullSpins, direction: flick.direction, releaseVelocity: angularVelocity)
+        } else if let target = model.beginCoast(angularVelocity: angularVelocity, reducedMotion: reduceMotion) {
+            if soundEnabled { sound.play(at: model.clickTimes) }
+            withAnimation(Theme.spinAnimation(model.motion)) {
+                model.rotation = target
+            } completion: {
+                model.finishCoast()
             }
         }
-        .listRowBackground(Theme.card)
-        .disabled(!model.canEdit)
     }
-}
 
-/// 押している間だけ少し縮めるボタンの見た目。
-private struct PressScaleButtonStyle: ButtonStyle {
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .scaleEffect(configuration.isPressed ? 0.96 : 1)
-            .animation(.spring(duration: 0.2, bounce: 0.4), value: configuration.isPressed)
-    }
-}
-
-/// 結果の 1 行（見出しと、止まった人の名前を立場の色の帯で）。結果が無いときも同じ高さを取り、盤面とボタンが動かないようにする。
-private struct ResultLine: View {
-    let heading: String
-    let outcome: SpinOutcome?
-    let spinCount: Int
-    let reduceMotion: Bool
-
-    var body: some View {
-        ZStack {
-            if let outcome {
-                VStack(spacing: 6) {
-                    Text(heading)
-                        .font(Theme.Typography.font(.headline))
-                        .foregroundStyle(Theme.shuText)
-                    Text(outcome.label)
-                        .font(Theme.Typography.font(.title2, weight: .black))
-                        .foregroundStyle(Theme.onTier)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.6)
-                        .padding(.horizontal, 24)
-                        .padding(.vertical, 8)
-                        .background(Capsule().fill(Theme.tierColor(rank: outcome.tierRank)))
-                }
-                .id(spinCount)
-                .transition(reduceMotion ? .opacity : .scale(scale: 0.6).combined(with: .opacity))
-                .accessibilityElement(children: .combine)
-                .accessibilityIdentifier("result")
+    /// 前回の人を当たりにくくする分を、止まったスライスを少し見せてから、スライスを縮める動きで反映する。
+    /// 盤面の回転も同じ長さ・曲線で動くので、針は当たった人のスライスの中に残る。「視差効果を減らす」では待たずに反映する。
+    private func settleLastPicked() {
+        guard model.hasPendingLastPicked else { return }
+        guard !reduceMotion else {
+            model.applyPendingLastPicked()
+            return
+        }
+        Task {
+            try? await Task.sleep(for: .seconds(Config.lastPickedSettleDelay))
+            let easing = Config.settleEasing
+            withAnimation(.timingCurve(easing.x1, easing.y1, easing.x2, easing.y2, duration: Config.lastPickedSettleDuration)) {
+                model.applyPendingLastPicked()
             }
         }
-        .frame(maxWidth: .infinity, minHeight: 84)
-        .animation(reduceMotion ? nil : Theme.revealAnimation, value: outcome)
+    }
+
+    /// 共有動画を作って、できたら共有シートを開く（SPEC §9.2）。作っている間は進み具合をボタンに出す。
+    private func shareVideo() {
+        guard videoProgress == nil, !model.spinning, let outcome = model.outcome else { return }
+        let roster = model.roster
+        let rotation = model.resultRotation
+        let distance = model.lastSpinDistance
+        let text = L10n.shareText(task: roster.task, label: outcome.label, rule: roster.ruleKind)
+        videoProgress = 0
+        Task {
+            defer { videoProgress = nil }
+            do {
+                let url = try await ShareVideoRenderer.render(
+                    roster: roster, outcome: outcome, endRotation: rotation, spinDistance: distance, theme: wheelTheme
+                ) { value in
+                    if videoProgress != nil { videoProgress = value }
+                }
+                ActivityPresenter.present(items: [url, text])
+            } catch {
+                videoFailed = true
+            }
+        }
     }
 }
 
 #Preview {
     HomeScreen(model: HomeModel(roster: Roster(template: .senpaiKohai, tierNames: ["先輩", "同期", "後輩"])), groups: GroupsModel())
-}
-
-/// 共有画像を焼き直す鍵（結果・参加者・回転角）。
-private struct ShareImageKey: Equatable {
-    let outcome: SpinOutcome?
-    let roster: Roster
-    let rotation: Double
+        .environment(ProStore(listensForUpdates: false))
 }

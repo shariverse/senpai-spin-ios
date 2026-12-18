@@ -22,12 +22,15 @@ final class SenpaiSpinUITests: XCTestCase {
         return app
     }
 
-    /// `element` が出るまで上へスワイプする（`List` は画面外の行を作らないため）。
+    /// `element` が出るまで上へスクロールする（`List` は画面外の行を作らないため）。
+    /// 盤面の上のドラッグは盤面を回すので、画面の下の方（盤面の外）から指を動かす。
     @MainActor
     private func scrollTo(_ element: XCUIElement, in app: XCUIApplication, maxSwipes: Int = 8) {
         var swipes = 0
         while !element.exists && swipes < maxSwipes {
-            app.swipeUp()
+            let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.88))
+            let end = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.4))
+            start.press(forDuration: 0.05, thenDragTo: end)
             swipes += 1
         }
     }
@@ -99,8 +102,15 @@ final class SenpaiSpinUITests: XCTestCase {
         task.tap()
         task.typeText("Organizer\n")
 
-        app.swipeDown()
-        app.swipeDown()
+        // 上に戻す。盤面の上のドラッグは盤面を回し、入力中の入力欄の上のスワイプは文字の選択になる
+        // （日本語のキーボードは改行で閉じない）ので、スピンのボタンの上から下へ指を動かす
+        let spinButton = app.buttons["spin_button"]
+        var swipes = 0
+        while !capsule.isHittable && swipes < 4 {
+            let start = spinButton.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+            start.press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.95)))
+            swipes += 1
+        }
         XCTAssertTrue(capsule.waitForExistence(timeout: 5))
         XCTAssertNotEqual(capsule.label, before)
         capsule.tap()
@@ -108,8 +118,8 @@ final class SenpaiSpinUITests: XCTestCase {
         XCTAssertTrue(done.waitForExistence(timeout: 5))
         done.tap()
 
-        app.buttons["spin_button"].tap()
-        XCTAssertTrue(app.descendants(matching: .any)["result"].waitForExistence(timeout: 10))
+        spinButton.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["result"].waitForExistence(timeout: 12))
     }
 
     /// 結果のあとに当たった人を外し、次のお題で続けて回すと、決まったことの一覧が出る。
@@ -132,6 +142,20 @@ final class SenpaiSpinUITests: XCTestCase {
         let decisions = app.descendants(matching: .any)["decisions"]
         scrollTo(decisions, in: app)
         XCTAssertTrue(decisions.waitForExistence(timeout: 5))
+    }
+
+    /// 盤面を指で勢いよく回すと、スピンして結果が出る。
+    @MainActor
+    func testFlickSpinsWheel() throws {
+        let app = launchApp()
+
+        let wheel = app.descendants(matching: .any)["wheel"]
+        XCTAssertTrue(wheel.waitForExistence(timeout: 5))
+        // 中心を通らないよう、上から右へ円をなぞるように速く動かす
+        let start = wheel.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.15))
+        let end = wheel.coordinate(withNormalizedOffset: CGVector(dx: 0.85, dy: 0.5))
+        start.press(forDuration: 0.01, thenDragTo: end, withVelocity: .fast, thenHoldForDuration: 0)
+        XCTAssertTrue(app.descendants(matching: .any)["result"].waitForExistence(timeout: 12))
     }
 
     /// 今のメンバーをグループとして保存し、一覧から読み込める。
@@ -159,6 +183,19 @@ final class SenpaiSpinUITests: XCTestCase {
         XCTAssertTrue(app.buttons["spin_button"].waitForExistence(timeout: 5))
     }
 
+    /// 設定画面から Pro の画面を開ける（買っていなければ、購入の復元がある）。
+    @MainActor
+    func testSettingsOpensPro() throws {
+        let app = launchApp()
+
+        app.buttons["settings_button"].tap()
+        let pro = app.buttons["settings_pro"]
+        XCTAssertTrue(pro.waitForExistence(timeout: 5))
+        pro.tap()
+        XCTAssertTrue(app.buttons["pro_restore"].waitForExistence(timeout: 10))
+        app.buttons["pro_done"].tap()
+    }
+
     /// 設定画面から同梱の書体のライセンスの全文を開ける。
     @MainActor
     func testSettingsShowsLicense() throws {
@@ -166,6 +203,7 @@ final class SenpaiSpinUITests: XCTestCase {
 
         app.buttons["settings_button"].tap()
         let licenses = app.buttons["licenses_link"]
+        scrollTo(licenses, in: app)
         XCTAssertTrue(licenses.waitForExistence(timeout: 5))
         licenses.tap()
         let font = app.buttons["license_font"]

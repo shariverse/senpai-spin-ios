@@ -1,26 +1,62 @@
 import SwiftUI
 
 /// 設定画面。ホーム画面のバーの歯車から開く。
-/// 効果音・触覚の ON / OFF、外観のモード、バージョン・ライセンス・著作権表示。
+/// 効果音・触覚の ON / OFF、外観のモード、バージョン・ライセンス・広告のプライバシー設定（同意が要る地域だけ）・著作権表示。
 /// 値は `@AppStorage` で、ホーム画面・アプリの根と同じ鍵・同じ既定値で持つ。
 struct SettingsSheet: View {
     @Environment(\.dismiss) private var dismiss
     @AppStorage(Config.soundEnabledKey) private var soundEnabled = true
     @AppStorage(Config.hapticsEnabledKey) private var hapticsEnabled = true
+    @AppStorage(Config.effectsEnabledKey) private var effectsEnabled = true
     @AppStorage(Config.appearanceModeKey) private var appearanceMode = AppearanceMode.default
+    @AppStorage(Config.wheelThemeKey) private var wheelTheme = WheelTheme.default.rawValue
+    @Environment(ProStore.self) private var pro
+    @Environment(AdConsent.self) private var consent: AdConsent?
+    @State private var showingPro = false
 
     var body: some View {
         NavigationStack {
             List {
                 Section {
+                    if pro.isPro {
+                        Label(L10n.proOwned, systemImage: "checkmark.seal.fill")
+                            .foregroundStyle(Theme.ink)
+                    } else {
+                        Button(L10n.proSeeMore, systemImage: "sparkles") { showingPro = true }
+                            .foregroundStyle(Theme.shuText)
+                            .accessibilityIdentifier("settings_pro")
+                        Button(L10n.proRestore, systemImage: "arrow.clockwise") {
+                            Task { await pro.restore() }
+                        }
+                        .foregroundStyle(Theme.shuText)
+                    }
+                } header: {
+                    sectionHeader(L10n.proTitle)
+                }
+
+                Section {
                     Toggle(L10n.soundEffects, isOn: $soundEnabled)
                         .accessibilityIdentifier("sound_toggle")
                     Toggle(L10n.haptics, isOn: $hapticsEnabled)
                         .accessibilityIdentifier("haptics_toggle")
+                    Toggle(L10n.spinEffects, isOn: $effectsEnabled)
+                        .accessibilityIdentifier("effects_toggle")
                 } header: {
                     sectionHeader(L10n.soundSection)
                 } footer: {
-                    sectionFooter(L10n.soundFooter)
+                    sectionFooter([L10n.soundFooter, L10n.spinEffectsFooter].joined(separator: "\n"))
+                }
+
+                Section {
+                    ForEach(WheelTheme.allCases) { theme in
+                        themeRow(theme)
+                    }
+                } header: {
+                    sectionHeader(L10n.wheelThemeSection)
+                } footer: {
+                    if !pro.isPro {
+                        sectionFooter(L10n.themeProNote)
+                    }
                 }
 
                 Section {
@@ -42,6 +78,13 @@ struct SettingsSheet: View {
                         LicensesView()
                     }
                     .accessibilityIdentifier("licenses_link")
+                    if let consent,
+                       AdPolicy.showsPrivacyOptions(required: consent.privacyOptionsRequired, screenshotMode: ScreenshotDemo.isEnabled) {
+                        Button(L10n.adPrivacySettings, systemImage: "hand.raised") {
+                            Task { await consent.presentPrivacyOptions() }
+                        }
+                        .accessibilityIdentifier("ad_privacy_settings")
+                    }
                 } header: {
                     sectionHeader(L10n.about)
                 }
@@ -58,6 +101,10 @@ struct SettingsSheet: View {
             .tint(Theme.shu)
             .scrollContentBackground(.hidden)
             .background(Theme.paper)
+            .bannerAdInset()
+            .sheet(isPresented: $showingPro) {
+                ProSheet()
+            }
             .navigationTitle(L10n.settings)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -73,6 +120,45 @@ struct SettingsSheet: View {
                 }
             }
         }
+    }
+
+    /// テーマの行（色見本・名前・選んでいる印。Pro のテーマで Pro でなければ錠前）。押すと選ぶ（Pro でなければ Pro の画面を開く）。
+    private func themeRow(_ theme: WheelTheme) -> some View {
+        let locked = theme.isPro && !pro.isPro
+        let selected = (pro.isPro ? WheelTheme(storedValue: wheelTheme) : .standard) == theme
+        return Button {
+            if locked {
+                showingPro = true
+            } else {
+                wheelTheme = theme.rawValue
+            }
+        } label: {
+            HStack(spacing: 12) {
+                HStack(spacing: -6) {
+                    ForEach(0..<theme.paints.count, id: \.self) { index in
+                        Circle()
+                            .fill(Color(hex: theme.paints[index]))
+                            .overlay(Circle().strokeBorder(Theme.card, lineWidth: 2))
+                            .frame(width: 22, height: 22)
+                    }
+                }
+                .accessibilityHidden(true)
+                Text(L10n.themeName(theme))
+                    .foregroundStyle(Theme.ink)
+                Spacer()
+                if locked {
+                    Image(systemName: "lock.fill")
+                        .foregroundStyle(Theme.subInk)
+                } else if selected {
+                    Image(systemName: "checkmark")
+                        .foregroundStyle(Theme.shuText)
+                }
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(selected ? .isSelected : [])
+        .accessibilityIdentifier("theme_\(theme.rawValue)")
     }
 
     private func sectionHeader(_ text: String) -> some View {
@@ -144,4 +230,5 @@ private struct LicenseTextView: View {
 
 #Preview {
     SettingsSheet()
+        .environment(ProStore(listensForUpdates: false))
 }
